@@ -3,3 +3,4 @@ We're going to use this wiki to keep a summary of the status of different parts 
 [L_0 sketching status](https://github.com/Abi1024/StreamingGraphAlgo/wiki/L_0-sketching-implementation-&-testing-status)
 
 
+[Distributed framework notes](https://github.com/Abi1024/StreamingGraphAlgo/wiki/Distributed-framework-notes)
