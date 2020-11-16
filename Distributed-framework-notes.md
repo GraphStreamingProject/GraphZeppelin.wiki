@@ -1,0 +1,1 @@
+We need to decide which distributed framework to target since there may be issues with us using Spark.  Add details about different options (including what we know about Spark) here.
