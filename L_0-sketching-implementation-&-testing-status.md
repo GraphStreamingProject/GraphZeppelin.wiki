@@ -1,1 +1,7 @@
-Kenny's table should go here.  1 axis: types of tests. 2 axis: scale of testing, from small unit testing to massive tests.
+Progress table: type of test by vector size
+
+|       | Sketch sampling | Sketch addition | Sketch scalar multiplication | Sketch uniform |
+| ----- |:---------------:|:---------------:|:----------------------------:|:--------------:|
+| 100   | ✔️              | ✔️             | ❌                           | ❌             |
+| 1000  | ❌              | ❌             | ❌                           | ❌             |
+| 10000 | ❌              | ❌             | ❌                           | ❌             |
