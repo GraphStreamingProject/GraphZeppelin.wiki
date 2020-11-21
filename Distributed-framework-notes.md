@@ -1,1 +1,15 @@
 We need to decide which distributed framework to target since there may be issues with us using Spark.  Add details about different options (including what we know about Spark) here.
+
+
+Notes on integrating C++ code into PySpark
+https://www.slideshare.net/databricks/integrating-existing-c-libraries-into-pyspark-with-esther-kundin
+- People have done it before
+- This guide might be helpful
+- There are some performance considerations - they recommend not keeping state in the C++ code?  Am I misinterpreting that?
+- seems like a fair bit of added complexity.  Though I'm not sure how much.
+
+Thrill - a C++ native distributed big data framework
+https://github.com/thrill/thrill
+- C++ native should make integration much easier
+- far less used than Spark, not an industry standard
+- EXPERIMENTAL
