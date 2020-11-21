@@ -8,6 +8,9 @@ https://www.slideshare.net/databricks/integrating-existing-c-libraries-into-pysp
 - There are some performance considerations - they recommend not keeping state in the C++ code?  Am I misinterpreting that?
 - seems like a fair bit of added complexity.  Though I'm not sure how much.
 
+Another tutorial on using C++ with Spark.  At a quick glance this one seems simpler.
+https://medium.com/@thomaspt748/integrate-c-c-libraries-dll-so-into-apache-spark-scala-in-hadoop-cluster-56cdb26e15ea
+
 Thrill - a C++ native distributed big data framework
 https://github.com/thrill/thrill
 - C++ native should make integration much easier
