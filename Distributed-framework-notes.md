@@ -16,3 +16,12 @@ https://github.com/thrill/thrill
 - C++ native should make integration much easier
 - far less used than Spark, not an industry standard
 - EXPERIMENTAL
+
+Apache Spark
+- Built on top of Hadoop, requires knowledge and understanding of Hadoop
+- Widely used in industry and lots of functionality/features
+- Only available in Java/Scala/Python
+
+Open MPI
+- Available in C/C++
+- API forces user to handle inter-process communication
