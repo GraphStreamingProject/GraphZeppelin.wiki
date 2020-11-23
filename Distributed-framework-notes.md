@@ -25,3 +25,9 @@ Apache Spark
 Open MPI
 - Available in C/C++
 - API forces user to handle inter-process communication
+
+Map Reduce for C/C++ framework on Hadoop
+- GitHub repo for the code: https://github.com/google/mr4c
+- Article written about it: https://gigaom.com/2015/02/18/google-open-sources-a-mapreduce-framework-for-c/
+- It hasn't been updated for awhile. Could be complete, could be deprecated.
+- Spark is known to run faster than MapReduce?
