@@ -1,5 +1,5 @@
 # Connected Components Test Suite
-We will use GTgraph to generate small (N < 10e5) random graphs for correctness tests and some experimental tests.
+We will use `GTgraph` to generate small (N < 10e5) random graphs for correctness tests and some experimental tests. Currently, we are generating graphs using `GTgraph-ssca2`, an implementation of the SSCA2 graph generator.
 ### Correctness Tests
 * Verify cut samples are valid (i.e. the edges exist) the vast majority, if not all the time
 * Verify correctness on small generated graphs
