@@ -4,3 +4,5 @@ We're going to use this wiki to keep a summary of the status of different parts 
 
 
 [Distributed framework notes](https://github.com/Abi1024/StreamingGraphAlgo/wiki/Distributed-framework-notes)
+
+[Connected Components Testing](https://github.com/Abi1024/StreamingGraphAlgo/wiki/Connected-Components-Testing)
