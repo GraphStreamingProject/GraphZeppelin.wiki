@@ -10,3 +10,5 @@ We will use `GTgraph` to generate small (N < 10e5) random graphs for correctness
 * Determine the RTE/WA rate on many small generated graphs
 * Benchmark memory usage against a naive connected-components implementation on small generated graphs
 * Benchmark against massive graphs with simulated insert/delete streams
+* Find the largest size of graph we can process with this algo (that we can't with a naive algo)
+* Benchmark against other external-memory MST implementations
