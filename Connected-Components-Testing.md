@@ -1,0 +1,12 @@
+# Connected Components Test Suite
+We will use GTgraph to generate small (N < 10e5) random graphs for correctness tests and some experimental tests.
+### Correctness Tests
+* Verify cut samples are valid (i.e. the edges exist) the vast majority, if not all the time
+* Verify correctness on small generated graphs
+* Verify correctness on a massive generated graph to test handling of values near the numerical limit
+
+### Experimental Tests
+* Determine the rate of invalid cut samples and the respective rates of type I and II errors
+* Determine the RTE/WA rate on many small generated graphs
+* Benchmark memory usage against a naive connected-components implementation on small generated graphs
+* Benchmark against massive graphs with simulated insert/delete streams
