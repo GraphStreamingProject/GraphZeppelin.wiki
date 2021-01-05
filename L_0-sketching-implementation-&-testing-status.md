@@ -11,30 +11,8 @@
 * We first create an empty sketch.
 * We then query this sketch. Since the sketch is empty, this should throw `AllBucketZeroException`.
 * We then query this sketch again. Since the sketch was already queried, this should throw `MultipleQueryException`.
-* Next we create a sketch with a fixed seed, so that the buckets are fixed.
-* At the time of writing, the buckets for this test were:
-
-|0|1|2|3|4|5|6|7|8|9|
-|-|-|-|-|-|-|-|-|-|-|
-|1|1|1|1|1|1|1|1|1|1|
-|1|0|0|1|0|1|0|0|1|1|
-|0|1|0|0|0|0|0|1|0|0|
-|0|0|0|0|0|0|0|0|0|0|
-|1|1|1|1|1|1|1|1|1|1|
-|0|0|1|0|1|0|0|1|1|1|
-|0|1|1|1|1|0|0|0|0|0|
-|0|0|0|0|1|1|0|1|0|1|
-|1|1|1|1|1|1|1|1|1|1|
-|0|1|0|1|0|1|1|0|1|0|
-|0|0|0|0|0|0|0|0|1|0|
-|0|0|0|0|0|0|0|0|0|0|
-|1|1|1|1|1|1|1|1|1|1|
-|0|0|0|0|0|0|0|0|1|0|
-|0|0|0|0|0|1|1|0|0|0|
-|0|0|0|0|0|0|0|0|0|0|
-|0|1|0|0|0|0|0|0|0|0|
-
-* We'll find a vector with no good buckets by repeatedly eliminating the indices of good buckets.
+* Next we create another sketch, and find a vector with no good buckets by repeatedly eliminating the indices of good buckets.
+* Here's an example:
 
 |0|1|2|3|4|5|6|7|8|9|
 |-|-|-|-|-|-|-|-|-|-|
