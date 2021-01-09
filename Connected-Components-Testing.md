@@ -2,8 +2,8 @@
 We will use `GTgraph` to generate small (N < 10e5) random graphs for correctness tests and some experimental tests. Currently, we are generating graphs using `GTgraph-random`, an implementation of Erdos-Renyi graph generators.
 **Can we generate adversarial graphs to demonstrate our algo's superiority?**
 ### Correctness Tests
-* Verify cut samples are valid (i.e. the edges exist) the vast majority, if not all the time
-* Verify correctness on small generated graphs
+* Verify cut samples are valid (i.e. the edges exist) the vast majority, if not all the time [DONE]
+* Verify correctness on small generated graphs [DONE]
 * Verify correctness on a massive generated graph to test handling of values near the numerical limit
 
 ### Experimental Tests
