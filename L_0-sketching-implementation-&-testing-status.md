@@ -128,3 +128,6 @@ Empirically, (63.32 seconds)/(5.19*10^9 operations)=12.20 nanoseconds for each m
 Considering that the most costly instruction is calculating the remainder, which alone has a latency of upwards of 20 clock cycles, we don't have much room for improvement here if we continue to use just exponentiation by squaring.
 We'd have to switch to some more efficient powermod algorithm, apparently there's something called Montgommery multiplication/reduction, and something called Barrett reduction?
 I have no clue what they are and how they work, but it might be worth looking into if we really need the speedup.
+
+### Large sketch timing
+For a vector of size 1e9 and 1e6 updates, it took 40.7812 seconds on the native implementation, and 824.556 seconds using boost multiprecision.
