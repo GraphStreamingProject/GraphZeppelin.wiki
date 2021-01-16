@@ -130,4 +130,17 @@ We'd have to switch to some more efficient powermod algorithm, apparently there'
 I have no clue what they are and how they work, but it might be worth looking into if we really need the speedup.
 
 ### Large sketch timing
-For a vector of size 1e9 and 1e6 updates, it took 40.7812 seconds on the native implementation, and 824.556 seconds using boost multiprecision.
+
+|Vector size|Boost multiprecision|Native|
+|-|-|-|
+|10^3 |110.678|5.43079|
+|10^4 |192.773|9.73575|
+|10^5 |281.799|14.1229|
+|10^6 |387.783|19.1509|
+|10^7 |533.402|26.7054|
+|10^8 |668.878|33.618 |
+|10^9 |818.414|41.2379|
+|10^10|1654.09|70.9191|
+|10^11|1911.86|82.8579|
+|10^12|2099.64|93.1091|
+
