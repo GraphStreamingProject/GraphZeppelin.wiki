@@ -131,6 +131,7 @@ I have no clue what they are and how they work, but it might be worth looking in
 
 ### Large sketch timing
 
+10^6 updates for each run
 |Vector size|Boost multiprecision|Native|
 |-|-|-|
 |10^3 |110.678|5.43079|
