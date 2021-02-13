@@ -7,9 +7,10 @@ Time is measured in wall-clock seconds.
 |10^4    |      |107    (6G)|30000+ (2.3G)|
 |10^5
 
-### 20MB restriction
+### 1GB restriction
 |n       |Naive |NetworkX   |Streaming  |
 |--------|------|-----------|-----------|
 |10^3
+|5*10^3  |      |1561\][y
 |10^4
 |10^5
