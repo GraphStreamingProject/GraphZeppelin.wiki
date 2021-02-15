@@ -1,4 +1,4 @@
-Ran against naive Kruskal's, NetworkX and our implementation of connected components on graphs with density n^1.5
+Ran against naive Kruskal's, NetworkX and our implementation of connected components on graphs with density n^2*0.95
 Time is measured in wall-clock seconds.
 ### No memory restrictions
 |n       |Naive |NetworkX   |Streaming    |
