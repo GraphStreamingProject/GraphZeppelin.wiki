@@ -1,14 +1,18 @@
 Ran against naive Kruskal's, NetworkX and our implementation of connected components on graphs with density n^2*0.95
 Time is measured in wall-clock seconds.
 ### No memory restrictions
-|n       |Naive |NetworkX   |Streaming    |
-|--------|------|-----------|-------------|
-|10^3    |      |1          |183    (100K)|
-|5*10^3  |      |61   (1.5G)|             |
-|6*10^3  |      |91   (2.9G)|             |
-|7*10^3  |      |126  (3.6G)|             |
-|10^4    |      |267  (6.1G)|30000+ (2.3G)|
-|10^5
+|n       |Naive |NetworkX       |Streaming    |
+|--------|------|---------------|-------------|
+|10^3    |      |1s             |183    (100K)|
+|5*10^3  |      |61       (1.5G)|             |
+|6*10^3  |      |1m 31s   (2.9G)|             |
+|7*10^3  |      |2m 6s    (3.6G)|             |
+|10^4    |      |4m 58s   (6.1G)|30000+ (2.3G)|
+|1.1*10^4|      |6m 4s    (7.1G)|             |
+|1.2*10^4|      |7m 24s  (11.8G)|             |
+|1.3*10^4|      |8m 43s  (13.1G)|             |
+|1.5*10^4|      |11m 50s (16.2G)|
+|2*10^4  |      | (21.9G)
 
 ### 1GB restriction
 |n       |Naive |NetworkX   |Streaming  |
@@ -18,4 +22,12 @@ Time is measured in wall-clock seconds.
 |6*10^3  |      |51m 53s    |             |
 |7*10^3  |      |12h+   (^C)|             |
 |10^4    |      |28h+   (^C)|
+|10^5    |      |
+
+### 8GB restriction
+|n       |Naive |NetworkX   |Streaming  |
+|--------|------|-----------|-----------|
+|1.2*10^4|      |1h 15m 44s |             |
+|1.3*10^4|      |1h 27m 22s |             |
+|1.5*10^4|      |5h 4m 12s  |
 |10^5    |      |
