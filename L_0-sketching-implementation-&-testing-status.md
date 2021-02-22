@@ -87,13 +87,13 @@ At the end, make sure the the failure rate is less than or equal to the expected
 
 ### Timing analysis
 If we look at TestSketchSample, we're running 3 sizes of tests.
-|# of runs|size of vector|number of updates|time (on Kenny's laptop)|
-|-|-|-|-|
-|10000|100|100|2.686 seconds|
-|1000|1000|1000|5.124 seconds|
-|1000|10000|10000|101.796 seconds|
+|# of runs|size of vector|number of updates|time using powermod (on Kenny's laptop)|time using hash+xor, native|time using hash+xor, larger ints|
+|-|-|-|-|-|-|
+|10000|100|100|2.686 seconds|1.88919 seconds|2.16831 seconds|
+|1000|1000|1000|5.124 seconds|3.50447 seconds|3.83548 seconds|
+|1000|10000|10000|101.796 seconds|66.7599 seconds|68.6052 seconds|
 
-The majority of time is spent on the 1000 runs, size 10000 vector, 10000 updates test.
+For powermod, the majority of time is spent on the 1000 runs, size 10000 vector, 10000 updates test.
 Looking at a gmon line by line profile, it seems like the most time is being taken up by `PrimeGenerator::power`, taking 63.32 seconds=60.81% of the time, and `Bucket::contains`, taking 21.7 seconds=20.85% of the time.
 
 We can't do much about `Bucket::contains` since in order to check if a bucket contains an index, we have to call XXH64.
@@ -132,6 +132,8 @@ I have no clue what they are and how they work, but it might be worth looking in
 ### Large sketch timing
 
 10^6 updates for each run
+
+Maybe optimizations weren't enabled for the boost runtimes, that could be causing the 20x slowdown.
 |Vector size|Boost multiprecision|Native|
 |-|-|-|
 |10^3 |110.678|5.43079|
@@ -145,3 +147,9 @@ I have no clue what they are and how they work, but it might be worth looking in
 |10^11|1911.86|82.8579|
 |10^12|2099.64|93.1091|
 
+### Hash+xor
+
+The hash+xor algorithm is 2x as fast as the native implementation of powermod, and keeps its speedup for larger int sizes using boost::multiprecision.
+However, all buckets seem to be failing a bit more often than powermod for smaller vector sizes, enough to start failing our current tests.
+It isn't failing for larger vector sizes, so I think we still have asymptotically good probabilities.
+Or I have a bug, that's always possible... hopefully not.
