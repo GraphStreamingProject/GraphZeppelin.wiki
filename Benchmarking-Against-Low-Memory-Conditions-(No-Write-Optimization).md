@@ -33,5 +33,7 @@ Time is measured in wall-clock seconds.
 |1.3*10^4|      |1h 27m 22s |             |
 |1.4*10^4|      |2h 10m 20s |             |
 |1.5*10^4|      |5h 4m 12s  |
-|1.6*10^4|      |-h -m -s|
+|1.6*10^4|      |10h 46m 47s*|
 |10^5    |      |
+
+*: Dubious, since the program did not terminate on its own, but still gave output that signaled the end of execution.
