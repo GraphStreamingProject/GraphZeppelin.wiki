@@ -1,7 +1,7 @@
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| x Abi | Evan | Victor | Kenny | Ahmed |
+| Abi | x Evan | Victor | Kenny | Ahmed |
 
 ## 3/1/2021 - minutes taken by Abi
 * D: Should set deadlines for tasks that people are doing, and either deadline should be met, or we should resolve issues with meeting such deadlines.
@@ -18,8 +18,11 @@ Rotation (x indicates next minute-taker):
 * 
 
 # Deadlines
-* Ah: Thursday: present what currently understand about the EM graph algorithms.
-* K: Thursday: Profile performance when we use David's XOR sketching technique. Check what's causing failure rate on XOR technique.
-* E: Thursday: Handing off to Evan what is needed to benchmark our stuff vs Toku.
-* V: Monday: Getting out a skeleton of the homebrewed write-optimized data structure. 
-* Abi/T: Thursday: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
+## Thursday 3/4/2021
+* Ah: present what currently understand about the EM graph algorithms.
+* K: Profile performance when we use David's XOR sketching technique. Check what's causing failure rate on XOR technique.
+* E: Handing off to Evan what is needed to benchmark our stuff vs Toku.
+* Abi/T: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
+
+## Monday 3/8/2021
+* V: Getting out a skeleton of the homebrewed write-optimized data structure. 
