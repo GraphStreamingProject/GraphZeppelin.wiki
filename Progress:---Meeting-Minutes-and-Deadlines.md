@@ -7,12 +7,18 @@ Rotation (x indicates next minute-taker):
 D: Should set deadlines for tasks that people are doing, and either deadline should be met, or we should resolve issues with meeting such deadlines.
 Ah: EM Connected components algorithm simulates a PRAM variant of the algorithm that is internal memory. Refers to list ranking algorithm but doesn't explain why the algorithm is needed. Algorithm achieves the lower bound for EM connected components.
 K: Still working on profiling performance for David's XOR sketching algorithm.
-V: Experiment we want to run: compare our non-write-optimized algorithm works versus Toku, two executables for this benchmark on the github, handing off to Evan. 
-Abi: 
+V: Experiment we want to run: compare our non-write-optimized algorithm works versus Toku, two executables for this benchmark on the github, handing off to Evan. Without any optimization, our algorithm on input 1000 nodes (10^6 updates), taking 16 min. 
+D: Old version or XOR technique?
+V: Old version. 
+D: XOR technique seems to fail sampling more often than it should. Need to fix before we test with graphs. How do you compute the hashes? Kenny should check failure rate of the hashes. 
+V: Still trying to setup homebrewed write-optimized data structure (buffer tree for now).
+Abi/T: Have a Python program that takes a batch of edges, and uses interop to call our C++ sketch update code to return a SWIG-wrapped sketch object. Then parallelize this stuff using Spark. 
+D: To distributed team: We also need to worry about concurrency issues for postprocessing. 
+Alex:  
 
 # Deadlines
 Ah: Thursday: present what currently understand about the EM graph algorithms.
-K: Thursday: Profile performance when we use David's XOR sketching technique.
-V:
-
-
+K: Thursday: Profile performance when we use David's XOR sketching technique. Check what's causing failure rate on XOR technique.
+E: Thursday: Handing off to Evan what is needed to benchmark our stuff vs Toku.
+V: Monday: Getting out a skeleton of the homebrewed write-optimized data structure. 
+Abi/T: Thursday: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
