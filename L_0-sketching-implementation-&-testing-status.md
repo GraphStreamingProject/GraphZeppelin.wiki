@@ -153,3 +153,6 @@ The hash+xor algorithm is 2x as fast as the native implementation of powermod, a
 However, all buckets seem to be failing a bit more often than powermod for smaller vector sizes, enough to start failing our current tests.
 It isn't failing for larger vector sizes, so I think we still have asymptotically good probabilities.
 Or I have a bug, that's always possible... hopefully not.
+
+For the timing of the hash+xor algorithm, now the largest bottleneck is `contains()`.
+It took 15.40 seconds=14.32% of the runtime, while updating took 3.14 seconds=2.92% of the runtime.
