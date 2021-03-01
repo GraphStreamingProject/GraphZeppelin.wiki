@@ -14,7 +14,8 @@ Rotation (x indicates next minute-taker):
 * V: Still trying to setup homebrewed write-optimized data structure (buffer tree for now).
 * Abi/T: Have a Python program that takes a batch of edges, and uses interop to call our C++ sketch update code to return a SWIG-wrapped sketch object. Then parallelize this stuff using Spark. 
 * D: To distributed team: We also need to worry about concurrency issues for postprocessing. 
-* Alex:  
+* Alex: Toku code is user space BeTree code and Betrfs is an in-kernel file system implementation of the Toku code. Can potentially get bottlenecked by CPU or concurrency/thread issues. 
+* 
 
 # Deadlines
 * Ah: Thursday: present what currently understand about the EM graph algorithms.
