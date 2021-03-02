@@ -1,4 +1,4 @@
-# Deadlines
+# Current Deadlines
 ## Thursday 3/4/2021
 * Ah: present what currently understand about the EM graph algorithms.
 * K: Profile performance when we use David's XOR sketching technique. Check what's causing failure rate on XOR technique.
