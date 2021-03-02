@@ -1,3 +1,14 @@
+# Deadlines
+## Thursday 3/4/2021
+* Ah: present what currently understand about the EM graph algorithms.
+* K: Profile performance when we use David's XOR sketching technique. Check what's causing failure rate on XOR technique.
+* E: Handing off to Evan what is needed to benchmark our stuff vs Toku.
+* Abi/T: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
+
+## Monday 3/8/2021
+* V: Getting out a skeleton of the homebrewed write-optimized data structure. 
+
+
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
@@ -16,14 +27,3 @@ minutes taken by Abi
 * Abi/T: Have a Python program that takes a batch of edges, and uses interop to call our C++ sketch update code to return a SWIG-wrapped sketch object. Then parallelize this stuff using Spark. 
 * D: To distributed team: We also need to worry about concurrency issues for postprocessing. 
 * Alex: Toku code is user space BeTree code and Betrfs is an in-kernel file system implementation of the Toku code. Can potentially get bottlenecked by CPU or concurrency/thread issues. 
-* 
-
-# Deadlines
-## Thursday 3/4/2021
-* Ah: present what currently understand about the EM graph algorithms.
-* K: Profile performance when we use David's XOR sketching technique. Check what's causing failure rate on XOR technique.
-* E: Handing off to Evan what is needed to benchmark our stuff vs Toku.
-* Abi/T: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
-
-## Monday 3/8/2021
-* V: Getting out a skeleton of the homebrewed write-optimized data structure. 
