@@ -156,3 +156,4 @@ Or I have a bug, that's always possible... hopefully not.
 
 For the timing of the hash+xor algorithm, now the largest bottleneck is `contains()`.
 It took 15.40 seconds=14.32% of the runtime, while updating took 3.14 seconds=2.92% of the runtime.
+`_mcount_private`, which is part of the overhead of using `gprof`, took 67.11 seconds=63.87% of the runtime.
