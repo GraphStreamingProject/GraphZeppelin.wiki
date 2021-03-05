@@ -27,3 +27,10 @@ minutes taken by Abi
 * Abi/T: Have a Python program that takes a batch of edges, and uses interop to call our C++ sketch update code to return a SWIG-wrapped sketch object. Then parallelize this stuff using Spark. 
 * D: To distributed team: We also need to worry about concurrency issues for postprocessing. 
 * Alex: Toku code is user space BeTree code and Betrfs is an in-kernel file system implementation of the Toku code. Can potentially get bottlenecked by CPU or concurrency/thread issues. 
+
+## 3/4/2021
+* Kenny -- double check profiling numbers. Deadline: Monday.  
+    - Additionally: look at failure rates, and evaluate the tests (should they change)
+* Abi and Tyler -- First prototype of spark system which interfaces with sketching code. Deadline: Monday
+* Evan -- Same tasks as before. Deadline: Monday.  
+    - Additionally, look into a Toku to spark interface (via a file?)
