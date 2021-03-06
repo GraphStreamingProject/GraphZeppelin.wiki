@@ -1,3 +1,5 @@
+NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
+
 # Current Deadlines
 ## Thursday 3/4/2021
 * Ah: present what currently understand about the EM graph algorithms.
