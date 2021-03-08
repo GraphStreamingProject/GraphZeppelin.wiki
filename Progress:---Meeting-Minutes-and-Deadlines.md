@@ -36,3 +36,8 @@ minutes taken by Abi
 * Abi and Tyler -- First prototype of spark system which interfaces with sketching code. Deadline: Monday
 * Evan -- Same tasks as before. Deadline: Monday.  
     - Additionally, look into a Toku to spark interface (via a file?)
+
+## 3/8/2021
+* Alex: Most likely can use SplinterDB. Will be able to know for sure by "next week". If we can, we'll have the source code available to us. It's unknown if we can release modifications open-source.
+* Victor: Prototype skeleton up. We might have to modify
+* Kenny: The profiler is slowing down
