@@ -8,8 +8,18 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Abi/T: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
 
 ## Monday 3/8/2021
+* Kenny: Double-check profiling numbers
 * V: Getting out a skeleton of the homebrewed write-optimized data structure. 
+* Abi, Tyler: Get out the first prototype of spark system which interfaces with sketching code
+* Evan: Toku vs naive experiment
 
+## Thursday 3/11/2021
+* Kenny: Re-profile sketching. Modify bucket to remove `b`.
+* Evan: Make sure everything is working correctly with Toku for the experiment (e.g.: flushing works properly).
+
+## Monday 3/15/2021
+* Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
+* Ahmed: Understand opposition. "Know thy enemy and know thyself" - [Survey of external memory large‑scale graph processing on a multi‑core system](https://sci-hub.st/10.1007/s11227-019-03023-0)
 
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
@@ -31,13 +41,19 @@ minutes taken by Abi
 * Alex: Toku code is user space BeTree code and Betrfs is an in-kernel file system implementation of the Toku code. Can potentially get bottlenecked by CPU or concurrency/thread issues. 
 
 ## 3/4/2021
-* Kenny -- double check profiling numbers. Deadline: Monday.  
-    - Additionally: look at failure rates, and evaluate the tests (should they change)
-* Abi and Tyler -- First prototype of spark system which interfaces with sketching code. Deadline: Monday
-* Evan -- Same tasks as before. Deadline: Monday.  
-    - Additionally, look into a Toku to spark interface (via a file?)
+* Kenny -- Additionally should look at failure rates, and evaluate the tests (should they change)
+* Abi and Tyler -- Working on first prototype of spark system which interfaces with sketching code.
+* Evan -- We should look into a Toku to spark interface (via a file?)
 
 ## 3/8/2021
 * Alex: Most likely can use SplinterDB. Will be able to know for sure by "next week". If we can, we'll have the source code available to us. It's unknown if we can release modifications open-source.
-* Victor: Prototype skeleton up. We might have to modify
-* Kenny: The profiler is slowing down
+* Victor: Prototype skeleton up [here](https://github.com/Victor-C-Zhang/FastBufferTree).
+* David: We should think about pushing buffer metadata to disk, since theoretically we don't have O(n) memory. But this is fine for now.
+* Evan: Suggests having `buffer_control_block` at the end of the file-backed DS on disk. Read from the end of the file to access.
+* Kenny: The profiler is slowing down the testing of the sketch code. The largest bottleneck for sketching is for `contains()` (Updated on page)
+* David: We want to know a rough benchmark of how much overhead is actually being involved by the profiling.
+* Kenny: Updated invalid test data and now failure rate is consistent with what we had before.
+* Abi: Distributed code to create and update sketch in parallel. (Interop done, Spark roughly 50% done.)
+* Evan: Toku is "sooper fast" compared to no write-optimization or batching. Roughly 10x speedup (Updated on page). Next step is to do this same experiment for xor-hashing.
+* David: This is a great result, but it's super surprising. Can we figure out why exactly we're doing so well?
+* David: We should compare ourselves to the "state of the art" in graph streaming. Ultimately, we need to know what targets to hit so we're better.
