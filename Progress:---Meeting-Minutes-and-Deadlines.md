@@ -20,6 +20,9 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 ## Monday 3/15/2021
 * Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
 * Ahmed: Understand opposition. "Know thy enemy and know thyself" - [Survey of external memory large‑scale graph processing on a multi‑core system](https://sci-hub.st/10.1007/s11227-019-03023-0)
+* Kenny: redo time profiling to remove overhead introduced by the timing tools, and communicate with Evan to remove the "b" component of the buckets.
+* Evan: investigate the tools used to time the results as a possible source of the inconsistencies between lab and virtual machine results.
+* Abi: Consider Cython to resolve SWIG/Spark integration issue. May need to opt for a different language version of Spark.
 
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
@@ -59,6 +62,6 @@ minutes taken by Abi
 * David: We should compare ourselves to the "state of the art" in graph streaming. Ultimately, we need to know what targets to hit so we're better.
 
 ## 3/11/2021
-* Evan - Ran toku implementation on lab machine 3-4 times averaging a 60 minute runtime. Curiously, running the same test on a local virtual machine only took 16 minutes. For next time, Evan should investigate the tools used to time the results as a possible source of the inconsistencies.
-* Kenny - Removed "delta" component of edge updates from sketch - only the indices are stored in the buckets now. For next time, Kenny should redo time profiling to remove overhead introduced by the timing tools, and communicate with Evan to remove the "b" component of the buckets.
-* Abi - Experiencing difficulties with Python when attempting to integrate SWIG and Spark. In particular, Spark does not know how to serialize SWIG objects. Proposed solutions are considering how Cython resolves these issues, and opting for a different language version of Spark.
+* Evan - Ran toku implementation on lab machine 3-4 times averaging a 60 minute runtime. Curiously, running the same test on a local virtual machine only took 16 minutes.
+* Kenny - Removed "delta" component of edge updates from sketch - only the indices are stored in the buckets now. 
+* Abi - Experiencing difficulties with Python when attempting to integrate SWIG and Spark. In particular, Spark does not know how to serialize SWIG objects. 
