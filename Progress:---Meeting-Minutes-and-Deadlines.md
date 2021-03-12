@@ -21,13 +21,13 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
 * Ahmed: Understand opposition. "Know thy enemy and know thyself" - [Survey of external memory large‑scale graph processing on a multi‑core system](https://sci-hub.st/10.1007/s11227-019-03023-0)
 * Kenny: redo time profiling to remove overhead introduced by the timing tools, and communicate with Evan to remove the "b" component of the buckets.
-* Evan: investigate the tools used to time the results as a possible source of the inconsistencies between lab and virtual machine results.
-* Abi: Consider Cython to resolve SWIG/Spark integration issue. May need to opt for a different language version of Spark.
+* Evan: investigate the timing tools as a possible source of the inconsistencies between lab and virtual machine results of toku testing.
+* Abi: consider Cython to resolve SWIG/Spark integration issue. May need to opt for a different language version of Spark.
 
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | x Victor | Kenny | Ahmed |
+| Abi | Evan | Victor | Ahmed | x Kenny |
 
 ## 3/1/2021
 minutes taken by Abi
