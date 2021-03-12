@@ -65,3 +65,4 @@ minutes taken by Abi
 * Evan - Ran toku implementation on lab machine 3-4 times averaging a 60 minute runtime. Curiously, running the same test on a local virtual machine only took 16 minutes.
 * Kenny - Removed "delta" component of edge updates from sketch - only the indices are stored in the buckets now. 
 * Abi - Experiencing difficulties with Python when attempting to integrate SWIG and Spark. In particular, Spark does not know how to serialize SWIG objects. 
+* Ahmed - Finished presenting deterministic external memory connected components algorithm.
