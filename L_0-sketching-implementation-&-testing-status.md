@@ -151,7 +151,7 @@ Maybe optimizations weren't enabled for the boost runtimes, that could be causin
 
 The hash+xor algorithm is ~4x as fast as the native implementation of powermod, and keeps its speedup for larger int sizes.
 
-The previous "bug" where all buckets seemes to be failing a bit more often than powermod for smaller vector sizes was due to the unit testing not being updated to match the restriction.
+The previous "bug" where all buckets seemed to be failing a bit more often than powermod for smaller vector sizes was due to the unit testing not being updated to match the restriction of only +1/-1 updates.
 After updating the unit tests, this is no longer a problem.
 
 For the timing of the hash+xor algorithm, now the largest bottleneck is `contains()` and `Sketch::update`, since for each bucket 2 hashes need to be calculated: 1 for getting the bucket seed, and 1 for checking if the bucket contains the index.
@@ -195,4 +195,12 @@ With inline bucket functions, a run without profiling took 32.330 seconds.
 
 Unfortunately gprof doesn't seem to work well with a lot of inlining: https://stackoverflow.com/a/2087943/, https://stackoverflow.com/a/378024/.
 
-But we should still be able to conclude that the 11.95 seconds in `Bucket::contains` still counts to the runtime, which now is about 36.96%. Similarly, the `8.21` seconds in `Sketch::update` counts as 25.40%.
+But we should still be able to conclude that the 11.95 seconds in `Bucket::contains` still counts to the runtime, which now is about 36.96%. Similarly, the `8.21` seconds in `Sketch::update` counts as about 25.40%.
+
+### Are update deltas necessary?
+
+I thought our method for getting rid of the `b` bucket was to make `a` also be an xor thing, i.e. we change `a+=index*delta` to `a^=index`, and then we don't need deltas.
+The failure rates are still low, which is why I didn't notice that I was not doing what we had originally planned.
+One nice thing about xor is that we don't have to worry about overflow either, and we can just keep `a` as a 64 bit int, and it should be able to handle graphs with up to 6074001000 vertices.
+
+So do we keep deltas and use the original `a` update method, or do we get rid of deltas entirely and use `a^=index`? (in both methods, `c^=h(index)`)
