@@ -134,26 +134,65 @@ I have no clue what they are and how they work, but it might be worth looking in
 10^6 updates for each run
 
 Maybe optimizations weren't enabled for the boost runtimes, that could be causing the 20x slowdown.
-|Vector size|Boost multiprecision|Native|hash+xor|
+|Vector size|Boost multiprecision|Native|hash+xor|inline,hash+xor|
 |-|-|-|-|
-|10^3 |110.678|5.43079|2.86827|
-|10^4 |192.773|9.73575|5.2734|
-|10^5 |281.799|14.1229|7.41999|
-|10^6 |387.783|19.1509|10.0366|
-|10^7 |533.402|26.7054|14.4372|
-|10^8 |668.878|33.618 |18.7456|
-|10^9 |818.414|41.2379|21.9179|
-|10^10|1654.09|70.9191|29.1174|
-|10^11|1911.86|82.8579|34.03|
-|10^12|2099.64|93.1091|39.7805|
+|10^3 |110.678|5.43079|2.86827|1.64006|
+|10^4 |192.773|9.73575|5.2734 |3.07678|
+|10^5 |281.799|14.1229|7.41999|4.15527|
+|10^6 |387.783|19.1509|10.0366|5.99906|
+|10^7 |533.402|26.7054|14.4372|8.40956|
+|10^8 |668.878|33.618 |18.7456|10.6028|
+|10^9 |818.414|41.2379|21.9179|12.6764|
+|10^10|1654.09|70.9191|29.1174|16.9599|
+|10^11|1911.86|82.8579|34.03  |19.893 |
+|10^12|2099.64|93.1091|39.7805|23.0413|
 
 ### Hash+xor
 
-The hash+xor algorithm is 2x as fast as the native implementation of powermod, and keeps its speedup for larger int sizes using boost::multiprecision.
-However, all buckets seem to be failing a bit more often than powermod for smaller vector sizes, enough to start failing our current tests.
-It isn't failing for larger vector sizes, so I think we still have asymptotically good probabilities.
-Or I have a bug, that's always possible... hopefully not.
+The hash+xor algorithm is ~4x as fast as the native implementation of powermod, and keeps its speedup for larger int sizes.
 
-For the timing of the hash+xor algorithm, now the largest bottleneck is `contains()`.
-It took 15.40 seconds=14.32% of the runtime, while updating took 3.14 seconds=2.92% of the runtime.
-`_mcount_private`, which is part of the overhead of using `gprof`, took 67.11 seconds=63.87% of the runtime.
+The previous "bug" where all buckets seemes to be failing a bit more often than powermod for smaller vector sizes was due to the unit testing not being updated to match the restriction.
+After updating the unit tests, this is no longer a problem.
+
+For the timing of the hash+xor algorithm, now the largest bottleneck is `contains()` and `Sketch::update`, since for each bucket 2 hashes need to be calculated: 1 for getting the bucket seed, and 1 for checking if the bucket contains the index.
+
+TBH I don't full understand gprof.
+There's the `-pg` option to enable profiling, but apparently there's also a `-mfentry` option that does profiling differently or something?
+They give similar results, so I'm not sure what's up with that.
+
+This is the raw output of gprof:
+
+    Flat profile:
+
+    Each sample counts as 0.01 seconds.
+      %   cumulative   self              self     total
+     time   seconds   seconds    calls   s/call   s/call  name
+     63.15     54.42    54.42                             _mcount_private
+     13.87     66.37    11.95 2266000000     0.00     0.00  Bucket_Boruvka::contains(unsigned long const&, unsigned long const&, unsigned long const&) const
+      9.88     74.88     8.51                             __fentry__
+      9.53     83.09     8.21 12000000     0.00     0.00  Sketch::update(unsigned long const&)
+      2.16     84.95     1.86                             XXH64
+      0.99     85.80     0.85 313965250     0.00     0.00  Bucket_Boruvka::update(unsigned long const&, unsigned long const&)
+      0.36     86.11     0.31        3     0.10     7.12  test_sketch_sample(unsigned long, unsigned long, unsigned long, double, double)
+      0.05     86.15     0.04 24048000     0.00     0.00  double_to_ull(double, double)
+      0.02     86.17     0.02                             log2
+
+The total runtime with profiling was 86.61 seconds.
+`_mcount_private` took 54.42 seconds=63.15% runtime.
+`__fentry__` took 8.51 seconds=9.88% runtime.
+`Bucket::contains` took 11.95 seconds=13.87% runtime.
+`Sketch::update` took 8.21 seconds=9.53% runtime.
+`Bucket::update` took 0.85 seconds=0.99% runtime.
+
+A run without profiling took 58.709 seconds.
+So it's not 100% accurate to say that `_mcount_private` is entirely gprof overhead, and I have no clue what `__fentry__` is.
+
+My understanding is that `_mcount_private` and `__fentry__` are both more or less profiling things that are put at the beginning of function calls.
+So reducing function calls should be a good optimization, right?
+(Not sure why I didn't think of this earlier considering how small these functions are, but now's better than never)
+
+With inline bucket functions, a run without profiling took 32.330 seconds.
+
+Unfortunately gprof doesn't seem to work well with a lot of inlining: https://stackoverflow.com/a/2087943/, https://stackoverflow.com/a/378024/.
+
+But we should still be able to conclude that the 11.95 seconds in `Bucket::contains` still counts to the runtime, which now is about 36.96%. Similarly, the `8.21` seconds in `Sketch::update` counts as 25.40%.
