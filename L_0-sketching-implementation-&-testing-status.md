@@ -135,7 +135,7 @@ I have no clue what they are and how they work, but it might be worth looking in
 
 Maybe optimizations weren't enabled for the boost runtimes, that could be causing the 20x slowdown.
 |Vector size|Boost multiprecision|Native|hash+xor|inline,hash+xor|
-|-|-|-|-|
+|-|-|-|-|-|
 |10^3 |110.678|5.43079|2.86827|1.64006|
 |10^4 |192.773|9.73575|5.2734 |3.07678|
 |10^5 |281.799|14.1229|7.41999|4.15527|
