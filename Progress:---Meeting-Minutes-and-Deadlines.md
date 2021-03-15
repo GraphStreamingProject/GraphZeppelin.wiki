@@ -24,6 +24,17 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Evan: investigate the timing tools as a possible source of the inconsistencies between lab and virtual machine results of toku testing.
 * Abi: consider Cython to resolve SWIG/Spark integration issue. May need to opt for a different language version of Spark.
 
+## Thursday 3/18/2021
+* Kenny: Try making contains guesses not independent, 1 call for each set of levels.
+* Evan/Victor: Verify xor hashing, make sure no weird bugs
+* Victor: Change unit tests to efficient-gen, replacing binary GTgraph-random
+* Evan: Do performance analysis to see if toku speedup is due to locality or batching
+* Evan: Help Victor with buffer tree implementation
+* Abi: Work on interop
+* Kenny: think about how to aggressively vectorize sketch updates
+* Ahmed: Figure out what current state of the art is, and what guarantees they give in terms of I/O complexity
+* David: Redo guess of how long everything should take based on newer runtime/memory numbers
+
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
@@ -66,3 +77,14 @@ minutes taken by Abi
 * Kenny - Removed "delta" component of edge updates from sketch - only the indices are stored in the buckets now. 
 * Abi - Experiencing difficulties with Python when attempting to integrate SWIG and Spark. In particular, Spark does not know how to serialize SWIG objects. 
 * Ahmed - Finished presenting deterministic external memory connected components algorithm.
+
+## 3/15/2021
+* Evan/Victor: there's still a bug with a graph test, edges that get inserted and later deleted cause problems. It passes for xor hashing (twice in a row during the meeting), likely a problem with sketching code.
+* Abi: python didn't like interop, didn't know how to serialize SWIG objects.
+* Why is toku faster? Better locality? Do we want to optimize for cache instead of I/Os?
+  * Kenny: hashes are probably our main bottleneck. For each bucket there's one hash to calculate bucket seed, for each contains call there's one hash. Batching eliminates bucket seed calculation.
+  * Does a sketch fit in cache? For 1000 nodes, each individual vector sketch is ~length 1000000, and log_2(1000000)~=20, which means its size is ~6.4k bytes. Each node has log(1000) sketches, ~64k per node. Fits in L1 cache.
+* Evan: Note: Setup buckets with powermod took a while.
+* Evan: Now that we have these space/time reductions, do we still need distributed? Most likely, x16 speedup and x3 space reduction probably doesn't reduce millennia to hours.
+* David: Next thing to think about for sketching: there's one hash call for each contains call, maybe could make contains calls not independent.
+* Ahmed: Graph survey paper has various inconsistencies in their tests and size of memory given. No data on I/Os. Not comprehensive.
