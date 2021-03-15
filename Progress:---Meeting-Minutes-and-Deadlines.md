@@ -14,8 +14,9 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * David: Redo guess of how long everything should take based on newer runtime/memory numbers
 
 <details>
-# Past Deadlines
 <summary>
+# Past Deadlines
+</summary>
 ## Monday 3/15/2021
 * Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
 * Ahmed: Understand opposition. "Know thy enemy and know thyself" - [Survey of external memory large‑scale graph processing on a multi‑core system](https://sci-hub.st/10.1007/s11227-019-03023-0)
@@ -42,7 +43,7 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * E: Handing off to Evan what is needed to benchmark our stuff vs Toku.
 * Abi/T: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
 
-</summary>
+
 </details>
 
 
