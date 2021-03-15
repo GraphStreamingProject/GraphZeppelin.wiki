@@ -1,28 +1,6 @@
 NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
-## Thursday 3/4/2021
-* Ah: present what currently understand about the EM graph algorithms.
-* K: Profile performance when we use David's XOR sketching technique. Check what's causing failure rate on XOR technique.
-* E: Handing off to Evan what is needed to benchmark our stuff vs Toku.
-* Abi/T: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
-
-## Monday 3/8/2021
-* Kenny: Double-check profiling numbers
-* V: Getting out a skeleton of the homebrewed write-optimized data structure. 
-* Abi, Tyler: Get out the first prototype of spark system which interfaces with sketching code
-* Evan: Toku vs naive experiment
-
-## Thursday 3/11/2021
-* Kenny: Re-profile sketching. Modify bucket to remove `b`.
-* Evan: Make sure everything is working correctly with Toku for the experiment (e.g.: flushing works properly).
-
-## Monday 3/15/2021
-* Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
-* Ahmed: Understand opposition. "Know thy enemy and know thyself" - [Survey of external memory large‑scale graph processing on a multi‑core system](https://sci-hub.st/10.1007/s11227-019-03023-0)
-* Kenny: redo time profiling to remove overhead introduced by the timing tools, and communicate with Evan to remove the "b" component of the buckets.
-* Evan: investigate the timing tools as a possible source of the inconsistencies between lab and virtual machine results of toku testing.
-* Abi: consider Cython to resolve SWIG/Spark integration issue. May need to opt for a different language version of Spark.
 
 ## Thursday 3/18/2021
 * Kenny: Try making contains guesses not independent, 1 call for each set of levels.
@@ -35,10 +13,82 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Ahmed: Figure out what current state of the art is, and what guarantees they give in terms of I/O complexity
 * David: Redo guess of how long everything should take based on newer runtime/memory numbers
 
+
+## Monday 3/15/2021
+* Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
+* Ahmed: Understand opposition. "Know thy enemy and know thyself" - [Survey of external memory large‑scale graph processing on a multi‑core system](https://sci-hub.st/10.1007/s11227-019-03023-0)
+* Kenny: redo time profiling to remove overhead introduced by the timing tools, and communicate with Evan to remove the "b" component of the buckets.
+* Evan: investigate the timing tools as a possible source of the inconsistencies between lab and virtual machine results of toku testing.
+* Abi: consider Cython to resolve SWIG/Spark integration issue. May need to opt for a different language version of Spark.
+
+
+## Thursday 3/11/2021
+* Kenny: Re-profile sketching. Modify bucket to remove `b`.
+* Evan: Make sure everything is working correctly with Toku for the experiment (e.g.: flushing works properly).
+
+
+## Monday 3/8/2021
+* Kenny: Double-check profiling numbers
+* V: Getting out a skeleton of the homebrewed write-optimized data structure. 
+* Abi, Tyler: Get out the first prototype of spark system which interfaces with sketching code
+* Evan: Toku vs naive experiment
+
+
+## Thursday 3/4/2021
+* Ah: present what currently understand about the EM graph algorithms.
+* K: Profile performance when we use David's XOR sketching technique. Check what's causing failure rate on XOR technique.
+* E: Handing off to Evan what is needed to benchmark our stuff vs Toku.
+* Abi/T: Have a SWIG-wrapped sketch object in Python and have exposed the methods we need to update it to Python. 
+
+
+
+
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | Victor | Ahmed | x Kenny |
+| x Abi | Evan | Victor | Ahmed | Kenny |
+
+## 3/15/2021
+* Evan/Victor: there's still a bug with a graph test, edges that get inserted and later deleted cause problems. It passes for xor hashing (twice in a row during the meeting), likely a problem with sketching code.
+* Abi: python didn't like interop, didn't know how to serialize SWIG objects.
+* Why is toku faster? Better locality? Do we want to optimize for cache instead of I/Os?
+  * Kenny: hashes are probably our main bottleneck. For each bucket there's one hash to calculate bucket seed, for each contains call there's one hash. Batching eliminates bucket seed calculation.
+  * Does a sketch fit in cache? For 1000 nodes, each individual vector sketch is ~length 1000000, and log_2(1000000)~=20, which means its size is ~6.4k bytes. Each node has log(1000) sketches, ~64k per node. Fits in L1 cache.
+* Evan: Note: Setup buckets with powermod took a while.
+* Evan: Now that we have these space/time reductions, do we still need distributed? Most likely, x16 speedup and x3 space reduction probably doesn't reduce millennia to hours.
+* David: Next thing to think about for sketching: there's one hash call for each contains call, maybe could make contains calls not independent.
+* Ahmed: Graph survey paper has various inconsistencies in their tests and size of memory given. No data on I/Os. Not comprehensive.
+
+
+
+## 3/11/2021
+* Evan - Ran toku implementation on lab machine 3-4 times averaging a 60 minute runtime. Curiously, running the same test on a local virtual machine only took 16 minutes.
+* Kenny - Removed "delta" component of edge updates from sketch - only the indices are stored in the buckets now. 
+* Abi - Experiencing difficulties with Python when attempting to integrate SWIG and Spark. In particular, Spark does not know how to serialize SWIG objects. 
+* Ahmed - Finished presenting deterministic external memory connected components algorithm.
+
+
+
+## 3/8/2021
+* Alex: Most likely can use SplinterDB. Will be able to know for sure by "next week". If we can, we'll have the source code available to us. It's unknown if we can release modifications open-source.
+* Victor: Prototype skeleton up [here](https://github.com/Victor-C-Zhang/FastBufferTree).
+* David: We should think about pushing buffer metadata to disk, since theoretically we don't have O(n) memory. But this is fine for now.
+* Evan: Suggests having `buffer_control_block` at the end of the file-backed DS on disk. Read from the end of the file to access.
+* Kenny: The profiler is slowing down the testing of the sketch code. The largest bottleneck for sketching is for `contains()` (Updated on page)
+* David: We want to know a rough benchmark of how much overhead is actually being involved by the profiling.
+* Kenny: Updated invalid test data and now failure rate is consistent with what we had before.
+* Abi: Distributed code to create and update sketch in parallel. (Interop done, Spark roughly 50% done.)
+* Evan: Toku is "sooper fast" compared to no write-optimization or batching. Roughly 10x speedup (Updated on page). Next step is to do this same experiment for xor-hashing.
+* David: This is a great result, but it's super surprising. Can we figure out why exactly we're doing so well?
+* David: We should compare ourselves to the "state of the art" in graph streaming. Ultimately, we need to know what targets to hit so we're better.
+
+
+## 3/4/2021
+* Kenny -- Additionally should look at failure rates, and evaluate the tests (should they change)
+* Abi and Tyler -- Working on first prototype of spark system which interfaces with sketching code.
+* Evan -- We should look into a Toku to spark interface (via a file?)
+
+
 
 ## 3/1/2021
 minutes taken by Abi
@@ -54,37 +104,9 @@ minutes taken by Abi
 * D: To distributed team: We also need to worry about concurrency issues for postprocessing. 
 * Alex: Toku code is user space BeTree code and Betrfs is an in-kernel file system implementation of the Toku code. Can potentially get bottlenecked by CPU or concurrency/thread issues. 
 
-## 3/4/2021
-* Kenny -- Additionally should look at failure rates, and evaluate the tests (should they change)
-* Abi and Tyler -- Working on first prototype of spark system which interfaces with sketching code.
-* Evan -- We should look into a Toku to spark interface (via a file?)
 
-## 3/8/2021
-* Alex: Most likely can use SplinterDB. Will be able to know for sure by "next week". If we can, we'll have the source code available to us. It's unknown if we can release modifications open-source.
-* Victor: Prototype skeleton up [here](https://github.com/Victor-C-Zhang/FastBufferTree).
-* David: We should think about pushing buffer metadata to disk, since theoretically we don't have O(n) memory. But this is fine for now.
-* Evan: Suggests having `buffer_control_block` at the end of the file-backed DS on disk. Read from the end of the file to access.
-* Kenny: The profiler is slowing down the testing of the sketch code. The largest bottleneck for sketching is for `contains()` (Updated on page)
-* David: We want to know a rough benchmark of how much overhead is actually being involved by the profiling.
-* Kenny: Updated invalid test data and now failure rate is consistent with what we had before.
-* Abi: Distributed code to create and update sketch in parallel. (Interop done, Spark roughly 50% done.)
-* Evan: Toku is "sooper fast" compared to no write-optimization or batching. Roughly 10x speedup (Updated on page). Next step is to do this same experiment for xor-hashing.
-* David: This is a great result, but it's super surprising. Can we figure out why exactly we're doing so well?
-* David: We should compare ourselves to the "state of the art" in graph streaming. Ultimately, we need to know what targets to hit so we're better.
 
-## 3/11/2021
-* Evan - Ran toku implementation on lab machine 3-4 times averaging a 60 minute runtime. Curiously, running the same test on a local virtual machine only took 16 minutes.
-* Kenny - Removed "delta" component of edge updates from sketch - only the indices are stored in the buckets now. 
-* Abi - Experiencing difficulties with Python when attempting to integrate SWIG and Spark. In particular, Spark does not know how to serialize SWIG objects. 
-* Ahmed - Finished presenting deterministic external memory connected components algorithm.
 
-## 3/15/2021
-* Evan/Victor: there's still a bug with a graph test, edges that get inserted and later deleted cause problems. It passes for xor hashing (twice in a row during the meeting), likely a problem with sketching code.
-* Abi: python didn't like interop, didn't know how to serialize SWIG objects.
-* Why is toku faster? Better locality? Do we want to optimize for cache instead of I/Os?
-  * Kenny: hashes are probably our main bottleneck. For each bucket there's one hash to calculate bucket seed, for each contains call there's one hash. Batching eliminates bucket seed calculation.
-  * Does a sketch fit in cache? For 1000 nodes, each individual vector sketch is ~length 1000000, and log_2(1000000)~=20, which means its size is ~6.4k bytes. Each node has log(1000) sketches, ~64k per node. Fits in L1 cache.
-* Evan: Note: Setup buckets with powermod took a while.
-* Evan: Now that we have these space/time reductions, do we still need distributed? Most likely, x16 speedup and x3 space reduction probably doesn't reduce millennia to hours.
-* David: Next thing to think about for sketching: there's one hash call for each contains call, maybe could make contains calls not independent.
-* Ahmed: Graph survey paper has various inconsistencies in their tests and size of memory given. No data on I/Os. Not comprehensive.
+
+
+
