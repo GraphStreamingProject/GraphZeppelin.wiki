@@ -1,4 +1,4 @@
-Comparison on 1000 nodes, 0.95 density, 0.5 geometric update scheme:
-|No optimization|Toku   |Homebrew|
-|---------------|-------|--------|
-|16m 15s        |
+
+|Number of Nodes| Length of Stream|No WODS (xor)|Toku (xor)|
+|---------------|-----------------|-------------|----------|
+|1000           |949037           | 2m 24.4s    | 1m 33.8s |
