@@ -13,9 +13,11 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Ahmed: Figure out what current state of the art is, and what guarantees they give in terms of I/O complexity
 * David: Redo guess of how long everything should take based on newer runtime/memory numbers
 
+
+# Past Deadlines
 <details>
 <summary>
-Past Deadlines
+Click to reveal
 </summary>
 
 ## Monday 3/15/2021
