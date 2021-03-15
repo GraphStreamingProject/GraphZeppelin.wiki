@@ -15,7 +15,7 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 <details>
 <summary>
-# Past Deadlines
+Past Deadlines
 </summary>
 ## Monday 3/15/2021
 * Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
