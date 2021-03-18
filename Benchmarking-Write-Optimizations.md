@@ -1,7 +1,7 @@
 # Results Without Memory Limitation
 Full Memory of Lab Computer (32GB) -- Total Runtime including setup, ingestion, and verification (setup and verification should be equal for both).  
 Runtimes averaged across 5 executions.  
-Total size of data structure is calculated as 64 * log(n)^3 * n.
+Total size of data structure is calculated as 64 * log(n)^3 * n. (This seems to match with what the Machine is reporting)
 
 |Number of Nodes| Length of Stream| Data-structure Size|No WODS (xor)|Toku (xor)|Relative Difference|
 |---------------|-----------------|--------------------|-------------|----------|-------------------|
