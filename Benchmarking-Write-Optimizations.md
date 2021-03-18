@@ -20,5 +20,7 @@ The benefit is definitely a result of the batched update but this can come from 
 
 With such a limited graph size and large memory, these results don't tell us much about the write optimization benefits. Rather, they indicate that simply buffering insertions has a positive impact on performance (the toku cache is large enough to hold all of the updates).
 
+See the [https://github.com/Abi1024/StreamingGraphAlgo/wiki/Flame-Graphs](Flamegraphs) page for a visual representation of the cpu overhead.
+
 # Results With Limited Memory (100MB?)
 TODO
