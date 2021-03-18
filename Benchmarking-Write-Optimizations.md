@@ -1,7 +1,7 @@
 # Results Without Memory Limitation
 Full Memory of Lab Computer (32GB) -- Total Runtime including setup, ingestion, and verification (setup and verification should be equal for both).  
 Runtimes averaged across 5 executions.  
-Size of Sketch calculated as log(n^2)^2 * 16. We assume log(n) sketches. (I am not sure this is correct because I'm seeing higher (about double?) the amount of memory usage when running).
+Size of Sketch calculated as log(n^2)^2 * 16. We assume log(n) sketches. (I am not sure this is correct because I'm seeing ~a hundred MB as the memory usage when running the experiments... although there could be other factors).
 
 |Number of Nodes| Length of Stream| Combined Size of Sketches|No WODS (xor)|Toku (xor)|Relative Difference|
 |---------------|-----------------|--------------------------|-------------|----------|-------------------|
