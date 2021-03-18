@@ -2,6 +2,14 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
 
+## Monday 3/22/2021
+* Evan: Take Victor's setup for limiting memory and apply to Toku.
+* Ahmed: Figure out the lower bound for I/o complexity of the external graph algorithms explored in the survey paper. 
+* Kenny: Implement the suggestion based on trying fewer hash calls that should result in having log N less buckets. 
+* Abi/Tyler: Still working with Tyler to integrate Swig and spark to work without issues. 
+* Victor: Chase down failing tests. 
+* David: Figure out how large inputs need to be for us to beat competition.
+
 ## Thursday 3/18/2021
 * Kenny: Try making contains guesses not independent, 1 call for each set of levels.
 * Evan/Victor: Verify xor hashing, make sure no weird bugs
@@ -19,6 +27,13 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 <summary>
 Click to reveal
 </summary>
+
+## Thursday 3/18/2021
+* Evan: Most of the time spent is in bucket::contains. 
+* Ahmed: Figure out the lower bound for I/o complexity of the external graph algorithms explored in the survey paper. 
+* Kenny: Implement the suggestion based on trying fewer guesses that should result in having log N less buckets 
+* Abi: Still working with Tyler to integrate Swig and spark to work without issues. 
+* Victor: Chase down failing tests. 
 
 ## Monday 3/15/2021
 * Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
