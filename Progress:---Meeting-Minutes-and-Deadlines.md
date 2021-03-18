@@ -10,6 +10,12 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Victor: Chase down failing tests. 
 * David: Figure out how large inputs need to be for us to beat competition.
 
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Thursday 3/18/2021
 * Kenny: Try making contains guesses not independent, 1 call for each set of levels.
 * Evan/Victor: Verify xor hashing, make sure no weird bugs
@@ -20,20 +26,6 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Kenny: think about how to aggressively vectorize sketch updates
 * Ahmed: Figure out what current state of the art is, and what guarantees they give in terms of I/O complexity
 * David: Redo guess of how long everything should take based on newer runtime/memory numbers
-
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
-
-## Thursday 3/18/2021
-* Evan: Most of the time spent is in bucket::contains. 
-* Ahmed: Figure out the lower bound for I/o complexity of the external graph algorithms explored in the survey paper. 
-* Kenny: Implement the suggestion based on trying fewer guesses that should result in having log N less buckets 
-* Abi: Still working with Tyler to integrate Swig and spark to work without issues. 
-* Victor: Chase down failing tests. 
 
 ## Monday 3/15/2021
 * Evan, Victor: Verify stream generation is correct. Re-run Toku tests with xor-hashing.
@@ -69,6 +61,14 @@ Click to reveal
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
 | x Abi | Evan | Victor | Ahmed | Kenny |
+
+
+## Thursday 3/18/2021
+* Evan: Most of the time spent is in bucket::contains. 
+* Ahmed: Figure out the lower bound for I/o complexity of the external graph algorithms explored in the survey paper. 
+* Kenny: Implement the suggestion based on trying fewer guesses that should result in having log N less buckets 
+* Abi: Still working with Tyler to integrate Swig and spark to work without issues. 
+* Victor: Chase down failing tests. 
 
 ## 3/15/2021
 * Evan/Victor: there's still a bug with a graph test, edges that get inserted and later deleted cause problems. It passes for xor hashing (twice in a row during the meeting), likely a problem with sketching code.
