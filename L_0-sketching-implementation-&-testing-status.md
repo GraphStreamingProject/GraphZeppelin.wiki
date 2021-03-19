@@ -134,18 +134,18 @@ I have no clue what they are and how they work, but it might be worth looking in
 10^6 updates for each run
 
 Maybe optimizations weren't enabled for the boost runtimes, that could be causing the 20x slowdown.
-|Vector size|Boost multiprecision|Native|hash+xor|inline,hash+xor|
-|-|-|-|-|-|
-|10^3 |110.678|5.43079|2.86827|1.64006|
-|10^4 |192.773|9.73575|5.2734 |3.07678|
-|10^5 |281.799|14.1229|7.41999|4.15527|
-|10^6 |387.783|19.1509|10.0366|5.99906|
-|10^7 |533.402|26.7054|14.4372|8.40956|
-|10^8 |668.878|33.618 |18.7456|10.6028|
-|10^9 |818.414|41.2379|21.9179|12.6764|
-|10^10|1654.09|70.9191|29.1174|16.9599|
-|10^11|1911.86|82.8579|34.03  |19.893 |
-|10^12|2099.64|93.1091|39.7805|23.0413|
+|Vector size|Boost multiprecision|Native|hash+xor|inline,hash+xor|column optimization|
+|-|-|-|-|-|-|
+|10^3 |110.678|5.43079|2.86827|1.64006|0.33727 |
+|10^4 |192.773|9.73575|5.2734 |3.07678|0.466436|
+|10^5 |281.799|14.1229|7.41999|4.15527|0.521033|
+|10^6 |387.783|19.1509|10.0366|5.99906|0.603263|
+|10^7 |533.402|26.7054|14.4372|8.40956|0.720604|
+|10^8 |668.878|33.618 |18.7456|10.6028|0.811287|
+|10^9 |818.414|41.2379|21.9179|12.6764|0.918864|
+|10^10|1654.09|70.9191|29.1174|16.9599|1.0602  |
+|10^11|1911.86|82.8579|34.03  |19.893 |1.07846 |
+|10^12|2099.64|93.1091|39.7805|23.0413|1.15421 |
 
 ### Hash+xor
 
@@ -204,3 +204,16 @@ The failure rates are still low, which is why I didn't notice that I was not doi
 One nice thing about xor is that we don't have to worry about overflow either, and we can just keep `a` as a 64 bit int, and it should be able to handle graphs with up to 6074001000 vertices.
 
 So do we keep deltas and use the original `a` update method, or do we get rid of deltas entirely and use `a^=index`? (in both methods, `c^=h(index)`)
+
+### Bucket column optimization
+
+David suggested that instead of using a different seed for each bucket, we can combine "columns" of buckets with decreasing mu guesses.
+So we do one hash call using both the column index of the bucket and the update index, and use the resulting number of trailing zeroes as the number of buckets to update in the column.
+
+Here's an example of one column, with 1 being the indices a bucket contains:
+
+     Bucket0:11111111
+     Bucket1:10011010
+     Bucket2:00001010
+     Bucket3:00001000
+This saves a whole log factor of hash calls off the runtime for updating sketches.
