@@ -5,7 +5,7 @@ The above plot displays the space curves for 3 competitors (Networkx's edge list
 
 We can now estimate how long it will take for our algorithm to run on the input sizes specified by these break-even points.
 ![](https://i.imgur.com/3cnWwkY.png)
-We can see that the ~62% reduction in space makes an enormous difference in the length of time required to "beat" the Boost adjacency matrix algorithm - 30 hours as opposed to hundreds.  This suggests that space savings are crucially valuable and that we are nearing the point at which several more iterations of runtime optimization (vectorizing sketch updates, distributing work via Spark, multithreading, buffering via WODS) are all that is required to make our algorithm feasible on inputs that alternative tools cannot match.
+We can see that the ~62% reduction in space from our current implementation to my proposed trimmed-bucket implementation makes an enormous difference in the length of time required to "beat" the Boost adjacency matrix algorithm - 30 hours as opposed to hundreds.  This suggests that space savings are crucially valuable and that we are nearing the point at which several more iterations of runtime optimization (vectorizing sketch updates, distributing work via Spark, multithreading, buffering via WODS) are all that is required to make our algorithm feasible on inputs that alternative tools cannot match.
 
 Further areas to consider:
 * What do we need to know to make similar comparisons for existing external-memory graph solutions?
