@@ -8,7 +8,7 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Kenny: Implement the suggestion based on trying fewer hash calls that should result in having log N less buckets. 
 * Abi/Tyler: Still working with Tyler to integrate Swig and spark to work without issues. 
 * Victor: Chase down failing tests. 
-* David: Figure out how large inputs need to be for us to beat competition.
+* David: Figure out how large inputs need to be for us to beat competition [(click here!)](https://github.com/Abi1024/StreamingGraphAlgo/wiki/Current-performance-estimates).
 
 # Past Deadlines
 <details>
