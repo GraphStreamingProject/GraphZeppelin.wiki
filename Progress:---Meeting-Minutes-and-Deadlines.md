@@ -2,6 +2,18 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
 
+## Thursday 3/25/2021
+* David, Ahmed: Determine how our model competes in the external memory world
+* Kenny: Toy model (xor-ing multiple things together) using AVX2/AVX512
+* David, Victor: Implement a first pass of I/O-efficient sketch querying
+* Abi, Tyler: Nail down interop issues
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Monday 3/22/2021
 * Evan: Take Victor's setup for limiting memory and apply to Toku.
 * Ahmed: Figure out the lower bound for I/o complexity of the external graph algorithms explored in the survey paper. 
@@ -9,12 +21,6 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Abi/Tyler: Still working with Tyler to integrate Swig and spark to work without issues. 
 * Victor: Chase down failing tests. 
 * David: Figure out how large inputs need to be for us to beat competition [(click here!)](https://github.com/Abi1024/StreamingGraphAlgo/wiki/Current-performance-estimates).
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Thursday 3/18/2021
 * Kenny: Try making contains guesses not independent, 1 call for each set of levels.
@@ -56,12 +62,19 @@ Click to reveal
 
 </details>
 
-
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| x Abi | Evan | Victor | Ahmed | Kenny |
+| Abi | Evan | x Victor | Ahmed | Kenny |
 
+## Monday 3/22/2021
+* David: Our progress is good, but we need to be [faster and smaller](https://github.com/Abi1024/StreamingGraphAlgo/wiki/Current-performance-estimates) if we want to clearly beat our competition.
+* Ahmed: 2 external graph processing models are pretty good, in I/O. CLIP is a better framework, experimentally. [GraphChi](https://www.cs.cmu.edu/~blelloch/papers/KSB14.pdf) is a good implementation within an existing framework with good complexity (log(V/M)*SORT(E)).
+* Kenny: Reusing generated hashes for each "column" with the same guess of \mu gives us a good speedup, which grows smoothly.
+* David: This looks very good, and implies our impl now grows with logN, as opposed to log^3(N) or log^2(N). But we can maybe be faster with vectorized operations.
+* Alex: We can probably write everything with AVX2 in mind, since the tech is like 7 years old now. Since our new lab machine has AVX512, we can have preprocessor directives to detect it and write code to take advantage of that.
+* Victor: Failing tests are fixed. No changes were necessary for graph or sketch; it was a problem with the tests themselves.
+* David: Since we probably will have access to SplinterDB, homebrewing a WOD is a second-order concern. We should look at implementing the Boruvka portion now.
 
 ## Thursday 3/18/2021
 * Evan: Most of the time spent is in bucket::contains. 
