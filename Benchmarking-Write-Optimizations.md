@@ -11,9 +11,9 @@ Total size of data structure is calculated as 64 * log(n)^3 * n. (This seems to 
 |3000           |8,547,139        | 296 MB             | 23m 17s     | 13m 39.8s| 58.7%             |
 
 ## Hash Improvement
-|Number of Nodes| Length of Stream| Data-structure Size|No WODS    |Toku (w/out improve)| Toku (with)|Relative Difference|
-|---------------|-----------------|--------------------|-----------|--------------------|------------|-------------------|
-|5000           |274,400,821      | 590 MB             |16m 42.4s  |                    |            |                   |
+|Number of Nodes| Length of Stream| Data-structure Size|No WODS (new)|Toku (w/out improve)| Toku (with)|Relative Difference|
+|---------------|-----------------|--------------------|-------------|--------------------|------------|-------------------|
+|5000           |274,400,821      | 590 MB             |16m 42.4s    |                    |            |                   |
 
 
 ## Comments
