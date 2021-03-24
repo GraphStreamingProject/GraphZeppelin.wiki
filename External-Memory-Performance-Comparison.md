@@ -46,3 +46,74 @@ The experimental evidence supporting (almost) each edge in the graph may be foun
 
 * The edge from DS-GraphChi to X-Stream is supported by the DS-GraphChi paper.
 * The edge from LigraChi-g to GridGraph is supported by the Wonderland paper.
+
+### LaTeX Source Code
+
+The above "imporvement tree" is incomplete. The LaTeX source code used to generate the above improvement tree using the `tikz` package is provided here for inclusion in other documents or expansion of the tree to include more GPMs and experiments.
+
+<details>
+<summary>
+Click to show
+</summary>
+
+```
+% Node style
+\tikzstyle{textcontainer}=[fill=none, draw=black, shape=rectangle]
+ 
+% Edge style
+\tikzstyle{diredge}=[->]
+
+
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=textcontainer] (0) at (0, 0) {GraphChi};
+		\node [style=textcontainer] (1) at (24, -12) {TurboGraph};
+		\node [style=textcontainer] (2) at (0, -12) {X-Stream};
+		\node [style=textcontainer] (4) at (-12, -12) {LigraChi-g};
+		\node [style=textcontainer] (5) at (24, -18) {MMap};
+		\node [style=textcontainer] (6) at (17.25, -4.25) {BPP};
+		\node [style=textcontainer] (7) at (-24, -12) {PrefEdge};
+		\node [style=textcontainer] (8) at (0, -24) {GridGraph};
+		\node [style=textcontainer] (9) at (-12, -24) {GPSA};
+		\node [style=textcontainer] (10) at (-24, -24) {PathGraph};
+		\node [style=textcontainer] (11) at (-3, -6) {DS-GraphChi};
+		\node [style=textcontainer] (12) at (12, -24) {VENUS};
+		\node [style=textcontainer] (13) at (12, -12) {NXGraph};
+		\node [style=textcontainer] (14) at (12, -36) {AsyncStripe};
+		\node [style=textcontainer] (16) at (0, -36) {MOSAIC};
+		\node [style=textcontainer] (17) at (-24, -36) {Graphene};
+		\node [style=textcontainer] (18) at (24, -24) {GraFBoost (Soft)};
+		\node [style=textcontainer] (19) at (-12, -36) {Wonderland};
+		\node [style=textcontainer] (20) at (0, -48) {CLIP};
+		\node [style=textcontainer] (21) at (24, -30) {V-Part};
+		\node [style=textcontainer] (22) at (24, -36) {LUMOS};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw [style=diredge] (0) to (1);
+		\draw [style=diredge] (0) to (2);
+		\draw [style=diredge] (0) to (4);
+		\draw [style=diredge] (1) to (5);
+		\draw [style=diredge] (0) to (6);
+		\draw [style=diredge] (0) to (7);
+		\draw [style=diredge] (2) to (8);
+		\draw [style=diredge] (2) to (9);
+		\draw [style=diredge] (2) to (10);
+		\draw [style=diredge] (0) to (11);
+		\draw [style=diredge] (11) to (2);
+		\draw [style=diredge] (2) to (12);
+		\draw [style=diredge, bend right=15] (1) to (13);
+		\draw [style=diredge, bend right=15] (13) to (1);
+		\draw [style=diredge] (0) to (13);
+		\draw [style=diredge] (8) to (14);
+		\draw [style=diredge] (8) to (16);
+		\draw [style=diredge] (8) to (17);
+		\draw [style=diredge] (2) to (18);
+		\draw [style=diredge] (4) to (8);
+		\draw [style=diredge] (8) to (19);
+		\draw [style=diredge] (16) to (20);
+		\draw [style=diredge] (18) to (21);
+		\draw [style=diredge] (8) to (22);
+	\end{pgfonlayer}
+\end{tikzpicture}
+```
+</details>
