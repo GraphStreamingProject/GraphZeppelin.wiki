@@ -1,6 +1,7 @@
 # Results Without Memory Limitation
 Full Memory of Lab Computer (32GB) -- Total Runtime including setup, ingestion, and verification (setup and verification should be equal for both).  
-Runtimes averaged across 5 executions.  
+Runtimes averaged across 5 executions for shorter runs and 2 executions for longer ones.  
+It is worth noting that for a variety of reasons TokuDB is a lower bound for the benefits we would see from something like a buffer tree.  
 Total size of data structure is calculated as 64 * log(n)^3 * n. (This seems to match with what the Machine is reporting)
 
 ## No Hash Improvement
