@@ -1,0 +1,42 @@
+# The External Memory Connected Components Model Landscape
+
+## Improvements in External Memory Connected Components Performance
+
+![](https://imgur.com/a/8uKsj50)
+
+Each node in the above tree represents a fully external memory (EM) graph processing model (GPM) in which connected components (CC) is implemented. Each directed edge indicates that the destination node GPM demonstrates a CC algorithm which is faster than the CC algorithm implemented in the source node GPM. The requirement for such a demonstration is an experiment comparing the performance of the two algorithms across graphs varying in scale on identical hardware in the same environment. The sources to the studies supporting each edge is provided below in the references section. 
+
+### Things to note
+
+* Although X-Stream is technically not a fully EM GPM, it is included because it is used as a performance milestone for many other fully EM GPMs.
+
+### References
+
+The experimental evidence supporting (almost) each edge in the graph may be found in the original publication of its destination node GPM.
+
+* [GraphChi](https://www.usenix.org/system/files/conference/osdi12/osdi12-final-126.pdf) 
+* [X-Stream](https://dl.acm.org/doi/abs/10.1145/2517349.2522740)
+* [TurboGraph](https://www.site.uottawa.ca/~nat/Courses/csi5387_Winter2014/paper1.pdf)
+* [LigraChi-g](https://www.cl.cam.ac.uk/~ey204/teaching/ACS/R244_2019_2020/papers/nguyen_SOSP_2013.pdf)
+* [MMap](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4389765/)
+* [PrefEdge](https://www.repository.cam.ac.uk/bitstream/handle/1810/280664/systor_accepted_version.pdf?sequence=3)
+* [BPP](https://arxiv.org/pdf/1401.2327.pdf)
+* [GridGraph](https://www.usenix.org/system/files/conference/atc15/atc15-paper-zhu.pdf)
+* [GPSA](https://www.researchgate.net/profile/Hao-Chen-68/publication/307695688_GPSA_A_Graph_Processing_System_with_Actors/links/5bd58a5ea6fdcc3a8daaa63a/GPSA-A-Graph-Processing-System-with-Actors.pdf)
+* [PathGraph](https://ieeexplore.ieee.org/abstract/document/7384525)
+* [DS-GraphChi (GraphChi with dynamic shards)](https://www.usenix.org/system/files/conference/atc16/atc16_paper-vora.pdf)
+* [VENUS](https://ieeexplore.ieee.org/abstract/document/7335621)
+* [NXGraph](https://arxiv.org/pdf/1510.06916.pdf)
+* [AsyncStripe](http://ir.nsfc.gov.cn/paperDownload/ZD2963518.pdf)
+* [Graphene](https://www.usenix.org/system/files/conference/fast17/fast17-liu.pdf)
+* [MOSAIC](https://dl.acm.org/doi/abs/10.1145/3064176.3064191)
+* [GraFBoost (Soft)](https://par.nsf.gov/servlets/purl/10077397)
+* [Wonderland](https://dl.acm.org/doi/pdf/10.1145/3296957.3173208)
+* [CLIP](https://ieeexplore.ieee.org/abstract/document/8416754)
+* [V-Part](https://www.usenix.org/system/files/fast19-elyasi.pdf)
+* [LUMOS](https://www.usenix.org/system/files/atc19-vora.pdf)
+
+#### Exceptional edges
+
+* The edge from DS-GraphChi to X-Stream is supported by the DS-GraphChi paper.
+* The edge from LigraChi-g to GridGraph is supported by the Wonderland paper.
