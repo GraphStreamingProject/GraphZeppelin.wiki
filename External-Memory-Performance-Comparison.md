@@ -1,5 +1,3 @@
-# The External Memory Connected Components Model Landscape
-
 ## Improvements in External Memory Connected Components Performance
 
 ![](https://imgur.com/a/8uKsj50)
@@ -9,6 +7,12 @@ Each node in the above tree represents a fully external memory (EM) graph proces
 ### Things to note
 
 * Although X-Stream is technically not a fully EM GPM, it is included because it is used as a performance milestone for many other fully EM GPMs.
+* NXGraph demonstrates it is faster than TurboGraph for 
+* NXGraph claims speedups over GridGraph and MMap, however these experiments involve a single iteration of PageRank for a single graph. 
+* Mosaic and Graphene are the first fully EM GPMs which support computations on graphs with 1 trillion edges.
+* MOSAIC is the first major GPM to begin exploiting NVMe architecture. GraFBoost follows suit, while CLIP extends optional leveraging of NVMe.
+* Graphene excludes preprocessing time from its performance comparison, simply claiming that competitor preprocessing time is "similar or longer"
+* CLIP compares itself to MOSAIC on a commodity PC, without the massively-parallel Xeon Phi processors MOSAIC was intended to leverage for its graph computation. The MOSAIC paper contains CPU-only tests which still prove it is superior to GridGraph, however it should be understood that CLIP has only been shown to be superior this CPU-only version of MOSAIC, and that for massive graphs (>256 GB representation size) the full MOSAIC framework may or may not outperform CLIP.
 
 ### References
 
