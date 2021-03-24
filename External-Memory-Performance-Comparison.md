@@ -1,6 +1,7 @@
 ## Improvements in External Memory Connected Components Performance
 
-![](https://imgur.com/a/8uKsj50)
+![](https://imgur.com/a/8uKsj50.png)
+![](https://imgur.com/a/aOdiY0N)
 
 Each node in the above tree represents a fully external memory (EM) graph processing model (GPM) in which connected components (CC) is implemented. Each directed edge indicates that the destination node GPM demonstrates a CC algorithm which is faster than the CC algorithm implemented in the source node GPM. The requirement for such a demonstration is an experiment comparing the performance of the two algorithms across graphs varying in scale on identical hardware in the same environment. The sources to the studies supporting each edge is provided below in the references section. 
 
