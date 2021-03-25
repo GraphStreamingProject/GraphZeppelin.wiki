@@ -2,17 +2,26 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
 
-## Thursday 3/25/2021
-* David, Ahmed: Determine how our model competes in the external memory world
-* Kenny: Toy model (xor-ing multiple things together) using AVX2/AVX512
-* David, Victor: Implement a first pass of I/O-efficient sketch querying
-* Abi, Tyler: Nail down interop issues
+## Monday 3/29/2021
+* Zhang gang: merge hash-xor into main branch.   
+* Kenny: repeat vectorized sketch update experiments on lab machine, verify that AVX512 is enabled, and devise "dummy" code (independent from sketching) to benchmark vectorization on a few basic functions just to see if a speed-up can be achieved.
+* Victor: wrangle bugs and continue development of post-processing.
+* Ahmed: contact David and formalize a proof of the happy accident that is our current xor-hashing.
+* Abi: revisit "short" fix for serialization issues with Tyler (if possible), otherwise begin "long" fix of modifying Kenny and Victor's C++ code to work with SWIG.
+* Evan: begin work on multi-threading updates.
+
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+## Thursday 3/25/2021
+* David, Ahmed: Determine how our model competes in the external memory world
+* Kenny: Toy model (xor-ing multiple things together) using AVX2/AVX512
+* David, Victor: Implement a first pass of I/O-efficient sketch querying
+* Abi, Tyler: Nail down interop issues
 
 ## Monday 3/22/2021
 * Evan: Take Victor's setup for limiting memory and apply to Toku.
@@ -65,7 +74,15 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | x Victor | Ahmed | Kenny |
+| Abi | Evan | Victor | x Ahmed | Kenny |
+
+## Thursday 3/25/2021
+
+* Abi: "short" fix for serialization issues, which consisted of adding methods to python side, proved bust.
+* Evan: 30% speed-up on Toku for medium sized graphs with latest xor hashing update, need a bit more time to incorporate kenny's most recent changes to the batch updates.
+* Kenny: Unsure if vectorization will result in an actual speed-up. Preliminary experiments on his machine actually reveal a marginal slow-down (thousandths of a second). Seems attention should be shifted to vectorizing the hashing for set containment instead.
+* Victor: Post-processing still a work in progress. Need to devise an I/O framework to begin integrating other code. The repo needs some restructuring to reflect our most recent developments in sketching.
+* Ahmed: (temporarily) finished surveying existing CC implementations in external memory. The experimental evidence does not reveal relevant competition as clearly as hoped. Attempted to formalize proof of our current XOR hashing which defines "a" with XORing as well, but unsure how 2-universality of hash family is sufficient.
 
 ## Monday 3/22/2021
 * David: Our progress is good, but we need to be [faster and smaller](https://github.com/Abi1024/StreamingGraphAlgo/wiki/Current-performance-estimates) if we want to clearly beat our competition.
