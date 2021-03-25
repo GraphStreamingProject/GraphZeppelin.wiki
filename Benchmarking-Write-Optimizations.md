@@ -16,7 +16,7 @@ Total size of data structure is calculated as 64 * log(n)^3 * n. (This seems to 
 |---------------|-----------------|--------------------|-------------|--------------------|------------|-------------------|
 |1000           |949,037          | 63 MB              |15.5s        | 41.8s              |     ?      | 269% / ?          |
 |5000           |274,400,821      | 590 MB             |16m 42.4s    | 30m 50.7s          |     ?      | 184% / ?          |
-|10000          |1,118,796,915    | 1.5 GB             |1hr 27m 27s  | 2hr 34m 32.5s      |     ?      | 178% / ?               |
+|10000          |1,118,796,915    | 1.5 GB             |1hr 27m 27s  | 2hr 34m 32.5s      | 44m 27.5s  | 178% / 50.8%               |
 
 ## Comments
 As we can see the performance of Toku relative to the standard implementation is improving as the number of nodes and the length of the stream increases.
