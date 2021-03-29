@@ -1,6 +1,24 @@
 NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
+* Tyler and Abi: can take next steps on serialization issues. 
+  Easiest is probably boost so they'll try that.
+
+* Kenny: Optimizations - eliminate the duplication of the bucket which has everything. Also multithreading with Evan and Victor. If done with multithreading- finish up largeSketchTesting.
+
+* Victor: Multithreading with Kenny and Evan. If done with multithreading- finish up largeSketchTesting.
+
+* Evan: Multithreading with Kenny and Victor.
+
+* Ahmed: Note down workloads used. Talk with David/Evan about external memory algorithms and the performance they were seeing. Potentially later -> Find real world graphs that have our properties. Or benchmarks that can be adjusted to our use case.
+
+
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
 
 ## Monday 3/29/2021
 * Zhang gang: merge hash-xor into main branch.   
@@ -9,13 +27,6 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Ahmed: contact David and formalize a proof of the happy accident that is our current xor-hashing.
 * Abi: revisit "short" fix for serialization issues with Tyler (if possible), otherwise begin "long" fix of modifying Kenny and Victor's C++ code to work with SWIG.
 * Evan: begin work on multi-threading updates.
-
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Thursday 3/25/2021
 * David, Ahmed: Determine how our model competes in the external memory world
