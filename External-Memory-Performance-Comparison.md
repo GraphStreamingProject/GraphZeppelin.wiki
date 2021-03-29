@@ -34,11 +34,37 @@ Below are the graph data sets used by some of the most popular GPMs. Most other 
 
 #### X-Stream (2013)
 
+| Graph Name | # Vertices | # Edges |
+|-|-|-|
+|netflix|0.5M|0.1B|
+|Twitter|41.7M|1.4B|
+|Friendster|65.6M|1.8B|
+|sk-2005|50.6M|1.9B|
+|yahoo-web|1.4B|6.6B|
+
+The netflix graph is bipartite.
+
 #### GridGraph (2015)
+
+| Graph Name | # Vertices | # Edges |
+|-|-|-|
+|LiveJournal|4.85M|69M|
+|Twitter|61.6M|1.47B|
+|UK|106M|3.74B|
+|Yahoo|1.41B|6.64B|
 
 #### MOSAIC (2016)
 
+| Graph Name | # Vertices | # Edges |
+|-|-|-|
+|rmat24|16.8M|0.3B|
+|twitter|41.6M|1.5B|
+|rmat27|134.2M|2.1B|
+|uk2007-05|105.8M|3.7B|
+|hyperlink14|1.7246B|64.4B|
+|rmat-trillion|4.2949B|1T|
 
+Note: **rmat** data sets are synthetic graphs.
 
 ### References
 
