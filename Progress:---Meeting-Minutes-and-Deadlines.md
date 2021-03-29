@@ -1,6 +1,7 @@
 NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
+## Thursday 04/01/2021
 * Tyler and Abi: can take next steps on serialization issues. 
   Easiest is probably boost so they'll try that.
 
@@ -11,8 +12,6 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Evan: Multithreading with Kenny and Victor.
 
 * Ahmed: Note down workloads used. Talk with David/Evan about external memory algorithms and the performance they were seeing. Potentially later -> Find real world graphs that have our properties. Or benchmarks that can be adjusted to our use case.
-
-
 
 # Past Deadlines
 <details>
