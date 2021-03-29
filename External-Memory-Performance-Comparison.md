@@ -16,6 +16,22 @@ Each node in the above tree represents a fully external memory (EM) graph proces
 * Though LUMOS does not explicitly implement a CC algorithm, the original paper proves that it performs [label propagation](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.14.3864&rep=rep1&type=pdf) faster than GridGraph. Label Propagation is the basis for most CC algorithms implemented by GPMs, including GridGraph.
 * Similarly, V-Part compares BFS instead of CC against GraFBoost, however these similar "traversal" algorithms are essentially just different versions of the aforementioned label propagation and thus exhibit similar runtimes across GPMs.
 
+### Test Graphs
+
+Below are the graph data sets used by some of the most popular GPMs. Most other GPMs evaluate themselves on some subset of these graphs as well.
+
+#### GraphChi
+
+
+
+#### X-Stream
+
+#### GridGraph
+
+#### MOSAIC
+
+
+
 ### References
 
 The experimental evidence supporting (almost) each edge in the graph may be found in the original publication of its destination node GPM.
