@@ -84,7 +84,21 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | Victor | x Ahmed | Kenny |
+| Abi | Evan | Victor | Ahmed | x Kenny |
+
+## Monday 3/29/2021
+* Abi and Tyler talked briefly about fixing serialization issues in swig. How to serialize swig objects in pickle is a issue.
+* Evan seeing 25% improvement with toku.
+* Kenny doesn't think vectorization will help too much but we might see a small improvement from it. Trailing zeros in a hash being what we use for updates means that we are often only updating a few buckets. We could see a small improvement if we used vectorization inside a bucket for updates. Therefore doing one vector operation instead of 2 XORs. 
+  * Speeding up hashing through AVX? xxHash3 better than xxHash64. 
+  * Bucket that contains everything is duplicated log(n) times. Theoretically should be okay to collapse into a single bucket shared amongst the log(n) bucket 'groups'?
+  * David has an idea of how to shrink datastructure a little bit more.
+
+* Victor has a single machine, single thread implementation of the buffer tree working. 2 ways to do IOs, 1. filesystem, 2. throw up hands and let OS handle paging. Wants to check this on the lab machine.
+
+* Ahmed: Proof updates. David says that 2 wise independent hash functions should be good enough and should make the proof easier. The idea is to fix the current value of c and what is that probability that if the bucket isn't good but it looks like it is good. Trick is to consider the penultimate c value.
+  * Trillion edge graphs in 2 hours with external memory graph algorithms. Is this because of super special nice memory which allows them to process super fast?
+  * Our algorithm is good in different datasets than what other folks run their experiments upon. We need the right datasets: we need dense, big graphs. If we run on their benchmarks we will run poorly. 
 
 ## Thursday 3/25/2021
 
