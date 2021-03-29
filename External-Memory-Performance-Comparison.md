@@ -20,15 +20,23 @@ Each node in the above tree represents a fully external memory (EM) graph proces
 
 Below are the graph data sets used by some of the most popular GPMs. Most other GPMs evaluate themselves on some subset of these graphs as well.
 
-#### GraphChi
+#### GraphChi (2012)
 
+| Graph Name | # Vertices | # Edges |
+|-|-|-|
+|live-journal|4.8M|69M|
+|netflix|0.5M|99M|
+|domain|26M|0.37B|
+|twitter-2010|42M|1.5B|
+|uk-2007-05|106M|3.7B|
+|uk-union|133M|5.4B|
+|yahoo-web|1.4B|6.6B|
 
+#### X-Stream (2013)
 
-#### X-Stream
+#### GridGraph (2015)
 
-#### GridGraph
-
-#### MOSAIC
+#### MOSAIC (2016)
 
 
 
