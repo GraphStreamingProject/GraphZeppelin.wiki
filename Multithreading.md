@@ -1,6 +1,7 @@
 # Super-node level Parallelism
 
 With 5000 nodes, 23 million updates, etc.
+* Do not trust these numbers. They are almost certainly wrong. The trend is the important part.
 
 | Type          | Runtime (min) |
 |---------------|---------------|
