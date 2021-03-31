@@ -4,6 +4,7 @@ With 5000 nodes, 23 million updates, etc.
 
 | Type          | Runtime (min) |
 |---------------|---------------|
+| Standard      | 11.75         |
 |Toku (no multi)| 26.88         |
 | 1 thread      | 25.76         |
 | 2 threads     | 14.99         |
