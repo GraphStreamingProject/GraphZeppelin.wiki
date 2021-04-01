@@ -1,6 +1,20 @@
 NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
+
+## Monday 4/5/2021
+* Victor: Implement sketch level parallelism
+* Kenny: Figure out proper statistical sketch testing, set up meeting with Victor,David,Kenny
+* Kenny: Million nodes, how much bucket repetition?
+* Evan: (touch base in distributed meeting)
+* Ahmed (with Victor as guide to codebase): get familiar for code base, begin work on bipartite algorithm
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Thursday 04/01/2021
 * Tyler and Abi: can take next steps on serialization issues. 
   Easiest is probably boost so they'll try that.
@@ -12,12 +26,6 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Evan: Multithreading with Kenny and Victor.
 
 * Ahmed: Note down workloads used. Talk with David/Evan about external memory algorithms and the performance they were seeing. Potentially later -> Find real world graphs that have our properties. Or benchmarks that can be adjusted to our use case.
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Monday 3/29/2021
 * Zhang gang: merge hash-xor into main branch.   
@@ -84,7 +92,33 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | Victor | Ahmed | x Kenny |
+| x Abi | Evan | Victor | Ahmed | Kenny |
+
+## Thusday 4/1/2021
+* Lab machine is back up
+* Abi: SWIG is still annoying. Tried to add serialization on cpp side, but no luck. StackOverflow suggests PyBind? Talk with Tyler about this.
+* David: Does Spark GraphX need enough combined memory throughout the workers to hold the entire graph? Don't think so, RDD sits on disk.
+* Victor, Kenny, Evan: Multithreading plans: supernode level parallelism, or sketch level parallelism.
+  * Assuming someone running our code will have a decent number of cores, lab machine is 20
+  * Sketch level: there are log(n) sketches per supernode, if n=1e6, log(n)=20, we can do 1 core per sketch
+  * Supernode level: whenever we get a batch of updates from toku, send that batch to a worker
+  * Problem: Adversarial graph: a bunch of updates all with one common endpoint. Hammers on a supernode.
+    Probable solution: instead of acting on the supernode, calculate a delta and do a locked update using delta to the sketch afterwards.
+  * Performance: At some point, we reach a limit where adding more threads doesn't increase performance.
+    * Smallest case (1000 nodes): more threads decreases performance, could be due to locking overhead.
+    * Toku being a problem: queries are a source of locking, aren't cheap. Insertions and flushes can block each other.
+    * Might be time to switch to other write-optimized data structure.
+* David: Building on top of connected components algorithm:
+  * There's some number of connected components in original graph.
+  * We can do some sort of transformed graph, and find some number of connected components in transformed graph.
+  * If transformed graph has double the number of connected components of original graph, then original graph is bipartite.
+  * Transformation:
+    * Double each original node `u` into `u_red` and  `u_blue` pair.
+    * For each original edge `(u,v)`, connect `u_red` to `v_blue` and `u_blue` to `v_red`.
+    * Note that this transformation can be done edge by edge, so we can do it while streaming.
+* Alex: Splinter:
+  * If someone wants to use Splinter, some form signing has to happen about who owns what code.
+  * If everything goes well, could start using by next week.
 
 ## Monday 3/29/2021
 * Abi and Tyler talked briefly about fixing serialization issues in swig. How to serialize swig objects in pickle is a issue.
