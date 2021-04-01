@@ -1,20 +1,18 @@
 # Super-node level Parallelism
 
-With 5000 nodes, 23 million updates, etc.
-* Do not trust these numbers. They are almost certainly wrong. The trend is the important part.
+Runtime in milliseconds  
+| Type       | 1000 nodes | 5000 nodes | 10000 nodes | 15000 nodes |
+|------------|------------|------------|-------------|-------------|
+| Standard   | 14166      | 702755     | 3462894     |             |
+| TokuDB     | 18207      |            |             |             |
+| 1 thread   | 18924      | 512953     | 4453396     |             |
+| 2 threads  | 26564      | 396327     | 2880523     |             |
+| 4 threads  | 113812     | 438094     | 1275659     |             |
+| 8 threads  | 134408     |            | 1276715     |             |
+| 16 threads | 154169     |            |             |             |
 
-| Type          | Runtime (min) |
-|---------------|---------------|
-| Standard      | 11.75         |
-|Toku (no multi)| 26.88         |
-| 1 thread      | 25.76         |
-| 2 threads     | 14.99         |
-| 4 threads     | 9.86          |
-| 8 threads     | 7.52          |
-| 16 threads    | 7.67          |
 
-### Flat-line at 16
-Because of max number of concurrent Toku queries and maybe other issues which I don't know about. Will require some more investigation but I do believe that it will not be an issue with the buffer tree.
 #### Other Ideas
 - Two threads for insertion so we can move results of queries to a buffer (insertion to sketch is long part)
+- Sketch level parallelism
  
