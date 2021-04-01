@@ -97,6 +97,7 @@ Rotation (x indicates next minute-taker):
 ## Thusday 4/1/2021
 * Lab machine is back up
 * Abi: SWIG is still annoying. Tried to add serialization on cpp side, but no luck. StackOverflow suggests PyBind? Talk with Tyler about this.
+  ![](https://pics.awwmemes.com/heckoverflow-how-do-i-a-bork2121-you-do-b-thedudehimself-41938229.png)
 * David: Does Spark GraphX need enough combined memory throughout the workers to hold the entire graph? Don't think so, RDD sits on disk.
 * Victor, Kenny, Evan: Multithreading plans: supernode level parallelism, or sketch level parallelism.
   * Assuming someone running our code will have a decent number of cores, lab machine is 20
