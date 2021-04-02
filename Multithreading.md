@@ -22,6 +22,7 @@ Following the 0.95, 0.5 scheme. Number within brackets is updates per second.
 - In the last half or quarter of the process the insertion threads are very stagnant (less than 50% initialization) this gets worse as the number of threads increase. This shouldn't be happening unless my code is very wrong or there is something weird happening with Toku. Not sure yet.
 
 #### Other Ideas
+- Mutexes vs spinlocks. Some online resources say mutex will handle high contention better and will be more performant even on small critical regions.
 - Two threads for insertion so we can move results of queries to a buffer (insertion to sketch is long part) (nah)
 - Sketch level parallelism
  
