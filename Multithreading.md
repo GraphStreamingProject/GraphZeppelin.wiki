@@ -9,6 +9,7 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 |Nodes               | 1000       | 5000        | 10000       | 15000       |
 |--------------------|------------|-------------|-------------|-------------|
 |**Edge Updates**    | 10^6       | ~2.4 x 10^7 | ~9.5 x 10^7 | ~2.1 x 10^8 |
+|**Datastruct Size** | 63MB       | 590MB       | 1.5GB       | 2.5 GB      |
 | Runtime Standard   |14.2s [67k] | 11.7m [33k] | 57.7m [27k] | 139m [25k]  |
 | Runtime TokuDB     |18.2s [52k] |             |             | 128m [27k]  |
 | Runtime 1 thread   |18.9s [50k] | 8.6m [46k]  | 74.2m [21k] |             |
