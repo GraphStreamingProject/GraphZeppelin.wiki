@@ -6,7 +6,7 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Victor: Implement sketch level parallelism
 * Kenny: Figure out proper statistical sketch testing, set up meeting with Victor,David,Kenny
 * Kenny: Million nodes, how much bucket repetition?
-* Evan: (touch base in distributed meeting)
+* Evan: Figure out weird multithreading stuff.
 * Ahmed (with Victor as guide to codebase): get familiar for code base, begin work on bipartite algorithm
 
 # Past Deadlines
