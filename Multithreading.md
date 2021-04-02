@@ -5,17 +5,17 @@ Jobs are placed into a queue by TokuDB and taken out of the queue by GraphWorker
 
 ## Experimental Results
 
-Following the 0.95, 0.5 scheme. Number within brackets is updates per second.   
+Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Number within brackets is average updates per second (k is thousand).  
 |Nodes               | 1000       | 5000        | 10000       | 15000       |
 |--------------------|------------|-------------|-------------|-------------|
 |**Edge Updates**    | 10^6       | ~2.4 x 10^7 | ~9.5 x 10^7 | ~2.1 x 10^8 |
-| Runtime Standard   |14.2s[67k]  | 11.7m [33k] | 3462894     | 8360899     |
-| Runtime TokuDB     |18.2s[52k]  |             |             | 7670675     |
-| Runtime 1 thread   |18.9s[50k]  | 8.6m [46k]  | 4453396     |             |
-| Runtime 2 threads  |26.6s[30k]  | 6.6m [60k]  | 2880523     | 7012845     |
-| Runtime 4 threads  |114s[8k]    | 7.3m [54k]  | 1275659     | 5337144     |
-| Runtime 8 threads  |134s[7k]    |             | 1276715     | 4348566     |
-| Runtime 16 threads |154s[6k]    |             |             | 5143580     |
+| Runtime Standard   |14.2s [67k] | 11.7m [33k] | 57.7m [27k] | 139m [25k]  |
+| Runtime TokuDB     |18.2s [52k] |             |             | 128m [27k]  |
+| Runtime 1 thread   |18.9s [50k] | 8.6m [46k]  | 74.2m [21k] |             |
+| Runtime 2 threads  |26.6s [30k] | 6.6m [60k]  | 48.0m [33k] | 117m [30k]  |
+| Runtime 4 threads  |114s [8k]   | 7.3m [54k]  | 21.3m [74k] | 89.0m [39k] |
+| Runtime 8 threads  |134s [7k]   |             | 21.3m [74k] | 72.5m [48k] |
+| Runtime 16 threads |154s [6k]   |             |             | 85.7m [41k] |
 
 #### Issues
 - When inserting with multiple threads fewer updates then expected are processed (something wrong with locking etc).
