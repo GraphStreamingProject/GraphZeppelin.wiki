@@ -6,16 +6,16 @@ Jobs are placed into a queue by TokuDB and taken out of the queue by GraphWorker
 ## Experimental Results
 
 Runtime in milliseconds. Following the 0.95, 0.5 scheme.  
-|Nodes               | 1000       | 5000       | 10000       | 15000       |
-|--------------------|------------|------------|-------------|-------------|
-|**Edge Updates**    | 949,037    | 23,745,238 | 94,990,488  | 213,735,735 |
-| Runtime Standard   | 14166      | 702755     | 3462894     | 8360899     |
-| Runtime TokuDB     | 18207      |            |             | 7670675     |
-| Runtime 1 thread   | 18924      | 512953     | 4453396     |             |
-| Runtime 2 threads  | 26564      | 396327     | 2880523     | 7012845     |
-| Runtime 4 threads  | 113812     | 438094     | 1275659     | 5337144     |
-| Runtime 8 threads  | 134408     |            | 1276715     | 4348566     |
-| Runtime 16 threads | 154169     |            |             | 5143580     |
+|Nodes               | 1000       | 5000        | 10000       | 15000       |
+|--------------------|------------|-------------|-------------|-------------|
+|**Edge Updates**    | 10^6       | ~2.4 x 10^7 | ~9.5 x 10^7 | ~2.1 x 10^8 |
+| Runtime Standard   | 14.2 sec   | 11.7 min    | 3462894     | 8360899     |
+| Runtime TokuDB     | 18.2 sec   |             |             | 7670675     |
+| Runtime 1 thread   | 18.9 sec   | 8.6 min     | 4453396     |             |
+| Runtime 2 threads  | 26.6 sec   | 6.6 min     | 2880523     | 7012845     |
+| Runtime 4 threads  | 113.8 sec  | 7.3 min     | 1275659     | 5337144     |
+| Runtime 8 threads  | 134.0 sec  |             | 1276715     | 4348566     |
+| Runtime 16 threads | 154.2 sec  |             |             | 5143580     |
 
 #### Issues
 - When inserting with multiple threads fewer updates then expected are processed (something wrong with locking etc).
