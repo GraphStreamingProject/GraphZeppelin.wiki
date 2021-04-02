@@ -8,8 +8,8 @@ Runtime in milliseconds. Following the 0.95, 0.5 scheme.
 | Runtime TokuDB     | 18207      |            |             | 7670675     |
 | Runtime 1 thread   | 18924      | 512953     | 4453396     |             |
 | Runtime 2 threads  | 26564      | 396327     | 2880523     | 7012845     |
-| Runtime 4 threads  | 113812     | 438094     | 1275659     |             |
-| Runtime 8 threads  | 134408     |            | 1276715     |             |
+| Runtime 4 threads  | 113812     | 438094     | 1275659     | 5337144     |
+| Runtime 8 threads  | 134408     |            | 1276715     | 4348566     |
 | Runtime 16 threads | 154169     |            |             |             |
 
 
