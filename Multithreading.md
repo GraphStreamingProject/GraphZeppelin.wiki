@@ -1,6 +1,7 @@
 # Super-node level Parallelism
 
 ## Description
+Jobs are placed into a queue by TokuDB and taken out of the queue by GraphWorkers. These workers query Toku for the associated graph updates and then they call batch_update with these updates as input. The only locking is around the queue. We attempt to assert that a node is never within the queue more than once (This may not be successful, still investigating. There are discrepancies between the update counts).
 
 ## Experimental Results
 
