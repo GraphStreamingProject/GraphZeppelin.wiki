@@ -14,7 +14,7 @@ Runtime in milliseconds. Following the 0.95, 0.5 scheme.
 | Runtime 2 threads  | 26564      | 396327     | 2880523     | 7012845     |
 | Runtime 4 threads  | 113812     | 438094     | 1275659     | 5337144     |
 | Runtime 8 threads  | 134408     |            | 1276715     | 4348566     |
-| Runtime 16 threads | 154169     |            |             |             |
+| Runtime 16 threads | 154169     |            |             | 5143580     |
 
 
 #### Other Ideas
