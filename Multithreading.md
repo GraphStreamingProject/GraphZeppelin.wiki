@@ -12,7 +12,7 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 |**Datastruct Size** | 63MB       | 590MB       | 1.5GB       | 2.5 GB      |
 | Runtime Standard   |14.2s [67k] | 11.7m [33k] | 57.7m [27k] | 139m [25k]  |
 | Runtime TokuDB     |18.2s [52k] |             |             | 128m [27k]  |
-| Runtime 1 thread   |18.9s [50k] | 8.6m [46k]  | 74.2m [21k] |             |
+| Runtime 1 thread   |18.9s [50k] | 8.6m [46k]  | 74.2m [21k] | 167m [21k]  |
 | Runtime 2 threads  |26.6s [30k] | 6.6m [60k]  | 48.0m [33k] | 117m [30k]  |
 | Runtime 4 threads  |114s [8k]   | 7.3m [54k]  | 21.3m [74k] | 89.0m [39k] |
 | Runtime 8 threads  |134s [7k]   |             | 21.3m [74k] | 72.5m [48k] |
