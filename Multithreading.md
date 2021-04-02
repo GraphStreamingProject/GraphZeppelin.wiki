@@ -18,10 +18,10 @@ Runtime in milliseconds. Following the 0.95, 0.5 scheme.
 | Runtime 16 threads | 154169     |            |             | 5143580     |
 
 #### Issues
-- When inserting with multiple threads fewer updates then expected are processed (something wrong with locking etc)
-- In the last half or quarter of the process the insertion threads are very stagnant (less than 50% initialization) this gets worse as the number of threads increase.
+- When inserting with multiple threads fewer updates then expected are processed (something wrong with locking etc).
+- In the last half or quarter of the process the insertion threads are very stagnant (less than 50% initialization) this gets worse as the number of threads increase. This shouldn't be happening unless my code is very wrong or there is something weird happening with Toku. Not sure yet.
 
 #### Other Ideas
-- Two threads for insertion so we can move results of queries to a buffer (insertion to sketch is long part)
+- Two threads for insertion so we can move results of queries to a buffer (insertion to sketch is long part) (nah)
 - Sketch level parallelism
  
