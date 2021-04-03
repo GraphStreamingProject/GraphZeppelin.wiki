@@ -18,13 +18,25 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 | Runtime 8 threads  |134s [7k]   |             | 21.3m [74k] | 72.5m [48k] |
 | Runtime 16 threads |154s [6k]   |             |             | 85.7m [41k] |
 
-#### Issues
+## Issues
 - When inserting with multiple threads fewer updates then expected are processed (something wrong with locking etc).
 - In the last half or quarter of the process the insertion threads are very stagnant (less than 50% initialization) this gets worse as the number of threads increase. This shouldn't be happening unless my code is very wrong or there is something weird happening with Toku. Not sure yet.
 - This workload is **bad for TokuDB** because we are querying for everything in the tree by the time the process ends. This is not what toku is optimized for. Though this is a problem even without multithreading, but perhaps multi-thread exacerbates this.
 
-#### Other Ideas
-- Mutexes vs spinlocks. Some online resources say mutex will handle high contention better and will be more performant even on small critical regions.
+### Investigation Via Flamegraphs
+#### Without Multithreading
+![](https://raw.githubusercontent.com/Abi1024/StreamingGraphAlgo/92afa70d23419db08cbf369d79dc60a25c4544d6/flamegraphs/nothread.svg)
+#### Full Runtime Analysis for Multithreaded Setup
+![](https://raw.githubusercontent.com/Abi1024/StreamingGraphAlgo/92afa70d23419db08cbf369d79dc60a25c4544d6/flamegraphs/multi-full.svg)
+#### 60 Seconds: GraphWorkers First Start Working
+![](https://raw.githubusercontent.com/Abi1024/StreamingGraphAlgo/92afa70d23419db08cbf369d79dc60a25c4544d6/flamegraphs/multi-beg.svg)
+#### 60 Seconds: Near the End, GraphWorkers Only 50% CPU Utilization
+![](https://raw.githubusercontent.com/Abi1024/StreamingGraphAlgo/92afa70d23419db08cbf369d79dc60a25c4544d6/flamegraphs/multi-end.svg)
+
+#### What this Tells Us
+
+### Other Ideas
+- Mutexes vs spinlocks vs condition variables. Some online resources say mutex will handle high contention better and will be more performant even on small critical regions.
 - Two threads for insertion so we can move results of queries to a buffer (insertion to sketch is long part) (nah)
 - Sketch level parallelism
  
