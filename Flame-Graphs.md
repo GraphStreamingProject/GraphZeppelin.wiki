@@ -10,6 +10,6 @@ open image in new tab to click around in the graph -- (not working right now for
 [My Source](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html#Examples)
 
 Specifically the commands I used to monitor the cpu activity on the system were:  
-`perf record -a -g -- [command (ie ./experiment)]`   
+`perf record -F 99 -a -g -- [command (ie ./experiment)]`   
 `perf script | ./stackcollapse-perf.pl > out.perf-folded`  
 `./flamegraph.pl out.perf-folded > perf-kernel.svg`
