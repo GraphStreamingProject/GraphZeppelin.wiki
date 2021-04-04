@@ -25,13 +25,13 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 
 ### Investigation Via Flamegraphs
 #### Without Multithreading
-![](https://raw.githubusercontent.com/Abi1024/StreamingGraphAlgo/92afa70d23419db08cbf369d79dc60a25c4544d6/flamegraphs/nothread.svg)
+![](https://github.com/Abi1024/StreamingGraphAlgo/blob/images/flamegraphs/nothread.png?raw=true)
 #### Full Runtime Analysis for Multithreaded Setup
-![](https://raw.githubusercontent.com/Abi1024/StreamingGraphAlgo/92afa70d23419db08cbf369d79dc60a25c4544d6/flamegraphs/multi-full.svg)
+![](https://github.com/Abi1024/StreamingGraphAlgo/blob/images/flamegraphs/multi-full.png?raw=true)
 #### 60 Seconds: GraphWorkers First Start Working
-![](https://raw.githubusercontent.com/Abi1024/StreamingGraphAlgo/92afa70d23419db08cbf369d79dc60a25c4544d6/flamegraphs/multi-beg.svg)
+![](https://github.com/Abi1024/StreamingGraphAlgo/blob/images/flamegraphs/multi-beg.png?raw=true)
 #### 60 Seconds: Near the End, GraphWorkers Only 50% CPU Utilization
-![](https://raw.githubusercontent.com/Abi1024/StreamingGraphAlgo/92afa70d23419db08cbf369d79dc60a25c4544d6/flamegraphs/multi-end.svg)
+![](https://github.com/Abi1024/StreamingGraphAlgo/blob/images/flamegraphs/multi-end.png?raw=true)
 
 #### What this Tells Us
 
