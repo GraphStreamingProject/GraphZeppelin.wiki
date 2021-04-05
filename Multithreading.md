@@ -21,7 +21,7 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 
 ## Threshold Size vs Threads (TODO)
 15000 nodes, 2.1x10^8 edge updates, with data structure size of 2.5GB
-| Threads  | tau 5000  | tau 10000 | tau 20000 |
+| Threads  | tau=5000  | tau=10000 | tau=20000 |
 |----------|-----------|-----------|-----------|
 | 1        |           |           | 183m [19k]|
 | 2        |           |           | 137m [25k]|
