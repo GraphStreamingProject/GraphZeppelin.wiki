@@ -5,6 +5,7 @@ Jobs are placed into a queue by TokuDB and taken out of the queue by GraphWorker
 
 ## Experimental Results
 
+## Data Size vs Threads
 Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Number within brackets is average updates per second (k is thousand).  
 |Nodes               | 1000       | 5000        | 10000       | 15000       |
 |--------------------|------------|-------------|-------------|-------------|
@@ -17,6 +18,15 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 | Runtime 4 threads  |114s [8k]   | 7.3m [54k]  | 21.3m [74k] | 89.0m [39k] |
 | Runtime 8 threads  |134s [7k]   |             | 21.3m [74k] | 72.5m [48k] |
 | Runtime 16 threads |154s [6k]   |             |             | 85.7m [41k] |
+
+## Threshold Size vs Threads (TODO)
+15000 nodes, 2.1x10^8 edge updates, with data structure size of 2.5GB
+| Threads  | tau 5000  | tau 10000 | tau 20000 |
+| 1        |           |           |           |
+| 2        |           |           |           |
+| 4        |           |           |           |
+| 8        |           |           |           |
+| 16       |           |           |           |
 
 ## Issues
 - When inserting with multiple threads occasionally some updates are processed twice. Not yet sure if this is a toku issue or a GraphWorker issue.
