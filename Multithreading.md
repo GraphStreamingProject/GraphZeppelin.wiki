@@ -46,6 +46,7 @@ FlameGraphs generated running upon 5000 nodes with 8 threads to determine what w
 ![](https://github.com/Abi1024/StreamingGraphAlgo/blob/master/flamegraphs/multi-end.png?raw=true)
 
 #### What this Tells Us
+We can see that the issue with performance, especially with a large number of threads, is that there is a lot of waiting for locks or other events. This is represented by the `swapper` task in linux and is visible as an increasing portion of the runtime in the above flame-graphs.
 
 ### Other Ideas
 - Mutexes vs spinlocks vs condition variables. Some online resources say mutex will handle high contention better and will be more performant even on small critical regions.
