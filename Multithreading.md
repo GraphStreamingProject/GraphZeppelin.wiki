@@ -26,7 +26,7 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 | 1        |           |168m [21k] | 183m [19k]|
 | 2        |           |114m [31k] | 137m [25k]|
 | 4        |           |77m  [45k] | 123m [28k]|
-| 8        |           |           | 141m [25k]|
+| 8        |           |71m  [49k] | 141m [25k]|
 | 16       |           |           | 113m [31k]|
 
 ## Issues
