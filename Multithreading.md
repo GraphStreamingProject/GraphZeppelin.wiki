@@ -35,6 +35,7 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 - This workload is **bad for TokuDB** because we are querying for everything in the tree by the time the process ends. This is not what toku is optimized for. Though this is a problem even without multithreading, but perhaps multi-thread exacerbates this.
 
 ### Investigation Via Flamegraphs
+FlameGraphs generated running upon 5000 nodes with 8 threads to determine what was going on with the performance.
 #### Without Multithreading
 ![](https://github.com/Abi1024/StreamingGraphAlgo/blob/images/flamegraphs/nothread.png?raw=true)
 #### Full Runtime Analysis for Multithreaded Setup
