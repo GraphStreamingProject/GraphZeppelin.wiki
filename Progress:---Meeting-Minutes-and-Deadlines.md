@@ -2,6 +2,14 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
 
+## Thursday 4/8/2021
+* Abi: Still bashing our heads trying to fix serialization issue with Boost.
+* Victor: Can run into issues with OpenMP and currently having issues with serialization. Working with Abi to get this resolved.
+* Ahmed: Ask Victor one question and implement code to count the number of connected components
+* Kenny: Work on statistical tests and verify that they can be replicated/reproduced easily.
+* Evan: continue with the Toku experiments and learn more.
+* Alex: Getting Vmware's code so we can use it.
+
 ## Monday 4/5/2021
 * Victor: Implement sketch level parallelism
 * Kenny: Figure out proper statistical sketch testing, set up meeting with Victor,David,Kenny
@@ -93,6 +101,18 @@ Click to reveal
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
 | x Abi | Evan | Victor | Ahmed | Kenny |
+
+## Monday 4/5/2021
+* Abi: Still bashing our heads trying to fix serialization issue with Boost.
+* Victor: Can run into issues with OpenMP and currently having issues with serialization. Working with Abi to get this resolved.
+* Evan: Take the Toku system and run long experiments on it. Pitch: We need to use our own buffer tree or modify Toku/Splinter.
+* Ahmed: Ask Victor one question and implement code to count the number of connected components
+* Kenny: Work on statistical tests and verify that they can be replicated/reproduced easily.
+* David: 
+1) Make data structure smaller. Make constants as small as possible. 
+2) Optimizing ingestion part of stream (pre-processing). Minimizing update cost whether that means using faster hashes or using the hardware more efficiently.
+3) Write-optimized version of data structure
+4) Distributed approach to making things faster.
 
 ## Thusday 4/1/2021
 * Lab machine is back up
