@@ -10,18 +10,18 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Evan: continue with the Toku experiments and learn more.
 * Alex: Getting Vmware's code so we can use it.
 
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Monday 4/5/2021
 * Victor: Implement sketch level parallelism
 * Kenny: Figure out proper statistical sketch testing, set up meeting with Victor,David,Kenny
 * Kenny: Million nodes, how much bucket repetition?
 * Evan: Figure out weird multithreading stuff.
 * Ahmed (with Victor as guide to codebase): get familiar for code base, begin work on bipartite algorithm
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Thursday 04/01/2021
 * Tyler and Abi: can take next steps on serialization issues. 
