@@ -23,8 +23,8 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 15000 nodes, 2.1x10^8 edge updates, with data structure size of 2.5GB
 | Threads  | tau=5000  | tau=10000 | tau=20000 |
 |----------|-----------|-----------|-----------|
-| 1        |           |           | 183m [19k]|
-| 2        |           |           | 137m [25k]|
+| 1        |           |168m [21k] | 183m [19k]|
+| 2        |           |114m [31k] | 137m [25k]|
 | 4        |           |           | 123m [28k]|
 | 8        |           |           | 141m [25k]|
 | 16       |           |           | 113m [31k]|
