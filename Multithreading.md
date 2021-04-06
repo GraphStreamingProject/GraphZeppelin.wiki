@@ -19,7 +19,7 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 | Runtime 8 threads  |134s [7k]   |             | 21.3m [74k] | 72.5m [48k] |
 | Runtime 16 threads |154s [6k]   |             |             | 85.7m [41k] |
 
-## Threshold Size vs Threads (TODO)
+## Threshold Size vs Threads
 15000 nodes, 2.1x10^8 edge updates, with data structure size of 2.5GB
 | Threads  | tau=5000  | tau=10000 | tau=20000 |
 |----------|-----------|-----------|-----------|
@@ -28,6 +28,8 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 | 4        |45m [78k]  |77m  [45k] | 123m [28k]|
 | 8        |45m [78k]  |71m  [49k] | 141m [25k]|
 | 16       |49m [71k]  |83m  [42k] | 113m [31k]|
+
+This is interesting. I expected it to perform better with a larger threshold not a smaller one. My reasoning was that a larger threshold meant each thread could spend longer working on batch_update and relatively less on querying from toku. However, perhaps this makes sense as a more aggressive threshold means that the tree is generally smaller and therefore we will suffer less from the deletes/queries and their locking issues. This is because each of these operations will have a lower amortized cost with a smaller tree size.
 
 ## Issues
 - When inserting with multiple threads occasionally some updates are processed twice. Not yet sure if this is a toku issue or a GraphWorker issue.
