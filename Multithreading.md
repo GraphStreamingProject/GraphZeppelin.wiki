@@ -27,7 +27,7 @@ Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Num
 | 2        |           |114m [31k] | 137m [25k]|
 | 4        |           |77m  [45k] | 123m [28k]|
 | 8        |           |71m  [49k] | 141m [25k]|
-| 16       |           |           | 113m [31k]|
+| 16       |           |83m  [42k] | 113m [31k]|
 
 ## Issues
 - When inserting with multiple threads occasionally some updates are processed twice. Not yet sure if this is a toku issue or a GraphWorker issue.
