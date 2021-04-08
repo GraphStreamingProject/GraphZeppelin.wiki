@@ -2,6 +2,20 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
 
+## Monday 4/12/2021
+* Ahmed: k connected (set of k edges if removed break CC), Testing larger graphs w/ bipartite stuff, Verify that space and time blow up hold
+* Kenny: write this stuff down in the wiki. Need to figure out best constants for size of datastructure so compare p value versus failure rate.
+* Victor: Fix Sketch-Level multi-threading implementation
+* Evan: Keep working on buffer tree, Bug David if he hasn't sent me the information about the Stony Brook Cluster
+* Abi: Create pull request for CMakeLists changes that fixed serialization issues
+
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Thursday 4/8/2021
 * Abi: Still bashing our heads trying to fix serialization issue with Boost.
 * Victor: Can run into issues with OpenMP and currently having issues with serialization. Working with Abi to get this resolved.
@@ -9,12 +23,6 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Kenny: Work on statistical tests and verify that they can be replicated/reproduced easily.
 * Evan: continue with the Toku experiments and learn more.
 * Alex: Getting Vmware's code so we can use it.
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Monday 4/5/2021
 * Victor: Implement sketch level parallelism
@@ -101,6 +109,18 @@ Click to reveal
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
 | x Abi | Evan | Victor | Ahmed | Kenny |
+
+## Thursday 4/8/2021
+* Ahmed: finished bipartite stuff
+* Alex: Splinter still waiting for bureaucratic issues. We will need to sign some stuff (we -- Martin, Michael, and some of the students)
+* Statistical Testing: Probably doesn't need to be very strict for papers. Although, Victor is worried that perhaps we might not find bugs if we aren't strict with our tests.
+* Kenny: has written basic hypothesis testing and has noticed that default bucket repetitions give way better than 1/n failure rates. This is promising for trimming down repetitions.
+* Victor: 
+    * External Memory post-processing -> Sat down with Abi to discuss serialization issues and thinks he's found a solution perhaps. 
+    * Sketch-Level Parallelism -> Is hopeful that openMP will be good for us. Made a mistake in setting up the parallelism which is why he was concerned last meeting.
+* Evan: Did some more tests with Toku. Queries + deletions are killing us especially when tree is big.
+* False Sharing -- issue with 2 variables in the same cache line but this shouldn't be an issue for us because the data that each thread is operating on is much bigger than 64 bytes.
+* Why do we need distributed -- in memory will fit better but alternative could be external memory. Disk bandwidth could be bottleneck for both external and our setup. We only require one scan and they require more. This may be a significant runtime factor. However, our algorithm is bottlenecked by cpu not disk. Distributed setup and help us until we get to disk bandwidth.
 
 ## Monday 4/5/2021
 * Abi: Still bashing our heads trying to fix serialization issue with Boost.
