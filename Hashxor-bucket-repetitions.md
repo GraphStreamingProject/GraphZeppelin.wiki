@@ -12,7 +12,7 @@ Lab machine: Repeat 1000 times, 1 million updates
 |10^8|454.643 seconds|245.54 seconds|1 failure, 140.928 seconds|
 |10^9|498.487 seconds|274.692 seconds|155.656 seconds|
 |10^10|559.091 seconds|292.141 seconds|162.996 seconds|
-|10^11|577.927 seconds|06.222 seconds|177.668 seconds|
+|10^11|577.927 seconds|06.222 seconds? oops i must have cut off a digit, probably was a 3|177.668 seconds|
 |10^12|620.079 seconds|334.595 seconds|191.757 seconds|
 |10^13|677.144 seconds|363.248 seconds|206.288 seconds|
 |10^14|720.308 seconds|377.375 seconds|206.355 seconds|
