@@ -75,3 +75,4 @@ Data presented as openMP/single-threaded time used percentage. Tested on the lab
 |26  |17.2|38.7|24.4|21.1|20.1|
 |28  |45.2|38.4|24.8|19.4|18.9|
 |30  |43.2|40.5|22.6|18.1|17.8|
+![OpenMP experiment](https://imgur.com/a/awkOid2)
