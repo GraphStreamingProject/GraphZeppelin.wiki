@@ -4,7 +4,7 @@ Lab machine: Repeat 1000 times, 1 million updates
 |-|-|-|-|
 |10^1|10 failures, 82.0521 seconds|90 failures, 65.0393 seconds|289 failures, 52.0094 seconds|
 |10^2|1 failure, 133.213 seconds|30 failures, 81.9698 seconds|304 failures, 54.664 seconds|
-|10^3|1 failures, 188.457 seconds|6 failures, 116.514 seconds|99 failures, 71.2486 seconds|
+|10^3|1 failure, 188.457 seconds|6 failures, 116.514 seconds|99 failures, 71.2486 seconds|
 |10^4|248.76 seconds|148.883 seconds|23 failures, 86.28 seconds|
 |10^5|291.848 seconds|163.202 seconds|7 failures, 101.099 seconds|
 |10^6|334.589 seconds|191.865 seconds|5 failures, 119.78 seconds|
