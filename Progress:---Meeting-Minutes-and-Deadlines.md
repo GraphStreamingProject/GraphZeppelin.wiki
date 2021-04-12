@@ -9,7 +9,7 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Victor: Re-run OpenMP experiments with full-length types and omp timer
 * Evan: Multi-level buffer tree implementation
 * Abi: Continue plugging away at SWIG with Tyler
-* Abi: Put together a PR for serialization fixes
+* Abi + Victor: Push a PR for serialization fixes (by Tuesday)
 
 # Past Deadlines
 <details>
