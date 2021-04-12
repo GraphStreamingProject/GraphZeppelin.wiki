@@ -2,19 +2,27 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
 
-## Monday 4/12/2021
+## Thursday 4/15/2021
 * Ahmed: k connected (set of k edges if removed break CC), Testing larger graphs w/ bipartite stuff, Verify that space and time blow up hold
-* Kenny: write this stuff down in the wiki. Need to figure out best constants for size of datastructure so compare p value versus failure rate.
-* Victor: Fix Sketch-Level multi-threading implementation
-* Evan: Keep working on buffer tree, Bug David if he hasn't sent me the information about the Stony Brook Cluster
-* Abi: Create pull request for CMakeLists changes that fixed serialization issues
-
+* Kenny: Run sketch repetition sparsity experiments on graphs
+* Kenny: Sketch experiment where we query as we insert. E.g. count failures every 100 inserts
+* Victor: Re-run OpenMP experiments with full-length types and omp timer
+* Evan: Multi-level buffer tree implementation
+* Abi: Continue plugging away at SWIG with Tyler
+* Abi: Put together a PR for serialization fixes
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+## Monday 4/12/2021
+* Ahmed: k connected (set of k edges if removed break CC), Testing larger graphs w/ bipartite stuff, Verify that space and time blow up hold
+* Kenny: write this stuff down in the wiki. Need to figure out best constants for size of datastructure so compare p value versus failure rate.
+* Victor: Fix Sketch-Level multi-threading implementation
+* Evan: Keep working on buffer tree, Bug David if he hasn't sent me the information about the Stony Brook Cluster
+* Abi: Create pull request for CMakeLists changes that fixed serialization issues
 
 ## Thursday 4/8/2021
 * Abi: Still bashing our heads trying to fix serialization issue with Boost.
@@ -108,7 +116,23 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| x Abi | Evan | Victor | Ahmed | Kenny |
+| Abi | Evan | Victor | x Ahmed | Kenny |
+
+## Monday 4/12/15
+* Feel better Ahmed!
+* Ahmed: having an issue with gdb and the CMake system.
+* Evan: Suggests a fix involving "cleaning" the build directory before rebuilding.
+* Kenny: Did some experiments with half/quarter-repetitions. It seems that as the sketches get larger, the fewer failures we get.
+* David: Talked with the [expert], consider the "test-until-failure" model. As we insert edges into the sketch, query the sketch.
+* Victor: Some experimental results from the OpenMP implementation.
+* Kenny: These results may be coming from the fact that we're using native (32bit) for experiments instead of full-length (64bit).
+* Victor: Will re-run these tests with OpenMP clock and 64bit types.
+* Victor: There are concerns about the size of our `bucket.a` value and the size of inputs we're processing. If we have roughly 4 billion nodes, we'll hit on the 64-bit integer limit for sketch indices.
+* David: This may be an issue down the road. Let's worry about this when we get there.
+* Evan: Buffer tree impl is getting somewhere. We're seeing roughly 2 million insertions per second already (on Evan's personal SSD machine)
+* David: We want to eventually get to the speed of disk, or some log factor off of that bandwidth.
+* Evan: Next step is to get multi-level buffer tree up and running. Thinking about allocating all of the size for the data structure up-front instead of dynamically.
+* Abi: Still having issues with SWIG. Thankfully no issues with serialization anymore (w00t).
 
 ## Thursday 4/8/2021
 * Ahmed: finished bipartite stuff
