@@ -54,4 +54,24 @@ We can see that the issue with performance, especially with a large number of th
 - Mutexes vs spinlocks vs condition variables. Some online resources say mutex will handle high contention better and will be more performant even on small critical regions.
 - Two threads for insertion so we can move results of queries to a buffer (insertion to sketch is long part) (nah)
 - Sketch level parallelism
- 
+
+# Sketch-level parallelism
+## OpenMP results
+Data presented as openMP/single-threaded time used percentage. Tested on the lab machine with 20 available cores.
+|logn|10e3|10e4|10e5|10e6|10e7|
+|----|----|----|----|----|----|
+|2   |2828|48.4|49.5|71.6|69.9|
+|4   |29.1|28.6|61.5|41.3|44.0|
+|6   |21.0|17.1|48.1|26.7|26.1|
+|8   |43.1|22.6|38.7|26.8|22.0|
+|10  |18.5|68.7|30.3|22.5|19.4|
+|12  |8.9 |26.6|30.2|21.8|21.2|
+|14  |36.0|29.7|25.6|20.4|18.7|
+|16  |25.3|19.8|25.7|18.8|17.2|
+|18  |21.5|19.1|23.3|16.6|15.9|
+|20  |33.6|29.4|20.4|15.2|14.6|
+|22  |17.2|32.7|24.2|22.8|22.5|
+|24  |8.9 |34.1|25.6|22.4|21.5|
+|26  |17.2|38.7|24.4|21.1|20.1|
+|28  |45.2|38.4|24.8|19.4|18.9|
+|30  |43.2|40.5|22.6|18.1|17.8|
