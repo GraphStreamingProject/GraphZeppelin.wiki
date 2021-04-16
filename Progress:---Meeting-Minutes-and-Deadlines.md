@@ -2,6 +2,18 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
 
+## Monday 4/19/2021
+* Ahmed: get setup on lab machine; time/space profiling for bipartite testing; k-connectivity implementation; make dense graph unit test
+* Kenny: Run sketch repetition sparsity experiments on graphs; sketch experiment where we query as we insert. E.g. count failures every 100 inserts
+* Victor: Investigate Abi's suggestion of adding additional layer of parallelism: updates which are adjacent in memory are handled by the same thread
+* Abi: contact "Fergman" regarding cluster; push a PR for serialization fixes; contact Tyler to fix remaining SWIG serialization issues
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Thursday 4/15/2021
 * Ahmed: k connected (set of k edges if removed break CC), Testing larger graphs w/ bipartite stuff, Verify that space and time blow up hold
 * Kenny: Run sketch repetition sparsity experiments on graphs
@@ -10,12 +22,6 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Evan: Multi-level buffer tree implementation
 * Abi: Continue plugging away at SWIG with Tyler
 * Abi + Victor: Push a PR for serialization fixes (by Tuesday)
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Monday 4/12/2021
 * Ahmed: k connected (set of k edges if removed break CC), Testing larger graphs w/ bipartite stuff, Verify that space and time blow up hold
@@ -116,9 +122,17 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | Victor | x Ahmed | Kenny |
+| Abi | Evan | Victor | Ahmed | x Kenny |
 
-## Monday 4/12/15
+## Thursday 4/15/21
+* Congratulations Kenny on 3rd place at ICPC greater NY regional!
+* Alex: SplinterDB access is just waiting on bureaucratic stuff.
+* Ahmed: Finished sparse and cycle unit tests for bipartiteness testing: both pass. Practically done with memory profiling - just need a better computer.
+* Victor: Experiments indicate that a minimum of 10^5 edge updates are needed in our buffers to start experiencing full benefits of parallelism. We've likely almost milked the parallelism cow dry at this point, barring a suggestion Abi made (see deadlines).
+* Abi: fixed a few serialization issues after Tyler's work - still need to fix some more.
+* Evan: finished multi-level implementation of buffer tree.
+
+## Monday 4/12/21
 * Feel better Ahmed!
 * Ahmed: having an issue with gdb and the CMake system.
 * Evan: Suggests a fix involving "cleaning" the build directory before rebuilding.
