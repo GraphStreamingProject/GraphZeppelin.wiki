@@ -7,6 +7,7 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Kenny: Run sketch repetition sparsity experiments on graphs; sketch experiment where we query as we insert. E.g. count failures every 100 inserts
 * Victor: Investigate Abi's suggestion of adding additional layer of parallelism: updates which are adjacent in memory are handled by the same thread
 * Abi: contact "Fergman" regarding cluster; push a PR for serialization fixes; contact Tyler to fix remaining SWIG serialization issues
+* Evan: keep working on the buffer tree
 
 # Past Deadlines
 <details>
