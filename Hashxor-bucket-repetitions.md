@@ -20,3 +20,13 @@ Lab machine: Repeat 1000 times, 1 million updates
 |10^16|820.063 seconds|434.391 seconds|234.629 seconds|
 |10^17|862.332 seconds|449.42 seconds|249.062 seconds|
 |10^18|905.662 seconds|477.475 seconds|262.806 seconds|
+
+Lab machine: repeat 1000 times
+|Nodes in graph|Edge updates|Normal repetitions|Half repetitions|Quarter repetitions|
+|-|-|-|-|-|
+|10|1|0.00158809 seconds|0.000961117 seconds|0.000820329 seconds|
+|31|23|0.0350829 seconds|0.0217669 seconds|1000 failures, 0.0144823 seconds|
+|100|293|0.712662 seconds|0.423857 seconds|248 failures, 0.2499 seconds|
+|316|2979|12.161 seconds|6.45604 seconds|1000 failures, 4.03104 seconds|
+|1000|29963|320.54 seconds|7 failures,136.748 seconds|933 failures, 60.6819 seconds|
+|3162|299844| seconds|1 failure, 2995.66 seconds|922 failures, 1554.74 seconds|
