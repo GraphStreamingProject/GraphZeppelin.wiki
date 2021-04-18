@@ -28,5 +28,5 @@ Lab machine: repeat 1000 times
 |31|23|0.0350829 seconds|0.0217669 seconds|1000 failures, 0.0144823 seconds|
 |100|293|0.712662 seconds|0.423857 seconds|248 failures, 0.2499 seconds|
 |316|2979|12.161 seconds|6.45604 seconds|1000 failures, 4.03104 seconds|
-|1000|29963|320.54 seconds|7 failures,136.748 seconds|933 failures, 60.6819 seconds|
+|1000|29963|320.54 seconds|7 failures, 136.748 seconds|933 failures, 60.6819 seconds|
 |3162|299844| seconds|1 failure, 2995.66 seconds|922 failures, 1554.74 seconds|
