@@ -8,6 +8,8 @@ Each entry in table is average peak number of bytes. Data recorded using `valgri
 
 ### Requested Memory
 
+[req_mem](https://imgur.com/s7QZmnl)
+
 |n|sketch-based CC|bipartiteness reduction|BGL `is_bipartite()`|
 |-|-|-|-|
 |500|22269440.0|83413488.0|413521.0|
