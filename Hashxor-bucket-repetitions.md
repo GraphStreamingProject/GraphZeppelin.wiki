@@ -21,7 +21,7 @@ Lab machine: Repeat 1000 times, 1 million updates
 |10^17|862.332 seconds|449.42 seconds|249.062 seconds|
 |10^18|905.662 seconds|477.475 seconds|262.806 seconds|
 
-Lab machine: repeat 1000 times
+Graph testing: Lab machine: repeat 1000 times
 |Nodes in graph|Edge updates|Normal repetitions|Half repetitions|Quarter repetitions|
 |-|-|-|-|-|
 |10|1|0.00158809 seconds|0.000961117 seconds|0.000820329 seconds|
@@ -30,3 +30,16 @@ Lab machine: repeat 1000 times
 |316|2979|12.161 seconds|6.45604 seconds|1000 failures, 4.03104 seconds|
 |1000|29963|320.54 seconds|7 failures, 136.748 seconds|933 failures, 60.6819 seconds|
 |3162|299844|5893.79 seconds|1 failure, 2995.66 seconds|922 failures, 1554.74 seconds|
+
+Continuous Sketch testing: lab machine, 1000 updates between samples, 1000000 samples.
+|Sketch size|Normal repetitions|Half repetitions|Quarter repetitions|
+|10^1|31239|76477|75759|
+|10^2|31|59519|326748|
+|10^3|4|663|45139|
+|10^4|0|261|8802|
+|10^5|0|36|11601|
+|10^6|0|0|141|
+|10^7|0|0|0|
+|10^8|0|0|0|
+|10^9|0|0|0|
+|10^10|0|0|0|
