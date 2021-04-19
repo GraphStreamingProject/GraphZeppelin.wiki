@@ -1,6 +1,18 @@
 NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 
 # Current Deadlines
+## Thusday 4/22/2021
+* Abi: talk to Mike Fergman about cluster
+* Ahmed: k-connectivity
+* Kenny: continuous graph testing. potentially buffer edge updates in test for multithreading.
+* Victor: OpenMP staggering threads, talk with Abi
+* Evan: finalize buffer tree
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
 
 ## Monday 4/19/2021
 * Ahmed: get setup on lab machine; time/space profiling for bipartite testing; k-connectivity implementation; make dense graph unit test
@@ -8,12 +20,6 @@ NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
 * Victor: Investigate Abi's suggestion of adding additional layer of parallelism: updates which are adjacent in memory are handled by the same thread
 * Abi: contact "Fergman" regarding cluster; push a PR for serialization fixes; contact Tyler to fix remaining SWIG serialization issues
 * Evan: keep working on the buffer tree
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Thursday 4/15/2021
 * Ahmed: k connected (set of k edges if removed break CC), Testing larger graphs w/ bipartite stuff, Verify that space and time blow up hold
@@ -123,7 +129,14 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | Victor | Ahmed | x Kenny |
+| x Abi | Evan | Victor | Ahmed | Kenny |
+
+## Monday 4/19/21
+* Paper draft coming soon
+* Ahmed: bipartite matching profiling is now on a wiki page
+* Ahmed/Kenny/Victor: memory leak in supernode/graph, fixed in master
+* Kenny: Graph profiling, continuous sketch test. Quarter repetitions looks promising for the size of graphs we'll be working with
+* Abi: Spark still being frustrating
 
 ## Thursday 4/15/21
 * Congratulations Kenny on 3rd place at ICPC greater NY regional!
