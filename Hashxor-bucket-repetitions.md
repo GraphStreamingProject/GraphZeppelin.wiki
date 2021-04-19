@@ -33,6 +33,7 @@ Graph testing: Lab machine: repeat 1000 times
 
 Continuous Sketch testing: lab machine, 1000 updates between samples, 1000000 samples.
 |Sketch size|Normal repetitions|Half repetitions|Quarter repetitions|
+|-|-|-|-|
 |10^1|31239|76477|75759|
 |10^2|31|59519|326748|
 |10^3|4|663|45139|
