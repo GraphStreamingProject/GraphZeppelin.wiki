@@ -1,6 +1,31 @@
-Values in tables are numbers averaged over 10 trials (different graphs). For random graph generation: the probability of an edge appearing was set to 0.03, the geometric insertion/removal parameter was set to 0.5, and there is no limit to how many times an edge may appear in the stream. Experiments were conducted on the lab machine.
+Values in tables are numbers averaged over 10 trials (different graphs). In each experiment we profile ingestion and algorithm execution (this is necessary given the way the bipartiteness test reduction to CC must be implemented). For random graph generation: the probability of an edge appearing was set to 0.03, the geometric insertion/removal parameter was set to 0.5, and there is no limit to how many times an edge may appear in the stream. Experiments were conducted on the lab machine.
 
 ## Time Profiling
+
+|n|sketch-based CC|bipartiteness reduction|BGL `is_bipartite()`|
+|-|-|-|-|
+|500|50|264|1.2|
+|750|173|779.8|2.9|
+|1000|332.5|1391.7|5.5|
+|1250|667.9|2584.7|8|
+|1500|1041.6|3935.9|13.9|
+|1750|1439.6|5341.5|17|
+|2000|1895.9|6971.4|28.3|
+|2250|2812.5|10074|34.4|
+|2500|3492.5|12402.5|41.1|
+|2750|4248.3|15011.1|49.1|
+|3000|5392|18781.4|59.8|
+|3250|6334.3|21999.4|71.8|
+|3500|7357|25484.6|87.7|
+|3750|8453.8|29244|104.9|
+|4000|9622.4|33257.5|117.4|
+|4250|12440.7|42065.6|143.4|
+|4500|13948.8|47178.1|169.5|
+|4750|15566.2|52632.4|195.4|
+|5000|17235.3|58344|223.2|
+
+
+![Time Graph](https://i.imgur.com/1UPaMva.png)
 
 ## Memory Profiling
 
