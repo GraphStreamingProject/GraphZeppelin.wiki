@@ -8,8 +8,6 @@ Each entry in table is average peak number of bytes. Data recorded using `valgri
 
 ### Requested Memory
 
-[req_mem](https://imgur.com/s7QZmnl)
-
 |n|sketch-based CC|bipartiteness reduction|BGL `is_bipartite()`|
 |-|-|-|-|
 |500|22269440.0|83413488.0|413521.0|
@@ -31,6 +29,8 @@ Each entry in table is average peak number of bytes. Data recorded using `valgri
 |4500|565533440.0|1989045488.0|28013207.4|
 |4750|596947440.0|2099543488.0|31976669.8|
 |5000|628361440.0|2210041488.0|35195520.2|
+
+![Requested Memory Graph](https://i.imgur.com/2HrFiXT.png)
 
 ### Total Memory
 
@@ -55,3 +55,5 @@ Each entry in table is average peak number of bytes. Data recorded using `valgri
 |4500|566973616.0|1993654728.0|33043212.8|
 |4750|598467600.0|2104408152.0|37566742.4|
 |5000|629961616.0|2215162056.0|41363148.0|
+
+![Total Memory Graph](https://i.imgur.com/AsmjUGO.png)
