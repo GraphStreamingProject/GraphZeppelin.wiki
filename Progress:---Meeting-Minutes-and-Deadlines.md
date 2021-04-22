@@ -1,18 +1,24 @@
-NOTE for next meeting: Sketch of size 1 throws seg fault. Need to debug.
-
 # Current Deadlines
-## Thusday 4/22/2021
+## Monday 4/26/2021
 * Abi: talk to Mike Fergman about cluster
-* Ahmed: k-connectivity
-* Kenny: continuous graph testing. potentially buffer edge updates in test for multithreading.
-* Victor: OpenMP staggering threads, talk with Abi
-* Evan: finalize buffer tree
+* Ahmed: k-connectivity tests, pr for spanning forest generation
+* Kenny: continuous graph testing done by Monday if possible with multiple verifications along the way. Writing section 4.1
+* Victor: pr OpenMP, post processing tests to verify working at large scale and start integrating external version. Writing section 4.2/3
+* Evan: Synchronous Buffer Tree prototype and test entire system.
+* Everyone: Discuss random graph generation at next meeting
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+## Thursday 4/22/2021
+* Abi: talk to Mike Fergman about cluster
+* Ahmed: k-connectivity
+* Kenny: continuous graph testing. potentially buffer edge updates in test for multithreading.
+* Victor: OpenMP staggering threads, talk with Abi
+* Evan: finalize buffer tree
 
 ## Monday 4/19/2021
 * Ahmed: get setup on lab machine; time/space profiling for bipartite testing; k-connectivity implementation; make dense graph unit test
