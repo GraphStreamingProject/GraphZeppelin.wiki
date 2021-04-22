@@ -13,3 +13,10 @@ We will use `GTgraph` to generate small (N < 10e5) random graphs for correctness
 * Benchmark against massive graphs with simulated insert/delete streams
 * Find the largest size of graph we can process with this algo (that we can't with a naive algo)
 * Benchmark against other external-memory MST implementations
+
+
+A note about random graph generation that we might consider for our experiments is copy/pasted below from an email from Michel Pelletier from SUNY Brockport.
+
+Kronecker products are a great way to make graphs with a lot of different kinds of structure and degree distributions.  You can make "Sierpinski" graphs or square "Menger" sponges or really any fractal construction starting from a small matrix template and "kronecker exponentiating" it.  Mix in a little random selection and you get a random graphs with the distributions eroded but proportionally preserved.  The degree distributions can vary quite a bit depending on your starting template, A true Sierpinsky upper triangle will be a DAG if you remove it's identity diagonal with a Zipfian distribution of outgoing degree, whereas a Menger sponge has similar properties but the "long tail" of degree distribution is truncated at some minimum amount.   Here's a quick notebook I pushed a couple months ago that plays with this idea a bit.  There's a lot of room for play here!
+
+https://github.com/Graphegon/pygraphblas/blob/main/demo/Sierpinski-Graph.ipynb
