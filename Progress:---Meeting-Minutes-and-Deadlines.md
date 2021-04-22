@@ -137,6 +137,13 @@ Each main meeting, one student will note down the key points from each meeting: 
 Rotation (x indicates next minute-taker):
 | x Abi | Evan | Victor | Ahmed | Kenny |
 
+## Thursday 4/22/21
+* Paper draft shared with everyone on overleaf
+* Kenny: looking at doing some preliminary tests and is working on: Buffering edges (without buffer tree) and additionally, working on adding ability to verify at multiple points durning this testing process.
+* Victor: working on OpenMP. Thinks there's something to false sharing within the sketches. Has tried putting all the sketches in a vector this made things very slow for single sketch update. 
+* Ahmed: Has k-connectivity working.
+* Evan: Small progress on buffer tree.
+
 ## Monday 4/19/21
 * Paper draft coming soon
 * Ahmed: bipartite matching profiling is now on a wiki page
