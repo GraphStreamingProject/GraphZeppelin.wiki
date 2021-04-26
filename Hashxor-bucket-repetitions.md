@@ -52,3 +52,4 @@ Continuous graph testing: 1000 updates between samples, 1000 samples
 |316|0|42|945|
 |1000|0|0|963|
 |3162|0|0|907|
+|10000|0|0|997|
