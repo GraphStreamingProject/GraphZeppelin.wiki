@@ -44,3 +44,11 @@ Continuous Sketch testing: lab machine, 1000 updates between samples, 1000000 sa
 |10^8|0|0|0|
 |10^9|0|0|0|
 |10^10|0|0|0|
+
+Continuous graph testing: 1000 updates between samples, 1000 samples
+|Graph size|Normal repetitions|Half repetitions|Quarter repetitions|
+|-|-|-|-|
+|100|0|41|954|
+|316|0|42|945|
+|1000|0|0|963|
+|3162|0|0|907|
