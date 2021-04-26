@@ -1,4 +1,9 @@
 # Current Deadlines
+## Thursday 4/29/21
+* Ahmed: Test k-connectivity. Put up a PR for spanning forest.
+* Kenny: Run continuous tests on lab machine. Write section 4.1.
+* Victor: Integrate buffer tree into `xor_WODS` branch. Replace Toku.
+
 ## Monday 4/26/2021
 * Abi: talk to Mike Fergman about cluster
 * Ahmed: k-connectivity tests, pr for spanning forest generation
@@ -136,6 +141,21 @@ Click to reveal
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
 | x Abi | Evan | Victor | Ahmed | Kenny |
+
+## Monday 4/26/21
+* David: We should take a look at using more "real-world" datasets. Including power-law sets, [network graph from Los Alamos](https://datasets.trovares.com/cyber/LANL/index.html).
+* Evan: can probably clean the data with scripts he's written
+* David: but we need to be careful about multiple edges.
+* Ahmed: Haven't done much for k-connectivity. Looked at making bipartite graph algorithm more memory efficient. Thinking about enabling a random walk on the graph using a small amount of space. If we run many of these random walks without encountering an odd loop, we return "true" for bipartiteness.
+* David: This may be very hard to do. There's a lower bound for simulating random walks of N*sqrt(T), where T is the length of the walk.
+* Kenny: Continuous graph tests is done. All is left to do is run the tests.
+* Kenny: We should look into using unique pointers instead of `new`/`malloc`.
+* David: Maybe this is something we look into after a paper submission.
+* Evan: No progress on the buffer tree :frowning_face:. But it's very close to completion. All that's remaining is to integrate the Streaming graph algo with the buffer tree implementation.
+* David: This is important and we should get this working sooner rather than later.
+* Victor: OpenMP PR has been up. Kenny please take a look.
+* Victor: Post processing is moving on without serialization. It looks like the new algorithm is roughly 5% (?) faster and almost ready for review.
+* David: Shelve this for a few days to integrate the buffer tree into current repo.
 
 ## Thursday 4/22/21
 * Paper draft shared with everyone on overleaf
