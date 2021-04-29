@@ -1,4 +1,18 @@
 # Current Deadlines
+
+## Monday 5/3/21
+* Ahmed: Fix bug in implementation and look at ways to generate dense graphs. Try to get plots showing there is a k-factor blowup.
+* Abi: Talk with Tyler to get the swig stuff resolved, and look at the networks dataset and preprocess it to make sure its not a multigraph, and is also dense.
+* Victor: Fix bug/linker error with FBT integration with Evan's help. Talk about some OpenMP-specific stuff with Abi.
+* Evan: Help Abi with distributed stuff
+* Kenny: Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash. 
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Thursday 4/29/21
 * Ahmed: Test k-connectivity. Put up a PR for spanning forest.
 * Kenny: Run continuous tests on lab machine. Write section 4.1.
@@ -11,12 +25,6 @@
 * Victor: pr OpenMP, post processing tests to verify working at large scale and start integrating external version. Writing section 4.2/3
 * Evan: Synchronous Buffer Tree prototype and test entire system.
 * Everyone: Discuss random graph generation at next meeting
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Thursday 4/22/2021
 * Abi: talk to Mike Fergman about cluster
@@ -140,7 +148,15 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| x Abi | Evan | Victor | Ahmed | Kenny |
+| Abi | x Evan | Victor | Ahmed | Kenny |
+
+
+## Thursday 4/29/21
+* Ahmed: Fix bug in implementation and look at ways to generate dense graphs. Try to get plots showing there is a k-factor blowup.
+* Abi: Talk with Tyler to get the swig stuff resolved, and look at the networks dataset and preprocess it to make sure its not a multigraph, and is also dense.
+* Victor: Fix bug/linker error with FBT integration with Evan's help. Talk about some OpenMP-specific stuff with Abi.
+* Evan: Help Abi with distributed stuff
+* Kenny: Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash. 
 
 ## Monday 4/26/21
 * David: We should take a look at using more "real-world" datasets. Including power-law sets, [network graph from Los Alamos](https://datasets.trovares.com/cyber/LANL/index.html).
