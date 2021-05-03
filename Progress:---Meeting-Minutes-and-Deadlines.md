@@ -1,17 +1,22 @@
 # Current Deadlines
 
-## Monday 5/3/21
-* Ahmed: Fix bug in implementation and look at ways to generate dense graphs. Try to get plots showing there is a k-factor blowup.
-* Abi: Talk with Tyler to get the swig stuff resolved, and look at the networks dataset and preprocess it to make sure its not a multigraph, and is also dense.
-* Victor: Fix bug/linker error with FBT integration with Evan's help. Talk about some OpenMP-specific stuff with Abi.
-* Evan: Help Abi with distributed stuff
-* Kenny: Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash. 
+## Thursday 5/06/21
+* Ahmed: Run profiling experiments and investigate graph generation.
+* Abi: If you remove all but one edge between nodes in teh data set, is it still a dense graph? What is the density of the graph?
+* Evan: Try to get Victor's code to run. If successful, migrate from pthreads to OpenMP and benchmark result against Toku with all of our optimizations enabled.
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+## Monday 5/3/21
+* Ahmed: Fix bug in implementation and look at ways to generate dense graphs. Try to get plots showing there is a k-factor blowup.
+* Abi: Talk with Tyler to get the swig stuff resolved, and look at the networks dataset and preprocess it to make sure its not a multigraph, and is also dense.
+* Victor: Fix bug/linker error with FBT integration with Evan's help. Talk about some OpenMP-specific stuff with Abi.
+* Evan: Help Abi with distributed stuff
+* Kenny: Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash. 
 
 ## Thursday 4/29/21
 * Ahmed: Test k-connectivity. Put up a PR for spanning forest.
@@ -148,8 +153,11 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | x Evan | Victor | Ahmed | Kenny |
+| Abi | Evan | x Victor | Ahmed | Kenny |
 
+## Monday 5/3/21
+* Ahmed: Fixed PR issue: turned out to be a boost version incompatibility problem with the function signature of stoer_wagner_min_cut
+* Abi: Learning and experimenting with xgt, the library used for processing the real world data set.
 
 ## Thursday 4/29/21
 * Ahmed: Fix bug in implementation and look at ways to generate dense graphs. Try to get plots showing there is a k-factor blowup.
