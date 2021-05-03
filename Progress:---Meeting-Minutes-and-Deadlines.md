@@ -2,7 +2,7 @@
 
 ## Thursday 5/06/21
 * Ahmed: Run profiling experiments and investigate graph generation.
-* Abi: If you remove all but one edge between nodes in teh data set, is it still a dense graph? What is the density of the graph?
+* Abi: If you remove all but one edge between nodes in the network data set, is it still a dense graph? What is the density of the graph?
 * Evan: Try to get Victor's code to run. If successful, migrate from pthreads to OpenMP and benchmark result against Toku with all of our optimizations enabled.
 
 # Past Deadlines
