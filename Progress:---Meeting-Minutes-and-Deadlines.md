@@ -4,6 +4,8 @@
 * Ahmed: Run profiling experiments and investigate graph generation.
 * Abi: If you remove all but one edge between each pair of nodes in the network data set, is it still a dense graph? What is the density of the graph?
 * Evan: Try to get Victor's code to run. If successful, migrate from pthreads to OpenMP and benchmark result against Toku with all of our optimizations enabled.
+* Kenny: Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash. 
+* Victor: Fix bug/linker error with FBT integration with Evan's help. Talk about some OpenMP-specific stuff with Abi.
 
 # Past Deadlines
 <details>
