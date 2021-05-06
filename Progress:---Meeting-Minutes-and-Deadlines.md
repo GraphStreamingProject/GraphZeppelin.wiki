@@ -1,17 +1,28 @@
 # Current Deadlines
 
-## Thursday 5/06/21
-* Ahmed: Run profiling experiments and investigate graph generation.
-* Abi: If you remove all but one edge between each pair of nodes in the network data set, is it still a dense graph? What is the density of the graph?
-* Evan: Try to get Victor's code to run. If successful, migrate from pthreads to OpenMP and benchmark result against Toku with all of our optimizations enabled.
-* Kenny: Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash. 
-* Victor: Fix bug/linker error with FBT integration with Evan's help. Talk about some OpenMP-specific stuff with Abi.
+#Thursday 5/13/21
+* Ahmed: Kronecker exponentiation demo
+
+# Monday 5/10/21
+* Ahmed: Run profiling experiments with proper k-fold stream ingestion
+* Abi: Try downloading a larger part of the dataset and answer the same questions about the graph.
+* Kenny: (Deadline pushed from Thursday) Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash.
+* Victor & Evan: Finish FBT integration prototype.
+* Evan: Bugfix buffer tree so tests pass.
+
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+## Thursday 5/06/21
+* Ahmed: Run profiling experiments and investigate graph generation.
+* Abi: If you remove all but one edge between each pair of nodes in the network data set, is it still a dense graph? What is the density of the graph?
+* Evan: Try to get Victor's code to run. If successful, migrate from pthreads to OpenMP and benchmark result against Toku with all of our optimizations enabled.
+* Kenny: Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash. 
+* Victor: Fix bug/linker error with FBT integration with Evan's help. Talk about some OpenMP-specific stuff with Abi.
 
 ## Monday 5/3/21
 * Ahmed: Fix bug in implementation and look at ways to generate dense graphs. Try to get plots showing there is a k-factor blowup.
@@ -155,7 +166,24 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | x Victor | Ahmed | Kenny |
+| Abi | Evan | Victor | x Ahmed | Kenny |
+
+# Thursday 5/6/21
+* Ahmed: Memory consumption estimates in k-connectivity paper were very accurate (wow!). Time consumption for the skeletons is very bad (but in line with our calculations). A k-skeleton creates k instances of the graph sketch, finds a spanning forest on the sketch, removes those edges from all other sketches, and repeats.
+* David: So we would also see an k-fold increase in stream ingestion?
+* Ahmed: Yes, but actually no. Instead of creating k sketches we use one sketch and just copy-construct it when we iterate. Somehow this still passes our tests, even though this is super not kosher?
+* David: This is a bruh moment. We can't do that. Try profiling again without optimization.
+* Ahmed: Kronecker product graphs look interesting. Kronecker products of bipartite graphs are disconnected. Kronecker exponentiation mimics the evolution of power-law networks. We may be able to use this to generate realistic graph streams.
+* Abi: The hosts dataset is absolutely massive. Looking at a small 10GB sample, it's even worse. The vast majority of edges are duplicates. We can probably store and process the dataset piece by piece to investigate further.
+* David: Set aside a chunk of the drive (1TB) to download some of the graph and process it.
+* Victor: Pushed some updates to the FastBufferTree repository to notify post-processors of tasks. Pushed updates to the StreamingGraphAlgo repository to process updates asynchronously
+* Evan: FastBufferTree integration with StreamingGraphAlgo is done! Tests are passing, experiments are promising. Showing a 2+ times speedup (vs. 4 times slower for Toku)
+* Evan: Even without parallelism it's looking very good.
+* Evan: We may have made our buffer tree so good that it's being bottlenecked by the sketch update time. If the leaves get full, we're kind of screwed
+* David: Maybe we can think about dumping this update queue to disk, but that's a problem for another time.
+* Tyler: Wants some experiments to benchmark Spark stream ingestion against.
+* Kenny: Has a single-threaded version of this benchmark.
+* Victor: Has a multi-threaded version of this benchmark.
 
 ## Monday 5/3/21
 * Ahmed: Fixed PR issue: turned out to be a boost version incompatibility problem with the function signature of stoer_wagner_min_cut
