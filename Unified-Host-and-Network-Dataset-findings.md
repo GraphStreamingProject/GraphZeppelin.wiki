@@ -1,11 +1,11 @@
 So far I've looked at a sample of the whole dataset. The whole dataset is very big, I'm not sure exactly how big but seems like it could be on the order of terabytes. 
 
 The sample I've looked at is about 10GB.
-This is what I've gathered from this sample:
-There are 115949436 total edges.
-Found 115600796 duplicate edges.
-Found 348640 unique edges.
-There are 20027 nodes.
+This is what I've gathered from this sample:<br/>
+There are 115949436 total edges.<br/>
+Found 115600796 duplicate edges.<br/>
+Found 348640 unique edges.<br/>
+There are 20027 nodes.<br/>
 
 The original dataset is given as a directed graph where (u,v) means u sends some packets to v, but we can discard the direction of each edge to get a undirected graph where (u,v) means u/v send packets to each other.
 
