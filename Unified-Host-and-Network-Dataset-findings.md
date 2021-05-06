@@ -1,6 +1,6 @@
 So far I've looked at a sample of the whole dataset. The whole dataset is very big, I'm not sure exactly how big but seems like it could be on the order of terabytes. 
 
-The sample I've looked at is about 10GB.
+The sample I've looked at is about 10GB.<br/>
 This is what I've gathered from this sample:<br/>
 There are 115949436 total edges.<br/>
 Found 115600796 duplicate edges.<br/>
