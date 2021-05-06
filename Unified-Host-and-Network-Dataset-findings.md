@@ -11,5 +11,5 @@ The original dataset is given as a directed graph where (u,v) means u sends some
 
 Duplicate edge is an edge between (u,v) such that there is another edge that is also between (u,v).
 Unique edge is an edge that is not a duplicate edge.
-==========
+
 Currently in the process of making a script that downloads the whole dataset bit by bit and process this graph accordingly. If the dataset is as large as I suspect, this could take several days just to run. 
