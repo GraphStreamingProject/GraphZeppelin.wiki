@@ -1,6 +1,6 @@
 # Current Deadlines
 
-#Thursday 5/13/21
+# Thursday 5/13/21
 * Ahmed: Kronecker exponentiation demo
 
 # Monday 5/10/21
