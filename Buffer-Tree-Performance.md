@@ -1,7 +1,8 @@
 # Performance of graph streaming with Buffer-Tree
 
 ### 05/08/2021 Performance numbers
-Performance numbers using pthread for the graph workers and without any sketch level parallelism.
+Performance numbers using pthread for the graph workers and without any sketch level parallelism.  
+Runtime given is seconds (s) or minutes (m). Number within brackets is average updates per second (k is thousand, m is million).
 
 |Nodes               | 1000       | 5000        | 10000       | 15000       |
 |--------------------|------------|-------------|-------------|-------------|
