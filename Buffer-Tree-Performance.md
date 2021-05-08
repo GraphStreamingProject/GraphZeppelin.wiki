@@ -1,6 +1,6 @@
 # Performance of graph streaming with Buffer-Tree
 
-## 05/05/2021 Performance numbers
+### 05/08/2021 Performance numbers
 Performance numbers using pthread for the graph workers and without any sketch level parallelism.
 
 |Nodes               | 1000       | 5000        | 10000       | 15000       |
@@ -17,7 +17,7 @@ Performance numbers using pthread for the graph workers and without any sketch l
 # Buffer-Tree Ingestion Rates
 These numbers are from raw ingestion into the buffer tree without any sort of graph streaming work being done
 
-## 05/08/2021 Fully Synchronous
+### 05/08/2021 Fully Synchronous
 | Nodes | Branch Factor | Buffer Size | Number of Updates | Runtime [rate /s] |
 |-------|---------------|-------------|-------------------|-------------------|
 | 512   | 4             | 1 MB        | 33.5 million      |                   |
