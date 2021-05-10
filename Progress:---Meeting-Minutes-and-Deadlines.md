@@ -1,21 +1,29 @@
 # Current Deadlines
 
-# Thursday 5/13/21
-* Ahmed: Kronecker exponentiation demo
-
-# Monday 5/10/21
-* Ahmed: Run profiling experiments with proper k-fold stream ingestion
-* Abi: Try downloading a larger part of the dataset and answer the same questions about the graph.
-* Kenny: (Deadline pushed from Thursday) Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash.
-* Victor & Evan: Finish FBT integration prototype.
-* Evan: Bugfix buffer tree so tests pass.
-
+## Thursday 5/13/21
+* Ahmed: Look into how to adapt Kronecker exponentiation for our use case, if there's something we can do maybe work out a demo
+* Ahmed: Literature review of semi-external memory systems
+* Ahmed: Finish experiments with k-connectivity
+* Kenny: Implement 32 bit checksum with vector of 'a's and vector of 'c's, ditching buckets because of struct padding
+* Evan + Victor: Implement optimizations for prototype (openmp for graph workers, pull in sketch level parallelism, use half repetitions)
+* Abi: Deal with dataset, start analyzing
+* Abi: Look into transformations to make dense graphs with properties of original graph
+* Abi: Send emails to get access to Spark cluster
+* Tyler: Code up Spark prototype
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+
+## Monday 5/10/21
+* Ahmed: Run profiling experiments with proper k-fold stream ingestion
+* Abi: Try downloading a larger part of the dataset and answer the same questions about the graph.
+* Kenny: (Deadline pushed from Thursday) Try and take a look at delta idea. Cut down on the bucket size by trying with 32-bit hash.
+* Victor & Evan: Finish FBT integration prototype.
+* Evan: Bugfix buffer tree so tests pass.
 
 ## Thursday 5/06/21
 * Ahmed: Run profiling experiments and investigate graph generation.
@@ -166,9 +174,20 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | Victor | x Ahmed | Kenny |
+| x Abi | Evan | Victor | Ahmed | Kenny |
 
-# Thursday 5/6/21
+## Monday 5/10/21
+* Evan: New data on buffer tree, using normal repetitions, no shorter checksum
+* Evan: We would like to incorporate sketch level parallelism with supernode level parallelism, might require delta sketch for avoiding concurrency issues
+* Kenny: we now have batch update delta sketch implementation
+* David: numbers to see in buffer tree performance table: updates per second for graphs as large as you can get
+* Kenny: At first glance, 32 bit hash for checksum seems to work, but to actually get space savings code may be messy (instead of vector of buckets, vector of 'a's and vector of 'c's
+* Ahmed: Kronecker exponentiaion increases nodes from n to n^2, might be too much for us
+* Abi: script to download data set and download each file. Around 1 TB, order 70-90 hours download. Not sure how many nodes in data set, estimate 1-2 million nodes
+* Discussion on how to process our multigraph. Combining multi edges into 1 retains density, but requires more processing. Toggling edges (odd=in graph, even=not in graph) would not retain density, but we could directly feed the stream into our algorithm with extra processing. Graph complement? Transitive closure-esqe stuff?
+* Ahmed: Fixed k-connectivity to not copy 1 graph, and instead use k parallel instances
+
+## Thursday 5/6/21
 * Ahmed: Memory consumption estimates in k-connectivity paper were very accurate (wow!). Time consumption for the skeletons is very bad (but in line with our calculations). A k-skeleton creates k instances of the graph sketch, finds a spanning forest on the sketch, removes those edges from all other sketches, and repeats.
 * David: So we would also see an k-fold increase in stream ingestion?
 * Ahmed: Yes, but actually no. Instead of creating k sketches we use one sketch and just copy-construct it when we iterate. Somehow this still passes our tests, even though this is super not kosher?
