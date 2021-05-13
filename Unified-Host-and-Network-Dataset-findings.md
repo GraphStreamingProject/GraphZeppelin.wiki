@@ -7,6 +7,13 @@ Found 115600796 duplicate edges.<br/>
 Found 348640 unique edges.<br/>
 There are 20027 nodes.<br/>
 
+Results for the whole dataset: <br/>
+There are 17882795024 total edges. <br/>
+Found 17880111216 duplicate edges. <br/>
+Found 2683808 unique edges. <br/>
+There are 41584 nodes. <br/>
+
+
 The original dataset is given as a directed graph where (u,v) means u sends some packets to v, but we can discard the direction of each edge to get a undirected graph where (u,v) means u/v send packets to each other.
 
 Duplicate edge is an edge between (u,v) such that there is another edge that is also between (u,v).
