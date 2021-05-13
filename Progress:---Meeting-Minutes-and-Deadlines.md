@@ -1,5 +1,21 @@
 # Current Deadlines
 
+## Monday 5/17/21
+* Kenny: Done with optimizations. Look at how to manage tests when the graph doesn't fit in memory. 
+* Tyler: Still working on Spark prototype.
+* Abi: Downloaded data, but the graph is very sparse. Need to find dense graphs.
+* Evan: Get openMP to work with the buffer tree.
+* Victor: Buffer tree debugging stuff to do. 
+* Ahmed: Look at evaluation section of overleaf. 
+
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
+
 ## Thursday 5/13/21
 * Ahmed: Look into how to adapt Kronecker exponentiation for our use case, if there's something we can do maybe work out a demo
 * Ahmed: Literature review of semi-external memory systems
@@ -10,12 +26,6 @@
 * Abi: Look into transformations to make dense graphs with properties of original graph
 * Abi: Send emails to get access to Spark cluster
 * Tyler: Code up Spark prototype
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 
 ## Monday 5/10/21
@@ -174,7 +184,15 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| x Abi | Evan | Victor | Ahmed | Kenny |
+| Abi | x Evan | Victor | Ahmed | Kenny |
+
+## Thursday 5/13/21
+* Kenny: Done with optimizations. Look at how to manage tests when the graph doesn't fit in memory. 
+* Tyler: Still working on Spark prototype.
+* Abi: Downloaded data, but the graph is very sparse. Need to find dense graphs.
+* Evan: Get openMP to work with the buffer tree.
+* Victor: Buffer tree debugging stuff to do. 
+* Ahmed: Look at evaluation section of overleaf. 
 
 ## Monday 5/10/21
 * Evan: New data on buffer tree, using normal repetitions, no shorter checksum
