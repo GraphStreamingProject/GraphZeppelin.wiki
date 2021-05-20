@@ -1,12 +1,12 @@
 # Current Deadlines
 
-## Monday 5/17/21
-* Kenny: Done with optimizations. Look at how to manage tests when the graph doesn't fit in memory. 
+## Thursday 5/20/21
+* Kenny: Graph and Stream Generation prototyping. 
 * Tyler: Still working on Spark prototype.
 * Abi: Downloaded data, but the graph is very sparse. Need to find dense graphs.
-* Evan: Get openMP to work with the buffer tree.
-* Victor: Buffer tree debugging stuff to do. 
-* Ahmed: Look at evaluation section of overleaf. 
+* Evan: Get either OMP or std::thread to work with the prototype implementation
+* Victor: Get asynchronous buffer tree updates working
+* Ahmed: Think about experiment design and workloads. How can we test skeletons etc. Check the tests written up in the paper.
 
 
 # Past Deadlines
@@ -15,6 +15,13 @@
 Click to reveal
 </summary>
 
+## Monday 5/17/21
+* Kenny: Done with optimizations. Look at how to manage tests when the graph doesn't fit in memory. 
+* Tyler: Still working on Spark prototype.
+* Abi: Downloaded data, but the graph is very sparse. Need to find dense graphs.
+* Evan: Get openMP to work with the buffer tree.
+* Victor: Buffer tree debugging stuff to do. 
+* Ahmed: Look at evaluation section of overleaf. 
 
 ## Thursday 5/13/21
 * Ahmed: Look into how to adapt Kronecker exponentiation for our use case, if there's something we can do maybe work out a demo
@@ -184,7 +191,17 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | x Evan | Victor | Ahmed | Kenny |
+| Abi | Evan |x Victor | Ahmed | Kenny |
+
+## Monday 5/17/21
+* Kenny: will need to reachitect tests for when the graph doesn't fit in memory.
+  * Ideas for verification:
+     * Sort the stream and remove insert/delete pairs
+     * Generate the graph from a hash function so we know what the final answer is and we get the graph. ie hash value of 0 = not present, 1 = inserted, 2 = ins/del, etc.
+     * Split this into two pieces Graph and Stream generation. So first generate a graph and then generate a stream from that graph.
+* Victor and Evan
+  * Both having problems getting OpenMP to play nice as a background task.
+  * Could switch to using std::thread instead and see if std::thread will play nice with OpenMP.
 
 ## Thursday 5/13/21
 * Kenny: Done with optimizations. Look at how to manage tests when the graph doesn't fit in memory. 
