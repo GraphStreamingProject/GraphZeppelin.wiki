@@ -16,7 +16,7 @@ The diameter of the graph was computed using [teexgraph](https://github.com/fran
 
 With a best-fit curve, the graph clearly follows the power law distribution. The comb-like distribution observed below is an interesting limitation of the way that R-MAT-based generators recursively distribute edges. More details of the issue and a solution can be found [here](https://www.seltzer.com/assets/publications/gradesnda2020-kronecker.pdf). This article also links to an [implementation](https://github.com/dmargo/smooth_kron_gen) of the proposed fix to Kronecker generation called Smooth Kronecker generation. The only reason why I didn't opt for Smooth Kronecker generation was because it is less standard than the classical Kronecker generation of Graph500.
 
-The graph below plots the vertex degree (x-axis) vs. the number of vertices with that degree (y-axis).
+The graph below plots the vertex degree (x-axis) vs. the number of vertices with that degree (y-axis) of kron_18_e4.
 
 ![Imgur](https://i.imgur.com/SgDjZWd.png)
 
