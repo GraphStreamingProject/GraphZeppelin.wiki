@@ -1,5 +1,20 @@
 # Current Deadlines
 
+## Monday 5/24/21
+* Kenny, Evan, Victor: (low priority) rerun old tests on new machine
+* Kenny: Use linux sort for edge-deduplication and write an on disk spanning forest verifier.
+* Tyler: Rebase; Replicate kenny's experiment on new lab machine; compare results to spark implementation
+* Abi: Figure out Ansible stuff; run main branch on cluster; download third data set.
+* Evan: unify optimizations into a single prototype
+* Victor: N/A
+* Ahmed: Push main branch to its limit using Graph500 generation; report what breaks first.
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Thursday 5/20/21
 * Kenny: Graph and Stream Generation prototyping. 
 * Tyler: Still working on Spark prototype.
@@ -8,13 +23,6 @@
 * Evan: Get either OMP or std::thread to work with the prototype implementation
 * Victor: Get asynchronous buffer tree updates working
 * Ahmed: Think about experiment design and workloads. How can we test skeletons etc. Check the tests written up in the paper.
-
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Monday 5/17/21
 * Kenny: Done with optimizations. Look at how to manage tests when the graph doesn't fit in memory. 
@@ -193,6 +201,12 @@ Click to reveal
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
 | Abi | Evan |x Victor | Ahmed | Kenny |
+
+## Thursday 5/20/21
+* Abi: Gained access to cluster
+* Ahmed: see "Graph500 generation" wiki page
+* Evan: survived semester
+* Kenny: Linux sort is apparently an external memory sort (for large enough inputs).
 
 ## Monday 5/17/21
 * Kenny: will need to reachitect tests for when the graph doesn't fit in memory.
