@@ -4,6 +4,7 @@
 * Kenny: Graph and Stream Generation prototyping. 
 * Tyler: Still working on Spark prototype.
 * Abi: Downloaded data, but the graph is very sparse. Need to find dense graphs.
+* Abi: get cluster access set up.
 * Evan: Get either OMP or std::thread to work with the prototype implementation
 * Victor: Get asynchronous buffer tree updates working
 * Ahmed: Think about experiment design and workloads. How can we test skeletons etc. Check the tests written up in the paper.
