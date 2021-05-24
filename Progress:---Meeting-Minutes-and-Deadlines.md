@@ -1,19 +1,19 @@
 # Current Deadlines
 
-## Monday 5/24/21
-* Kenny, Evan, Victor: (low priority) rerun old tests on new machine
-* Kenny: Use linux sort for edge-deduplication and write an on disk spanning forest verifier.
-* Tyler: Rebase; Replicate kenny's experiment on new lab machine; compare results to spark implementation
-* Abi: Figure out Ansible stuff; run main branch on cluster; download third data set.
-* Evan: unify optimizations into a single prototype
-* Victor: N/A
-* Ahmed: Push main branch to its limit using Graph500 generation; report what breaks first.
+## Thursday 5/27/21
+* Abi: Try running our main branch on Mike Ferdman's cluster, and also a toy PySpark distributed program to see how it scales with more nodes.
+* Ahmed:
+* David:
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+
+
+
 
 ## Thursday 5/20/21
 * Kenny: Graph and Stream Generation prototyping. 
