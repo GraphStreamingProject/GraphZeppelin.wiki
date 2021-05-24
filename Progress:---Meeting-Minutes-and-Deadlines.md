@@ -2,8 +2,8 @@
 
 ## Thursday 5/27/21
 * Abi: Try running our main branch on Mike Ferdman's cluster, and also a toy PySpark distributed program to see how it scales with more nodes.
-* Ahmed:
-* David:
+* Ahmed: Run stress-tests on lab machine. 
+* Victor/Evan: Figure out what multithreading framework to use for the buffer tree and whether we want to use different sizes for nodes in the buffer tree.
 
 # Past Deadlines
 <details>
@@ -11,9 +11,14 @@
 Click to reveal
 </summary>
 
-
-
-
+## Monday 5/24/21
+* Kenny, Evan, Victor: (low priority) rerun old tests on new machine
+* Kenny: Use linux sort for edge-deduplication and write an on disk spanning forest verifier.
+* Tyler: Rebase; Replicate kenny's experiment on new lab machine; compare results to spark implementation
+* Abi: Figure out Ansible stuff; run main branch on cluster; download third data set.
+* Evan: unify optimizations into a single prototype
+* Victor: N/A
+* Ahmed: Push main branch to its limit using Graph500 generation; report what breaks first.
 
 ## Thursday 5/20/21
 * Kenny: Graph and Stream Generation prototyping. 
@@ -200,7 +205,15 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan |x Victor | Ahmed | Kenny |
+| Abi | x Evan | Victor | Ahmed | Kenny |
+
+
+## Monday 5/24/21
+* Abi: Try running our main branch on Mike Ferdman's cluster, and also a toy PySpark distributed program to see how it scales with more nodes.
+* Ahmed: Run stress-tests on lab machine. 
+* Victor/Evan: Figure out what multithreading framework to use for the buffer tree and whether we want to use different sizes for nodes in the buffer tree.
+Architect experiments to be done at scale.
+
 
 ## Thursday 5/20/21
 * Abi: Gained access to cluster
