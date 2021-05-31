@@ -1,5 +1,15 @@
 # Current Deadlines
 
+## Thursday 6/3/21
+* Abi: Figure out how to run Spark with Slurm.
+* Abi: Automate cluster setup with Ansible
+* Ahmed: Have a working executable to run the connected components subroutines of Terrace and Aspen.
+* Victor: Efficient node-level synchronization
+* Victor: In-memory buffering
+* Evan, Victor: Merge sync, circular linkedlist code
+* Evan: Basement nodes
+* Kenny: Correctness tests at scale (?)
+
 ## Thursday 5/27/21
 * Abi: Try running our main branch on Mike Ferdman's cluster, and also a toy PySpark distributed program to see how it scales with more nodes.
 * Ahmed: Run stress-tests on lab machine. 
@@ -205,8 +215,20 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | x Evan | Victor | Ahmed | Kenny |
+| Abi | Evan | x Victor | Ahmed | Kenny |
 
+## Monday 5/31/21
+* Abi: Found a solution for worker nodes not communicating with master node. Will write the setup code to automate this fix.
+* Abi: Need more work on how to use Spark with Slurm. Maybe Evan or Tyler can help?
+* Ahmed: Looked at using in-memory systems Terrace and Aspen. It's horribly documented and the source is archaic and bad. Will have a running prototype coming soon.
+* David: This will help us tell our story: In-memory things will be fast up until they can't fit into memory anymore. Then hopefully they will be slow and we will be fast.
+* Victor: Installed memory controller on Little Man and Big Boy. Be advised that Little Man has an HDD and Big Boy has an SSD as swap file.
+* Victor: If we have multithreaded stream ingestion we'll need some sort of synchronization. Looked at sketch-level sync with std::mutex.
+* Evan: Try to decrease IO contention with a circular linkedlist of full leaves ("ripe fruit"). When the linkedlist is full, it blocks the buffer tree.
+* Evan: It slows down the single-threaded buffer tree slightly, but it's still super fast.
+* Victor: There's some discussion to be had about the size of mutexes in sketches. Each std::mutex is 40 bytes, which is pretty large all things considered.
+* David: Is it? On a 10k vertex graph, this is a less than 1% space overhead. It may not be too consequential.
+* Evan: But even still, in a distributed world we want node-level parallelism instead of sketch-level parallelism, so we might as well do that.
 
 ## Monday 5/24/21
 * Abi: Try running our main branch on Mike Ferdman's cluster, and also a toy PySpark distributed program to see how it scales with more nodes.
