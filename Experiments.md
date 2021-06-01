@@ -16,7 +16,7 @@ Run our algorithm (internal and external) and 1 or 2 in-memory dynamic graph sys
 - input stream generation.
 
 ## 3.  Memory use test
-We need to verify that our algorithm uses the (small) amount of space we expect it to.  Basically we run the algorithm and chart its memory use over time.  This may need to be done on a big graph at least once to make the point that memory usage is not dependent on graph size.  This could be mixed with experiment 1.
+We need to verify that our algorithm uses the (small) amount of space we expect it to.  Basically we run the algorithm and chart its memory use over time.  This may need to be done on a big graph at least once to make the point that memory usage is not dependent on graph size.  This could be mixed with experiment 2.
 
 ### What needs doing?
 - I'm not sure, it seems like Ahmed and Victor at various times basically did this experiment at smaller sizes.  Can it just be scaled up easily, once we get the sketches on disk?
