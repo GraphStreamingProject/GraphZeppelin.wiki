@@ -24,6 +24,7 @@ We need to verify that our algorithm uses the (small) amount of space we expect 
 ### What needs doing?
 - I'm not sure, it seems like Ahmed and Victor at various times basically did this experiment at smaller sizes.  Can it just be scaled up easily, once we get the sketches on disk?
 - Evan suggests VMstat, writing logs
+- Ask Kenny if half repetitions was ever pushed in, verify the size of data structure stuff
 
 ## 4.  Parallelizability
 Show that our stream ingestion goes faster when we're given more cores.  We don't need to do this for a full graph stream, just a significant portion of one so we can see the speedups.  Evan has basically already made this I think.
