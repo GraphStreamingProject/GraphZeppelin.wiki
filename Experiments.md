@@ -33,3 +33,4 @@ Show that our stream ingestion goes faster when we're given more cores.  We don'
 
 ### What needs doing?
 - I think this is basically done, we just need to run it at a larger size.
+- Evan will adjust these tests to not include intialization, CC algorithm, teardown, etc.
