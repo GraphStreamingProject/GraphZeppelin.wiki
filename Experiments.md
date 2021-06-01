@@ -4,6 +4,7 @@ Give the algorithm a stream defining a graph.  Every X stream updates, pause the
 ### What needs doing?
 - in-memory buffering needs to be completed.
 - we need to make sure our input stream generation is working.
+- PROBLEM: we either can't do buffering, or need to flush all buffers every time we do the post-processing.  or we only incompletely check for correctness.  this is true EVEN IF we dump the spanning forests to disk to check later.
 
 ## 2. Speed Test
 Run our algorithm (internal and external) and 1 or 2 in-memory dynamic graph systems and compare their performance as graph sizes grow larger.  Ligra, Aspen, Terrace are likely targets.  No correctness testing required.
