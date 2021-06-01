@@ -23,7 +23,9 @@ We need to verify that our algorithm uses the (small) amount of space we expect 
 
 ### What needs doing?
 - I'm not sure, it seems like Ahmed and Victor at various times basically did this experiment at smaller sizes.  Can it just be scaled up easily, once we get the sketches on disk?
-- Evan suggests VMstat, writing logs
+- Evan suggests VMstat, writing logs.  somehow we need memory profiling
+- also something for swap space usage profiling,
+- reading size of buffer tree file
 - Ask Kenny if half repetitions was ever pushed in, verify the size of data structure stuff
 
 ## 4.  Parallelizability
