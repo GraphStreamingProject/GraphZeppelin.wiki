@@ -1,0 +1,26 @@
+1.  Continuous correctness test
+Give the algorithm a stream defining a graph.  Every X stream updates, pause the stream and run the post-processing algorithm.  Make sure there are no random failures and then continue.  This will show that our algorithm's failure probability is very low (basically unobservable) in practice.
+
+What needs doing?
+- in-memory buffering needs to be completed.
+- we need to make sure our input stream generation is working.
+
+2. Run our algorithm (internal and external) and 1 or 2 in-memory dynamic graph systems and compare their performance as graph sizes grow larger.  Ligra, Aspen, Terrace are likely targets.  No correctness testing required.
+
+What needs doing?
+- in-memory buffering stuff needs to be done, as above.
+- buffer tree finishing touches / sketches on disk needs to be completed.
+- we need to finish setting up the comparison systems and making sure they work (and do poorly when they run out of memory)
+- input stream generation.
+
+3.  Memory use test
+We need to verify that our algorithm uses the (small) amount of space we expect it to.  Basically we run the algorithm and chart its memory use over time.  This may need to be done on a big graph at least once to make the point that memory usage is not dependent on graph size.  This could be mixed with experiment 1.
+
+What needs doing?
+- I'm not sure, it seems like Ahmed and Victor at various times basically did this experiment at smaller sizes.  Can it just be scaled up easily, once we get the sketches on disk?
+
+4.  Parallelizability
+Show that our stream ingestion goes faster when we're given more cores.  We don't need to do this for a full graph stream, just a significant portion of one so we can see the speedups.  Evan has basically already made this I think.
+
+What needs doing?
+- I think this is basically done, we just need to run it at a larger size.
