@@ -2,7 +2,7 @@
 Give the algorithm a stream defining a graph.  Every X stream updates, pause the stream and run the post-processing algorithm.  Make sure there are no random failures and then continue.  This will show that our algorithm's failure probability is very low (basically unobservable) in practice.
 
 ### What needs doing?
-- in-memory buffering needs to be completed.
+- in-memory buffering needs to be completed. Note from Evan - It is possible that external memory buffering(buffer tree) wouldn't be that bad if we find it difficult to get in memory working. 
 - we need to make sure our input stream generation is working.
 - PROBLEM: we either can't do buffering, or need to flush all buffers every time we do the post-processing.  or we only incompletely check for correctness.  this is true EVEN IF we dump the spanning forests to disk to check later.
 
