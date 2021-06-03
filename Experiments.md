@@ -10,9 +10,11 @@ Challenges: Under normal circumstances, running our alg on a stream this size sh
 ### What needs doing?
 - in-memory buffering needs to be completed. in pull request, evan and/or kenny will check ASAP
 - we need to ~generate~ and streamify the dataset. ahmed estimates streamify done in 1 day
-- kenny needs to adjust the current correctness tests for this new plan as per his email.  is this all done?
 - half reps needs to be enabled on the branch that is testing this. Evan will do.
 - ~it needs to have all of our bells and whistles that make things faster~. evan did it already
+
+- kenny is going to add some sketch copying functionality to rewind sketch smushing.
+- 
 - we should test on a small prefix of the stream to see how long this will take.  based on that we can decide how many data points we want for the experiment, if we have to do fewer queries and augment with more tests on smaller graphs, etc.
 - Run the actual test!
 
@@ -26,8 +28,8 @@ Algorithms to run: Aspen, Terrace and our algorithm with in-mem buffering and WO
 Challenge: weirdness that I still don't totally understand about how our system uses disk.  Does the program think that everything is in memory and the OS just swaps things to disk if the data structures are too large?  Is there a way to force it to put buffer tree on disk rather than our sketches when it has to swap, assuming there's enough space for sketches?
 
 ### What needs doing?
-- in-memory buffering stuff needs to be done, as above.
-- buffer tree finishing touches, particularly basement nodes and new graph worker scheme (circular queue) / ~~sketches on disk~~(Probably done, ask victor) needs to be completed.
+- in-memory buffering stuff. in pull request.
+- buffer tree finishing touches, particularly basement nodes and new graph worker scheme (circular queue) / ~~sketches on disk~~(Probably done, ask victor) needs to be completed.  EVAN SAYS just use smaller leaves, this change is in pull request.  
 - Need to make Terrace ready to accept our graph streams and only do connected components at the end.
 - Need to figure out how to get Aspen working.  Maybe cobbling it together with ligra somehow?  or using its BFS algorithm?
 - are input streams generated and streamified?
