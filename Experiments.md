@@ -8,11 +8,11 @@ Algorithm to run: Our core alg using in-memory buffering (there should be more t
 Challenges: Under normal circumstances, running our alg on a stream this size should be fairly fast (prob < 1 hr).  But since we have to keep stopping, flushing all buffers, processing flushed updates which may not be very parallel, and then doing connected components, this could take a long time.
 
 ### What needs doing?
-- in-memory buffering needs to be completed. is this done?
-- we need to generate and streamify the dataset. is this done?
+- in-memory buffering needs to be completed. in pull request, evan and/or kenny will check ASAP
+- we need to ~generate~ and streamify the dataset. ahmed estimates streamify done in 1 day
 - kenny needs to adjust the current correctness tests for this new plan as per his email.  is this all done?
-- half reps needs to be enabled on the branch that is testing this. has that been done?
-- it needs to have all of our bells and whistles that make things faster.
+- half reps needs to be enabled on the branch that is testing this. Evan will do.
+- ~it needs to have all of our bells and whistles that make things faster~. evan did it already
 - we should test on a small prefix of the stream to see how long this will take.  based on that we can decide how many data points we want for the experiment, if we have to do fewer queries and augment with more tests on smaller graphs, etc.
 - Run the actual test!
 
