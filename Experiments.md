@@ -19,27 +19,37 @@ Challenges: Under normal circumstances, running our alg on a stream this size sh
 ## 2. Speed Test
 Run our algorithm (internal and external) and 1 or 2 in-memory dynamic graph systems and compare their performance as graph sizes grow larger.  Ligra, Aspen, Terrace are likely targets.  No correctness testing required.
 
+Datasets: nearly full-density graphs on 10K, 50K, 100K, 200K nodes.  Generated with both Kronecker and Erdos-Renyi if we have enough time to run on both.  They need to be generated and streamified.
+
+Algorithms to run: Aspen, Terrace and our algorithm with in-mem buffering and WOD buffering.  Maybe also Ligra but it is a static graph system so it may not be applicable.
+
+Challenge: weirdness that I still don't totally understand about how our system uses disk.  Does the program think that everything is in memory and the OS just swaps things to disk if the data structures are too large?  Is there a way to force it to put buffer tree on disk rather than our sketches when it has to swap, assuming there's enough space for sketches?
+
 ### What needs doing?
 - in-memory buffering stuff needs to be done, as above.
-- buffer tree finishing touches / ~~sketches on disk~~(Probably done, ask victor) needs to be completed.
-- we need to finish setting up the comparison systems and making sure they work (and do poorly when they run out of memory)
-- ~~input stream generation~~(done? ask kenny).
-- buy and set up disk hardware
-- set up expectations for how long this takes, crossover points for various systems
-Question: can we enforce that sketches stay in memory preferentially and buffer tree stays on disk?  Or are we at the mercy of OS swapping?
+- buffer tree finishing touches, particularly basement nodes and new graph worker scheme (circular queue) / ~~sketches on disk~~(Probably done, ask victor) needs to be completed.
+- Need to make Terrace ready to accept our graph streams and only do connected components at the end.
+- Need to figure out how to get Aspen working.  Maybe cobbling it together with ligra somehow?  or using its BFS algorithm?
+- are input streams generated and streamified?
+- buy and set up disk hardware so systems can page to disk - hardware is shipping soon.
+- Estimate size of our data structures and aspen/terrace so we know when to expect us to start doing better.  once they page to disk, they might be really bad.  if so, do we have to run them for a long time?  maybe we stop them after 24h?  but this means locking up our machines for a long time.
+- Run the experiments.
+
 
 ## 3.  Memory use test
 We need to verify that our algorithm uses the (small) amount of space we expect it to.  Basically we run the algorithm and chart its memory use over time.  This may need to be done on a big graph at least once to make the point that memory usage is not dependent on graph size.  This could be mixed with experiment 2.
 
+Datasets: same as experiment 2.
+
 ### What needs doing?
-- I'm not sure, it seems like Ahmed and Victor at various times basically did this experiment at smaller sizes.  Can it just be scaled up easily, once we get the sketches on disk?
-- Evan suggests VMstat, writing logs.  somehow we need memory profiling
-- also something for swap space usage profiling,
-- reading size of buffer tree file
-- Ask Kenny if half repetitions was ever pushed in, verify the size of data structure stuff
+- We need to select a memory profiling tool.  Evan suggests VMstat?
+- also something for swap space usage profiling maybe?  We want to track how much space we use when we go to disk but this seems difficult given the current setup.
+- Run the experiments.  This one should be pretty straightforward after the work we did setting up experiment 2.
 
 ## 4.  Parallelizability
 Show that our stream ingestion goes faster when we're given more cores.  We don't need to do this for a full graph stream, just a significant portion of one so we can see the speedups.  Evan has basically already made this I think.
+
+Datasets: probably we can just do that for 1 or 2 graphs at around 100K nodes.  One of the graphs we used for earlier tests.  Not sure what's the best choice yet.
 
 ### What needs doing?
 - I think this is basically done, we just need to run it at a larger size.
