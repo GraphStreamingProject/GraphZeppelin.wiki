@@ -1,10 +1,20 @@
 ## 1.  Continuous correctness test
-Give the algorithm a stream defining a graph.  Every X stream updates, pause the stream and run the post-processing algorithm.  Make sure there are no random failures and then continue.  This will show that our algorithm's failure probability is very low (basically unobservable) in practice.
+Give the algorithm a stream defining a graph.  Every X stream updates, pause the stream and run the post-processing algorithm.  Make sure there are no random failures and then continue.  This will show that our algorithm's failure probability is very low (basically unobservable) in practice.  We compare against an ultra-compact data structure which Kenny will write.
+
+Dataset: Kronecker with 1/4 max density on 100K nodes.  Ahmed will generate this and streamify it.
+
+Algorithm to run: Our core alg using in-memory buffering (there should be more than enough space).
+
+Challenges: Under normal circumstances, running our alg on a stream this size should be fairly fast (prob < 1 hr).  But since we have to keep stopping, flushing all buffers, processing flushed updates which may not be very parallel, and then doing connected components, this could take a long time.
 
 ### What needs doing?
-- in-memory buffering needs to be completed. Note from Evan - It is possible that external memory buffering(buffer tree) wouldn't be that bad if we find it difficult to get in memory working. 
-- we need to make sure our input stream generation is working.  are we using the graph500 benchmark stuff?
-- we need to flush on every query, make sure to pause rather than kill the graph workers, and compare the results of the CC alg to an in-memory crazy compressed explicit graph.  kenny also has to merge most of the changes from master and make sure everything works.  maybe there will be more issues as well.
+- in-memory buffering needs to be completed. is this done?
+- we need to generate and streamify the dataset. is this done?
+- kenny needs to adjust the current correctness tests for this new plan as per his email.  is this all done?
+- half reps needs to be enabled on the branch that is testing this. has that been done?
+- it needs to have all of our bells and whistles that make things faster.
+- we should test on a small prefix of the stream to see how long this will take.  based on that we can decide how many data points we want for the experiment, if we have to do fewer queries and augment with more tests on smaller graphs, etc.
+- Run the actual test!
 
 ## 2. Speed Test
 Run our algorithm (internal and external) and 1 or 2 in-memory dynamic graph systems and compare their performance as graph sizes grow larger.  Ligra, Aspen, Terrace are likely targets.  No correctness testing required.
