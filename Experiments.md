@@ -18,6 +18,11 @@ Challenges: Under normal circumstances, running our alg on a stream this size sh
 - we should test on a small prefix of the stream to see how long this will take.  based on that we can decide how many data points we want for the experiment, if we have to do fewer queries and augment with more tests on smaller graphs, etc.
 - Run the actual test!
 
+
+1. kenny makes some small changes to handle file input etc.
+2. wait until larger input files available
+3. run calibration experiment on smaller input to test how long doing many queries takes.
+
 ## 2. Speed Test
 Run our algorithm (internal and external) and 1 or 2 in-memory dynamic graph systems and compare their performance as graph sizes grow larger.  Ligra, Aspen, Terrace are likely targets.  No correctness testing required.
 
