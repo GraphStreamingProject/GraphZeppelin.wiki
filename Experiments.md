@@ -11,13 +11,13 @@ Challenges: Under normal circumstances, running our alg on a stream this size sh
 
 ### What needs doing?
 - ~in-memory buffering needs to be completed. in pull request, evan and/or kenny will check ASAP~ -- Done
-- we need to ~generate~ and streamify the dataset. ahmed estimates streamify done in 1 day
+- we need to ~generate~ and ~streamify~ the dataset. ahmed estimates streamify done in 3 hours.
 - ~half reps needs to be enabled on the branch that is testing this. Evan will do.~ -- Done
 - ~it needs to have all of our bells and whistles that make things faster~. evan did it already
 
-- kenny is going to add some sketch copying functionality to rewind sketch smushing.
+- ~kenny is going to add some sketch copying functionality to rewind sketch smushing.~ done.
 - 
-- we should test on a small prefix of the stream to see how long this will take.  based on that we can decide how many data points we want for the experiment, if we have to do fewer queries and augment with more tests on smaller graphs, etc.
+- we should test on a small prefix of the stream to see how long this will take.  based on that we can decide how many data points we want for the experiment, if we have to do fewer queries and augment with more tests on smaller graphs, etc.  kenny will do this on old machine
 - Run the actual test!
 
 ## 2. Speed Test
