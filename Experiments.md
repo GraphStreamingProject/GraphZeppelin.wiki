@@ -55,3 +55,8 @@ Datasets: probably we can just do that for 1 or 2 graphs at around 100K nodes.  
 
 ### What needs doing?
 - We can do this as soon as we get the input stream.  Evan will run it.
+
+
+
+## 5. Distributed Version
+We need to finish the implementation (Tyler) and get the cluster set up on as many nodes as Mike Fergman will give us (Abi).  Tyler will run pilot experiments and we'll figure out what to do based on their results.
