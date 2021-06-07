@@ -1,3 +1,5 @@
+Test graphs and streams can be found on /home/experiment_inputs. Static input graphs in edge-list format may be found in /home/experiment_inputs/graphs, and streams from these input graphs may be found in /home/experiment_inputs/streams. So far, the smallest two streams (kron_13 and kron_15) are complete and ready for use. I will post updates as more streams complete.
+
 ## 1.  Continuous correctness test
 Give the algorithm a stream defining a graph.  Every X stream updates, pause the stream and run the post-processing algorithm.  Make sure there are no random failures and then continue.  This will show that our algorithm's failure probability is very low (basically unobservable) in practice.  We compare against an ultra-compact data structure which Kenny will write.
 
@@ -17,11 +19,6 @@ Challenges: Under normal circumstances, running our alg on a stream this size sh
 - 
 - we should test on a small prefix of the stream to see how long this will take.  based on that we can decide how many data points we want for the experiment, if we have to do fewer queries and augment with more tests on smaller graphs, etc.
 - Run the actual test!
-
-
-1. kenny makes some small changes to handle file input etc.
-2. wait until larger input files available
-3. run calibration experiment on smaller input to test how long doing many queries takes.
 
 ## 2. Speed Test
 Run our algorithm (internal and external) and 1 or 2 in-memory dynamic graph systems and compare their performance as graph sizes grow larger.  Ligra, Aspen, Terrace are likely targets.  No correctness testing required.
@@ -59,13 +56,9 @@ Show that our stream ingestion goes faster when we're given more cores.  We don'
 Datasets: probably we can just do that for 1 or 2 graphs at around 100K nodes.  One of the graphs we used for earlier tests.  Not sure what's the best choice yet.
 
 ### What needs doing?
-- ahmed is making the input stream stuff
-- evan will run the experiments on bigboy ASAP
+- We can do this as soon as we get the input stream.  Evan will run it.
 
 
 
 ## 5. Distributed Version
 We need to finish the implementation (Tyler) and get the cluster set up on as many nodes as Mike Fergman will give us (Abi).  Tyler will run pilot experiments and we'll figure out what to do based on their results.
-- abi is getting the cluster as many nodes as possible ASAP.
-- tyler is going to run some pilot experiments with abi assisting with cluster help
-- abi is working on geting graphx to run on our cluster setup for comparison. (lower priority at the moment)
