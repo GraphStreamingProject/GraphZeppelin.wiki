@@ -1,8 +1,8 @@
 ## !!DATASET LOCATIONS!!
-Test graphs and streams can be found in /home/experiment_inputs on big boi. 
-Static input graphs in edge-list format may be found in /home/experiment_inputs/graphs
-streams from these input graphs may be found in /home/experiment_inputs/streams. 
-So far, the smallest two streams (kron_13 and kron_15) are complete and ready for use. I will post updates as more streams complete.
+- Test graphs and streams can be found in /home/experiment_inputs on big boi. 
+- Static input graphs in edge-list format may be found in /home/experiment_inputs/graphs
+- streams from these input graphs may be found in /home/experiment_inputs/streams. 
+-  So far, the smallest two streams (kron_13 and kron_15) are complete and ready for use. I will post updates as more streams complete.
 
 ## 1.  Continuous correctness test
 Give the algorithm a stream defining a graph.  Every X stream updates, pause the stream and run the post-processing algorithm.  Make sure there are no random failures and then continue.  This will show that our algorithm's failure probability is very low (basically unobservable) in practice.  We compare against an ultra-compact data structure which Kenny will write.
