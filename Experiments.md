@@ -39,6 +39,12 @@ Challenge: weirdness that I still don't totally understand about how our system 
 - Estimate size of our data structures and aspen/terrace so we know when to expect us to start doing better.  once they page to disk, they might be really bad.  if so, do we have to run them for a long time?  maybe we stop them after 24h?  but this means locking up our machines for a long time.
 - Run the experiments.
 
+- victor will incorporate the memtest stuff into a new branch and make a few changes to it to automate finding PID etc
+- evan will incorporate other important components into that branch
+- limit mem to 16GB, run the experiments and see what the results are
+- try running aspen and terrace and see when they start doing poorly
+- based on results we may adjust memory size or use larger inputs, change our stream generation to make the graph denser at some points during the stream
+
 
 ## 3.  Memory use test
 We need to verify that our algorithm uses the (small) amount of space we expect it to.  Basically we run the algorithm and chart its memory use over time.  This may need to be done on a big graph at least once to make the point that memory usage is not dependent on graph size.  This could be mixed with experiment 2.
