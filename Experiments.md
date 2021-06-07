@@ -1,7 +1,7 @@
 ## !!DATASET LOCATIONS!!
-- Test graphs and streams can be found in /home/experiment_inputs on big boi. 
-- Static input graphs in edge-list format may be found in /home/experiment_inputs/graphs
-- streams from these input graphs may be found in /home/experiment_inputs/streams. 
+- Graphs and streams can be found in /home/experiment_inputs on big boi. 
+- Static input graphs in edge-list format may be found in /home/experiment_inputs/graphs.
+- Streams from these input graphs may be found in /home/experiment_inputs/streams. 
 - So far, all but the largest stream (kron_17) are complete and ready for use. I will post updates as more streams complete.
 
 ## 1.  Continuous correctness test
