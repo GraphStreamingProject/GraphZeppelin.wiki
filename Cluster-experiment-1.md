@@ -2,7 +2,7 @@ Testing the cluster on a simple word count Apache Spark program.
 Input size: 600MB
 
 4 worker nodes:
---- 166.97850894927979 seconds ---
+--- 166.97850894927979 seconds --- <br>
 --- 163.22055530548096 seconds ---
 --- 164.37560272216797 seconds ---
 
