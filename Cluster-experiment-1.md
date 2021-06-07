@@ -7,11 +7,6 @@ Input size: 600MB<br>
 --- 164.37560272216797 seconds ---<br>
 --- 171.68829035758972 seconds ---<br>
 
-0 node:<br>
---- 2056.108319759369 seconds ---<br>
---- 2004.2446208000183 seconds ---<br>
---- 2048.037629365921 seconds ---<br>
-
 3 worker nodes:<br>
 --- 187.09018564224243 seconds ---<br>
 --- 184.9761152267456 seconds ---<br>
@@ -27,3 +22,7 @@ Input size: 600MB<br>
 --- 1059.5218110084534 seconds ---<br>
 --- 1053.6695115566254 seconds ---<br>
 
+0 node:<br>
+--- 2056.108319759369 seconds ---<br>
+--- 2004.2446208000183 seconds ---<br>
+--- 2048.037629365921 seconds ---<br>
