@@ -59,9 +59,13 @@ Show that our stream ingestion goes faster when we're given more cores.  We don'
 Datasets: probably we can just do that for 1 or 2 graphs at around 100K nodes.  One of the graphs we used for earlier tests.  Not sure what's the best choice yet.
 
 ### What needs doing?
-- We can do this as soon as we get the input stream.  Evan will run it.
+- ahmed is making the input stream stuff
+- evan will run the experiments on bigboy ASAP
 
 
 
 ## 5. Distributed Version
 We need to finish the implementation (Tyler) and get the cluster set up on as many nodes as Mike Fergman will give us (Abi).  Tyler will run pilot experiments and we'll figure out what to do based on their results.
+- abi is getting the cluster as many nodes as possible ASAP.
+- tyler is going to run some pilot experiments with abi assisting with cluster help
+- abi is working on geting graphx to run on our cluster setup for comparison. (lower priority at the moment)
