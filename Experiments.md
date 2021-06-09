@@ -15,7 +15,7 @@ Challenges: Under normal circumstances, running our alg on a stream this size sh
 
 ### What needs doing?
 - ~in-memory buffering needs to be completed. in pull request, evan and/or kenny will check ASAP~ -- Done
-- we need to ~generate~ and ~streamify~ the dataset. ahmed estimates streamify done in 3 hours.
+- ~we need to generate and streamify the dataset.~ done
 - ~half reps needs to be enabled on the branch that is testing this. Evan will do.~ -- Done
 - ~it needs to have all of our bells and whistles that make things faster~. evan did it already
 
@@ -37,9 +37,9 @@ Challenge: weirdness that I still don't totally understand about how our system 
 - ~in-memory buffering stuff. in pull request.~ -- Done
 - ~buffer tree finishing touches, particularly basement nodes and new graph worker scheme (circular queue) / ~~sketches on disk~~(Probably done, ask victor) needs to be completed.  EVAN SAYS just use smaller leaves, this change is in pull request.~ -- All done
 - Need to make Terrace ready to accept our graph streams and only do connected components at the end.
-- Need to figure out how to get Aspen working.  Maybe cobbling it together with ligra somehow?  or using its BFS algorithm?
-- are input streams generated and streamified?
-- buy and set up disk hardware so systems can page to disk - hardware is shipping soon.
+- ~get aspen running,~ figure out aspen batching issue
+- ~are input streams generated and streamified?~
+- ~buy and set up disk hardware so systems can page to disk - hardware is shipping soon.~
 - Estimate size of our data structures and aspen/terrace so we know when to expect us to start doing better.  once they page to disk, they might be really bad.  if so, do we have to run them for a long time?  maybe we stop them after 24h?  but this means locking up our machines for a long time.
 - Run the experiments.
 
