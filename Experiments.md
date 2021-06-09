@@ -56,8 +56,7 @@ We need to verify that our algorithm uses the (small) amount of space we expect 
 Datasets: same as experiment 2.
 
 ### What needs doing?
-- We need to select a memory profiling tool.  Evan suggests VMstat?
-- also something for swap space usage profiling maybe?  We want to track how much space we use when we go to disk but this seems difficult given the current setup.
+- Victor set up a memtest tool which is lightweight enough that we can run this during the speedtest.
 - Run the experiments.  This one should be pretty straightforward after the work we did setting up experiment 2.
 
 ## 4.  Parallelizability
