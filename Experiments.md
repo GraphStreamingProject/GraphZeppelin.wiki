@@ -65,7 +65,7 @@ Show that our stream ingestion goes faster when we're given more cores.  We don'
 Datasets: probably we can just do that for 1 or 2 graphs at around 100K nodes.  One of the graphs we used for earlier tests.  Not sure what's the best choice yet.
 
 ### What needs doing?
-- We can do this as soon as we get the input stream.  Evan will run it.
+- Experiment DONE.  We may want to run a similar experiment on a system with more cores if we can get access to one and have the time.
 
 
 
