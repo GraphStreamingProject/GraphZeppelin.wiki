@@ -35,7 +35,7 @@ Input size: 600MB<br>
 GraphX by default works for Scala only. There is a Python wrapper for GraphFrames which is what I'm using. I was able to run their connected components algorithm on the facebook friends graph sample that they have, but this was done locally (not on the cluster). 
 
 1) Set up a Hadoop file system on the cluster. (Need some advice from Tyler)
-2) Modify the ansible playbook so the workers can update scala/spark themselves.
+2) Modify the ansible playbook so the workers can downgrade scala/spark version themselves. Almost done with this.
 3) Use spark-submit instead of pyspark so I can run it on the cluster. (Could use advice from Tyler but can do this myself if he's busy)
 4) Figure out how to load our own input graphs into the algorithm. (Evan might have some suggestions on this).
 5) Get the final datasets from Ahmed onto the cluster and test GraphX on it. How big are the datasets? The master node of the cluster only has 350GB of storage and each worker has 30GB. I do not know if HDFS allows us to "spread" a large dataset across all the nodes.
