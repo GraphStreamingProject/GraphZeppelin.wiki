@@ -36,7 +36,7 @@ GraphX by default works for Scala only. There is a Python wrapper for GraphFrame
 
 1) Set up a Hadoop file system on the cluster. (Need some advice from Tyler)
 2) Modify the playbook so the workers can update scala/spark themselves.
-3) Use spark-submit instead of pyspark so I can run it on the cluster. (Need some advice from Tyler)
+3) Use spark-submit instead of pyspark so I can run it on the cluster. (Need some advice from Tyler but can probably do this myself)
 4) Figure out how to load our own input graphs into the algorithm. (Evan might have some suggestions on this).
 5) Get our final dataset onto the cluster and test GraphX on it.
 6) Make it so we can vary the number of nodes.
