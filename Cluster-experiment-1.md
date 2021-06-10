@@ -27,10 +27,10 @@ Input size: 600MB<br>
 --- 2004.2446208000183 seconds ---<br>
 --- 2048.037629365921 seconds ---<br>
 
-34 worker nodes:
---- 84.35914134979248 seconds ---
---- 82.6325478553772 seconds ---
---- 80.98088264465332 seconds ---
+34 worker nodes: ---<br>
+--- 84.35914134979248 seconds --- ---<br>
+--- 82.6325478553772 seconds --- ---<br>
+--- 80.98088264465332 seconds --- ---<br>
 
 GraphX by default works for Scala only. There is a Python wrapper for GraphFrames which is what I'm using. I was able to run their connected components algorithm on the facebook friends graph sample that they have, but this was done locally (not on the cluster). 
 
