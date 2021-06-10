@@ -32,7 +32,7 @@ Input size: 600MB<br>
 --- 82.6325478553772 seconds --- ---<br>
 --- 80.98088264465332 seconds --- ---<br>
 
-GraphX by default works for Scala only. There is a Python wrapper for GraphFrames which is what I'm using. I was able to run their connected components algorithm on the facebook friends graph sample that they have, but this was done locally (not on the cluster). 
+GraphX by default works for Scala only. There is a Python wrapper for GraphFrames which is what I'm using. I was able to run their connected components algorithm on the facebook friends graph sample that they have, but this was done locally (not on the cluster).
 
 1) Use spark-submit instead of pyspark so I can run it on the cluster. (Could use advice from Tyler but can do this myself if he's busy)
 2) Set up a Hadoop file system on the cluster. (Need some advice from Tyler)
