@@ -1,5 +1,12 @@
 In all subsequent experiments Aspen was built according to the specs of its developers (compiled with g++-7 -fcilkplus with Cilk Plus runtime libraries) and given access to all 48 cores on the new lab machine.
 
+## Performance evaluation with 1000 update batches
+
+|Input Stream|Ingestion Speed (# 10^6 updates / sec)|Total Runtime (sec)|
+|-|-|-|
+|kron_13_fourth|1.64828|10.597|
+|kron_15_fourth|1.27607|218.918|
+
 ## How does Aspen's performance respond to changes in batch size?
 
 On the kron_13_fourth stream:
