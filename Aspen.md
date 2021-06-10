@@ -6,6 +6,7 @@ In all subsequent experiments Aspen was built according to the specs of its deve
 |-|-|-|
 |kron_13_fourth|1.64828|10.597|
 |kron_15_fourth|1.27607|218.918|
+|kron_16_fourth|1.22838|909.619|
 
 ## How does Aspen's performance respond to changes in batch size?
 
