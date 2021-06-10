@@ -1,4 +1,4 @@
-In all subsequent experiments Aspen was built according to the specs of its developers (compiled with g++-7 -fcilkplus with Cilk Plus runtime libraries) and given access to all 48 cores on the new lab machine.
+In all subsequent experiments Aspen was built according to the specs of its developers (compiled with g++-7 -fcilkplus with Cilk Plus runtime libraries) and given access to all 48 cores and full memory on the new lab machine.
 
 ## Performance evaluation with 1000 update batches
 
@@ -7,6 +7,7 @@ In all subsequent experiments Aspen was built according to the specs of its deve
 |kron_13_fourth|1.64828|10.597|
 |kron_15_fourth|1.27607|218.918|
 |kron_16_fourth|1.22838|909.619|
+|kron_17_fourth|1.20785|3700.27|
 
 ## How does Aspen's performance respond to changes in batch size?
 
