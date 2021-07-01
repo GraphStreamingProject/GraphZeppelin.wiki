@@ -1,3 +1,8 @@
+##Old experiment notes
+<details>
+<summary>
+Click to reveal
+</summary>
 ## !!DATASET LOCATIONS!!
 - Graphs and streams can be found in /home/experiment_inputs on big boi. 
 - Static input graphs in edge-list format may be found in /home/experiment_inputs/graphs.
@@ -71,3 +76,4 @@ Datasets: probably we can just do that for 1 or 2 graphs at around 100K nodes.  
 
 ## 5. Distributed Version
 We need to finish the implementation (Tyler) and get the cluster set up on as many nodes as Mike Fergman will give us (Abi).  Tyler will run pilot experiments and we'll figure out what to do based on their results.
+</details>
