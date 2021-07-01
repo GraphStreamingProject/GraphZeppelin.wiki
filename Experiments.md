@@ -1,4 +1,23 @@
-##Old experiment notes
+## Datasets
+
+
+
+## 1. Sketch speed experiment
+
+## 2. Sketch size experiment
+
+## 3. Continuous correctness test
+
+## 4. system speed test
+
+## 5. System memory size test
+
+## 6. Parallel test
+
+## 7. Distributed test
+
+
+## Old experiment notes
 <details>
 <summary>
 Click to reveal
