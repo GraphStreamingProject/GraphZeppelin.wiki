@@ -16,11 +16,34 @@
 Run upon big boi and a truncated version of kron_17 found at `/mnt/ssd2/kron_17_stream_trunc.txt`.  
 There were two experiments that we ran. In the first, we varied the total number of threads available for stream ingestion from 1 to 46 while keeping a constant group_size of two. In the second, we kept a constant 40 threads but varied the group_size to see the affect on performance.
 
-### Varying Group Size
+We record the average and median insertion rate because there is a fair amount of single threaded overhead at the beginning of the stream (filling up the buffers the first time, allocating memory, creating sketches, etc.) the median should therefore provide a better indication of performance over the full kron_17 stream.
 
+### Varying Group Size
+| Group_size  | Num_groups  | Insertions per second (millions) |
+|-------------|-------------|----------------------------------|
+| 1           | 40          | 1.42                             |
+| 2           | 20          | 1.35                             |
+| 4           | 10          | 1.32                             |
+| 10          | 4           | 1.22                             |
+| 20          | 2           | 1.20                             |
+| 40          | 1           | 0.85                             |
 
 ### Varying Number of Threads
-
+|Total Threads| Group_size  | Num_groups  | Insertions/sec (millions) | Median Rate (millions) |
+|-------------|-------------|-------------|---------------------------|------------------------|
+| 1           | 1           | 1           | 0.10                      | 0.10                   |
+| 4           | 2           | 2           | 0.34                      | 0.36                   |
+| 8           | 4           | 2           | 0.64                      | 0.71                   |
+| 12          | 6           | 2           | 0.83                      | 0.99                   |
+| 16          | 8           | 2           | 0.97                      | 1.22                   |
+| 20          | 10          | 2           | 1.09                      | 1.43                   |
+| 24          | 12          | 2           | 1.20                      | 1.69                   |
+| 28          | 14          | 2           | 1.23                      | 1.75                   |
+| 32          | 16          | 2           | 1.28                      | 1.90                   |
+| 36          | 18          | 2           | 1.32                      | 1.98                   |
+| 40          | 20          | 2           | 1.36                      | 2.09                   |
+| 44          | 22          | 2           | 1.41                      | 2.23                   |
+| 46          | 23          | 2           | 1.42                      | 2.27                   |
 
 ### TODO
  - Rerun the varying group size experiment with a constant amount of work queue. Perhaps a reduced work queue is part of why group_size=1 was always faster.
