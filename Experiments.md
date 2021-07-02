@@ -10,7 +10,15 @@
 
 ## 4. system speed test
 
+### Aspen & Terrace
+
+### Our System
+
 ## 5. System memory size test
+
+### Aspen & Terrace
+
+### Our system
 
 ## 6. Parallel test
 Run upon big boi and a truncated version of kron_17 found at `/mnt/ssd2/kron_17_stream_trunc.txt`.  
