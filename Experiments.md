@@ -13,6 +13,23 @@
 ### Aspen & Terrace
 
 ### Our System
+#### In-RAM Buffering
+| Dataset | Insertions/sec (millions)  | Insertion Time | Connected Components Time |
+|---------|----------------------------|----------------|---------------------------|
+| kron_13 | 2.48                       | 8.8 seconds    | 0.1 seconds               |
+| kron_15 | 2.21                       | 134 seconds    | 0.5 seconds               |
+| kron_16 | 1.98                       | 9.3 minutes    | 1.3 seconds               |
+| kron_17 | 1.71                       | 43.5 minutes   | 149 seconds               |
+| kron_18 | 1.21                       | 4.1 hours      | 10.4 minutes              |
+
+#### Gutter Tree Buffering
+| Dataset | Insertions/sec (millions)  | Insertion Time | Connected Components Time |
+|---------|----------------------------|----------------|---------------------------|
+| kron_13 | 2.59                       | 8.4 seconds    | 0.1 seconds               |
+| kron_15 | 2.33                       | 127 seconds    | 0.6 seconds               |
+| kron_16 | 1.87                       | 9.9 minutes    | 1.3 seconds               |
+| kron_17 | 1.24                       | 59.9 minutes   | 44.8 seconds              |
+| kron_18 | 0.95                       | 5.2 hours      | 11.7 minutes              |
 
 ## 5. System memory size test
 
