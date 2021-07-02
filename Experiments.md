@@ -13,6 +13,19 @@
 ## 5. System memory size test
 
 ## 6. Parallel test
+Run upon big boi and a truncated version of kron_17 found at /mnt/ssd2/kron_17_stream_trunc.txt
+
+There were two experiments that we ran. In the first, we varied the total number of threads available for stream ingestion from 1 to 46 while keeping a constant group_size of two. In the second, we kept a constant 40 threads but varied the group_size to see the affect on performance.
+
+### Varying Group Size
+
+
+### Varying Number of Threads
+
+
+### TODO
+ - Rerun the varying group size experiment with a constant amount of work queue. Perhaps a reduced work queue is part of why group_size=1 was always faster.
+ - If the optimal group size is not 2 then re-run the vary number of threads experiment with the optimal group_size.
 
 ## 7. Distributed test
 
