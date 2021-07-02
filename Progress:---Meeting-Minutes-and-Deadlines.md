@@ -1,5 +1,14 @@
 # Current Deadlines
 
+## Monday 7/5/21
+
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Thursday 6/3/21
 * Abi: Figure out how to run Spark with Slurm.
 * Abi: Automate cluster setup with Ansible
@@ -14,12 +23,6 @@
 * Abi: Try running our main branch on Mike Ferdman's cluster, and also a toy PySpark distributed program to see how it scales with more nodes.
 * Ahmed: Run stress-tests on lab machine. 
 * Victor/Evan: Figure out what multithreading framework to use for the buffer tree and whether we want to use different sizes for nodes in the buffer tree.
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Monday 5/24/21
 * Kenny, Evan, Victor: (low priority) rerun old tests on new machine
@@ -215,7 +218,10 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| Abi | Evan | x Victor | Ahmed | Kenny |
+| x Abi | Evan | Victor | Ahmed | Kenny |
+
+## Thursday 7/1/21
+* Evan/Ahmed: Aspen's memory numbers were different as reported by our tools and their tools and we're unsure why. It seems like even on kron 18 we don't beat Aspen in memory usage. With Terrace we have no issues, they're easy to beat.
 
 ## Monday 5/31/21
 * Abi: Found a solution for worker nodes not communicating with master node. Will write the setup code to automate this fix.
