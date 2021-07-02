@@ -46,7 +46,7 @@ We record the average and median insertion rate because there is a fair amount o
 | 46          | 23          | 2           | 1.42                      | 2.27                   |
 
 ### TODO
- - Rerun the varying group size experiment with a constant amount of work queue. Perhaps a reduced work queue is part of why group_size=1 was always faster.
+ - Rerun the varying group size experiment with a constant amount of work queue. Perhaps a reduced work queue is part of why group_size=1 was always faster. Also be sure to get the median insertion rate this time.
  - If the optimal group size is not 2 then re-run the vary number of threads experiment with the optimal group_size.
 
 ## 7. Distributed test
