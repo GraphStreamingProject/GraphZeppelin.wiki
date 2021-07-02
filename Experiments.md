@@ -42,6 +42,23 @@
 
 ***
 ### Our system
+#### In-RAM Buffering
+| Dataset | RAM usage  | Swap Usage   |    Total     |
+|---------|------------|--------------|--------------|
+| kron_13 | 0.80 GB    | 0 B          | 0.80 GB      |
+| kron_15 | 5.1 GB     | 0 B          | 5.1 GB       |
+| kron_16 | 12.5 GB    | 0 B          | 12.5 GB      |
+| kron_17 | 15.9 GB    | 18.6 GB      | 34.5 GB      |
+| kron_18 | 15.6 GB    | 61.8 GB      | 77.4 GB      |
+
+#### Gutter Tree Buffering
+| Dataset | RAM usage  | Swap Usage   |    Total     |
+|---------|------------|--------------|--------------|
+| kron_13 | 1.3 GB     | 0 B          | 1.3 GB       |
+| kron_15 | 6.9 GB     | 0 B          | 6.9 GB       |
+| kron_16 | 10.7 GB    | 0 B          | 10.7 GB      |
+| kron_17 | 15.7 GB    | 4.7 GB       | 20.4 GB      |
+| kron_18 | 15.6 GB    | 25.7 GB      | 41.3 GB      |
 
 ## 6. Parallel test
 Run upon big boi and a truncated version of kron_17 found at `/mnt/ssd2/kron_17_stream_trunc.txt`.  
