@@ -102,6 +102,7 @@ We record the average and median insertion rate because there is a fair amount o
 ## 8. Other Small Experiments
  - In memory buffering experiments (show with lots of limitation that it doesn’t work well but that WODs does).
  - Buffer size experiment to show that a large-ish buffer is necessary for parallelism.
+ - Faster queries via multi-threading?
 
 
 
