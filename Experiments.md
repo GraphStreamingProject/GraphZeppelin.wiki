@@ -34,7 +34,7 @@
 | kron_18 | 0.95                       | 5.2 hours      | 11.7 minutes              |
 
 ### TODO
- - See if Gutter Tree performance can be improved (is sharing the same disk as the input causing the problem?, would it be helpful to have multiple threads inserting to the tree?).
+ - See if Gutter Tree performance can be improved (is sharing the same disk as the swap causing the problem?, would it be helpful to have multiple threads inserting to the tree?).
 
 ## 5. System memory size test
 
