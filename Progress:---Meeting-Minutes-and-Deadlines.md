@@ -1,7 +1,11 @@
 # Current Deadlines
 
-## Monday 7/5/21
-
+## Thursday 07/08/21
+* Evan & David: Meet with Michael to discuss Gutter Tree performance
+* Ahmed: Suggest fiddling to do with Aspen's setup
+* David & Victor: Checkin around Ahmed's adjacency list generation format for the memory footprint tool
+* Abi: Help out with Aspen stuff
+* Everyone: Keep iterating on the writing - Check spreadsheet (Tasks page redesign by David)
 
 # Past Deadlines
 <details>
