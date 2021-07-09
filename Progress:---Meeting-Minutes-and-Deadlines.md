@@ -1,17 +1,23 @@
 # Current Deadlines
 
-## Thursday 07/08/21
-* Evan & David: Meet with Michael to discuss Gutter Tree performance
-* Ahmed: Suggest fiddling to do with Aspen's setup
-* David & Victor: Checkin around Ahmed's adjacency list generation format for the memory footprint tool
-* Abi: Help out with Aspen stuff
-* Everyone: Keep iterating on the writing - Check spreadsheet (Tasks page redesign by David)
+## Monday 07/12/21
+* Abi: Look at Tyler's existing code and try Open MPI for making our system distributed.
+* Tyler: Switch to AWS lambda
+* David: Try to use NSF funding for AWS credits
+
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+## Thursday 07/08/21
+* Evan & David: Meet with Michael to discuss Gutter Tree performance
+* Ahmed: Suggest fiddling to do with Aspen's setup
+* David & Victor: Checkin around Ahmed's adjacency list generation format for the memory footprint tool
+* Abi: Help out with Aspen stuff
+* Everyone: Keep iterating on the writing - Check spreadsheet (Tasks page redesign by David)
 
 ## Thursday 6/3/21
 * Abi: Figure out how to run Spark with Slurm.
@@ -222,7 +228,7 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-| x Abi | Evan | Victor | Ahmed | Kenny |
+|  Abi | x Evan | Victor | Ahmed | Kenny |
 
 ## Thursday 7/1/21
 * Evan/Ahmed: Aspen's memory numbers were different as reported by our tools and their tools and we're unsure why. It seems like even on kron 18 we don't beat Aspen in memory usage. With Terrace we have no issues, they're easy to beat.
