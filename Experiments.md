@@ -99,7 +99,28 @@ We record the average and median insertion rate because there is a fair amount o
 
 ## 7. Distributed test
 
+
 ## 8. Other Small Experiments
+### Buffer size reduction for in-RAM tests
+How far can we reduce the size of the in-RAM buffers while maintaining comparable performance.  
+This test was run upon kron_17.
+| Buffer Size | Insertions/sec (millions) | 
+|-------------|---------------------------|
+| Full        |                           |
+| Half        |                           |
+| Third       |                           |
+| Quarter     |                           |
+| Fifth       |                           |
+
+### Large Amounts of Memory Restriction
+For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree.
+
+| System      | Insertions/sec (millions) | 
+|-------------|---------------------------|
+| In-RAM      |                           |
+| Gutter Tree |                           |
+
+### TODO
  - In memory buffering experiments (show with lots of limitation that it doesn’t work well but that WODs does).
  - Buffer size experiment to show that a large-ish buffer is necessary for parallelism.
  - Faster queries via multi-threading?
