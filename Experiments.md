@@ -112,15 +112,15 @@ This test was run upon kron_17.
 | Quarter     |                           |
 | Fifth       |                           |
 
-### Large Amounts of Memory Restriction
-For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions.
+### Large Amounts of Memory Restriction In-RAM vs Gutter Tree
+For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions. All of these experiments were run with 44 Graph_Workers each of size 1.
 
 | System      | Memory Restriction |Total Runtime of Insertions | Insertions/sec |
 |-------------|--------------------|----------------------------|----------------|
-| In-RAM      | No Restriction     |                            |                |
-| Gutter Tree | No Restriction     |                            |                |
+| In-RAM      | Limit to 16GB      | 30.4 minutes               | 1,098,110      |
+| Gutter Tree | Limit to 16GB      | 36.1 minutes               | 922,627        |
 | In-RAM      | Limit to 1GB       | DNF after 9 hours          | At most 62     |
-| Gutter Tree | Limit to 1GB       | 1 hour 6.5 minutes         | 516737         |
+| Gutter Tree | Limit to 1GB       | 1 hour 6.5 minutes         | 516,737        |
 
 ### TODO
  - Limited leaf size in Gutter Tree. Show that this still has good/equivalent performance.
