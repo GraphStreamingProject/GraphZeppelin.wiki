@@ -121,7 +121,7 @@ For kron_18 we expect the in-RAM version of our algorithm to require at least 2G
 | Gutter Tree |                           |
 
 ### TODO
- - In memory buffering experiments (show with lots of limitation that it doesn’t work well but that WODs does).
+ - Limited leaf size in Gutter Tree. Show that this still has good/equivalent performance.
  - Buffer size experiment to show that a large-ish buffer is necessary for parallelism.
  - Faster queries via multi-threading?
 
