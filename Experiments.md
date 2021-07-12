@@ -115,10 +115,12 @@ This test was run upon kron_17.
 ### Large Amounts of Memory Restriction
 For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions.
 
-| System      | Insertions/sec (millions) | 
-|-------------|---------------------------|
-| In-RAM      |                           |
-| Gutter Tree |                           |
+| System      | Memory Restriction |Total Runtime of Insertions | Insertions/sec |
+|-------------|--------------------|----------------------------|----------------|
+| In-RAM      | No Restriction     |                            |                |
+| Gutter Tree | No Restriction     |                            |                |
+| In-RAM      | Limit to 1GB       | DNF after 9 hours          | At most 62     |
+| Gutter Tree | Limit to 1GB       | 1 hour 6.5 minutes         | 516737         |
 
 ### TODO
  - Limited leaf size in Gutter Tree. Show that this still has good/equivalent performance.
