@@ -113,7 +113,7 @@ This test was run upon kron_17.
 | Fifth       |                           |
 
 ### Large Amounts of Memory Restriction
-For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree.
+For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions.
 
 | System      | Insertions/sec (millions) | 
 |-------------|---------------------------|
