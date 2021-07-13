@@ -124,6 +124,13 @@ For kron_18 we expect the in-RAM version of our algorithm to require at least 2G
 | In-RAM      | Limit to 1GB       | DNF after 9 hours          | At most 62     |
 | Gutter Tree | Limit to 1GB       | 1 hour 6.5 minutes         | 516,737        |
 
+### Gutter Tree Leaf Size
+| Leaf Size    | Sketches per leaf |Insertions/sec |
+|--------------|-------------------|---------------|
+| 1 MB         |                   |               |
+| 1 MB         |                   |               |
+
+
 ### TODO
  - Limited leaf size in Gutter Tree. Show that this still has good/equivalent performance.
  - Buffer size experiment to show that a large-ish buffer is necessary for parallelism.
