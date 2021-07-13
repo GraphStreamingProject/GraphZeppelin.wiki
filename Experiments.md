@@ -125,11 +125,17 @@ For kron_18 we expect the in-RAM version of our algorithm to require at least 2G
 | Gutter Tree | Limit to 1GB       | 1 hour 6.5 minutes         | 516,737        |
 
 ### Gutter Tree Leaf Size
+In this experiment we seek to establish how big the leaves of the buffer tree need to be in order to have good performance. Larger buffer tree leaves means that the buffer tree can keep working even when the work queue is full but also we'd like these leaves to be as small as possible.  
+We ran this experiment upon the truncated version of kron_18
+
 | Leaf Size    | Sketches per leaf |Insertions/sec |
 |--------------|-------------------|---------------|
-| 1 MB         |                   |               |
-| 1 MB         |                   |               |
+| 1 MB         |  7.5              |               |
+| 512 KB       |  3.75             |               |
+| 256 KB       |  1.87             |               |
+| 161 KB       |  1*               |               |
 
+*the size of a sketch is actually about 137KB but we pad the size of a leaf by the size of the blocks we write to the children (24KB). The size at which we remove from the tree is 137KB still though. 137KB is how we calculated the other sketch per leaf values.
 
 ### TODO
  - Limited leaf size in Gutter Tree. Show that this still has good/equivalent performance.
