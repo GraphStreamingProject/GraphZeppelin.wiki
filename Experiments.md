@@ -103,7 +103,7 @@ We record the average and median insertion rate because there is a fair amount o
 ## 8. Other Small Experiments
 ### Buffer size reduction for in-RAM tests
 How far can we reduce the size of the in-RAM buffers while maintaining comparable performance.  
-We run upon a truncated version of kron_18 with only 2 billion insertions.
+We run upon a truncated version of kron_18 with only 2 billion insertions. The memory was limited to 16GB and we ran with 44 graph workers each of size 1.
 | Buffer Size | Insertions/sec (millions) | 
 |-------------|---------------------------|
 | Full        | 1.09                      |
@@ -126,7 +126,7 @@ For kron_18 we expect the in-RAM version of our algorithm to require at least 2G
 
 ### Gutter Tree Leaf Size
 In this experiment we seek to establish how big the leaves of the buffer tree need to be in order to have good performance. Larger buffer tree leaves means that the buffer tree can keep working even when the work queue is full but also we'd like these leaves to be as small as possible.  
-We ran this experiment upon the truncated version of kron_18 and with a memory restriction of 16GB.
+We ran this experiment upon the truncated version of kron_18, 46 Graph Workers of size 1, and with a memory restriction of 16GB.
 
 | Leaf Size    | Sketches per leaf |Insertions/sec |
 |--------------|-------------------|---------------|
