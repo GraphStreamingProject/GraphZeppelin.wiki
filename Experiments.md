@@ -119,8 +119,8 @@ For kron_18 we expect the in-RAM version of our algorithm to require at least 2G
 |-------------|--------------------|----------------------------|----------------|
 | In-RAM      | Limit to 16GB      | 30.4 minutes               | 1,098,110      |
 | Gutter Tree | Limit to 16GB      | 36.1 minutes               | 922,627        |
-| In-RAM      | Limit to 3GB       |                            |                |
-| Gutter Tree | Limit to 3GB       |                            |                |
+| In-RAM      | Limit to 3GB       | 38.6 minutes               | 863,377        |
+| Gutter Tree | Limit to 3GB       | 42.2 minutes               | 690,923        |
 | In-RAM      | Limit to 1GB       | DNF after 9 hours          | At most 62     |
 | Gutter Tree | Limit to 1GB       | 1 hour 6.5 minutes         | 516,737        |
 
