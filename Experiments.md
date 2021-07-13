@@ -103,14 +103,14 @@ We record the average and median insertion rate because there is a fair amount o
 ## 8. Other Small Experiments
 ### Buffer size reduction for in-RAM tests
 How far can we reduce the size of the in-RAM buffers while maintaining comparable performance.  
-This test was run upon kron_17.
+We run upon a truncated version of kron_18 with only 2 billion insertions.
 | Buffer Size | Insertions/sec (millions) | 
 |-------------|---------------------------|
-| Full        |                           |
-| Half        |                           |
-| Third       |                           |
-| Quarter     |                           |
-| Fifth       |                           |
+| Full        | 1.09                      |
+| Half        | 1.14                      |
+| Third       | 1.10                      |
+| Quarter     | 1.09                      |
+| Fifth       | 1.04                      |
 
 ### Large Amounts of Memory Restriction In-RAM vs Gutter Tree
 For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions. All of these experiments were run with 44 Graph_Workers each of size 1.
