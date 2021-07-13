@@ -126,7 +126,7 @@ For kron_18 we expect the in-RAM version of our algorithm to require at least 2G
 
 ### Gutter Tree Leaf Size
 In this experiment we seek to establish how big the leaves of the buffer tree need to be in order to have good performance. Larger buffer tree leaves means that the buffer tree can keep working even when the work queue is full but also we'd like these leaves to be as small as possible.  
-We ran this experiment upon the truncated version of kron_18
+We ran this experiment upon the truncated version of kron_18 and with a memory restriction of 16GB.
 
 | Leaf Size    | Sketches per leaf |Insertions/sec |
 |--------------|-------------------|---------------|
