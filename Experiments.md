@@ -130,10 +130,10 @@ We ran this experiment upon the truncated version of kron_18, 46 Graph Workers o
 
 | Leaf Size    | Sketches per leaf |Insertions/sec |
 |--------------|-------------------|---------------|
-| 1 MB         |  7.5              |               |
-| 512 KB       |  3.75             |               |
-| 256 KB       |  1.87             |               |
-| 161 KB       |  1*               |               |
+| 1 MB         |  7.5              | 1.09 million  |
+| 512 KB       |  3.75             | 1.10 million  |
+| 256 KB       |  1.87             | 1.09 million  |
+| 161 KB       |  1*               | 1.10 million  |
 
 *the size of a sketch is actually about 137KB but we pad the size of a leaf by the size of the blocks we write to the children (24KB). The size at which we remove from the tree is 137KB still though. 137KB is how we calculated the other sketch per leaf values.
 
