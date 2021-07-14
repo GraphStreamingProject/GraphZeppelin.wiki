@@ -4,9 +4,44 @@
 
 ## 1. Sketch speed experiment
 
+This is a comparison between our initial powermod l0 sampling implementation and our current implementation.
+These are vector sketches, not node sketches.
+
+|Vector size | 128 bit buckets      | 64 bit buckets       | xor hashing .5 bucket factor
+|------------|----------------------|----------------------|-----------------------------
+|       10^3 | 101840.357 updates/s | 174429.354 updates/s | 7156454.406 updates/s
+|       10^4 |  55797.655 updates/s |  96216.757 updates/s | 6588353.109 updates/s
+|       10^5 |  25971.327 updates/s |  45342.837 updates/s | 6015725.105 updates/s
+|       10^6 |  17071.867 updates/s |  25876.702 updates/s | 5036844.517 updates/s
+|       10^7 |  12132.933 updates/s |  18442.902 updates/s | 4407694.070 updates/s
+|       10^8 |   9490.997 updates/s |  14383.936 updates/s | 4096379.619 updates/s
+|       10^9 |   7652.748 updates/s |  11602.058 updates/s | 3673283.474 updates/s
+|      10^10 |   1269.098 updates/s |                  N/A | 3296869.951 updates/s
+|      10^11 |    912.666 updates/s |                  N/A | 3146148.013 updates/s
+|      10^12 |    805.574 updates/s |                  N/A | 2888870.913 updates/s
+
 ## 2. Sketch size experiment
 
+This is a comparison between our initial powermod l0 sampling implementation and our current implementation.
+These are vector sketches, not node sketches.
+
+|Vector size | 128 bit buckets | 64 bit buckets | xor hashing .5 bucket factor
+|------------|-----------------|----------------|-----------------------------
+|       10^3 |            5KiB |           3KiB |                        770B
+|       10^4 |           10KiB |           5KiB |                       1363B
+|       10^5 |           14KiB |           7KiB |                       1843B
+|       10^6 |           20KiB |          10KiB |                       2627B
+|       10^7 |           28KiB |          14KiB |                       3715B
+|       10^8 |           36KiB |          18KiB |                       4483B
+|       10^9 |           44KiB |          22KiB |                       5682B
+|      10^10 |           56KiB |            N/A |                       7151B
+|      10^11 |           66KiB |            N/A |                       7487B
+|      10^12 |           76KiB |            N/A |                       9955B
+
 ## 3. Continuous correctness test
+
+We update an adjacency matrix while giving updates to our data structure, and after a bunch of updates we pause and compare the connected components given from the adjacency matrix and from our algorithm.
+We did 50 checks over the course of the kron17 stream, and did not get any discrepancies.
 
 ## 4. system speed test
 
