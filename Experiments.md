@@ -45,8 +45,26 @@ We did 50 checks over the course of the kron17 stream, and did not get any discr
 
 ## 4. system speed test
 
-### Aspen & Terrace
+### Aspen
 
+|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
+|-|-|-|-|
+|kron13|3.41272e+06|6.43542|6.45255|
+|kron15|3.19362e+06|92.6225|92.7011|
+|kron16|2.99069e+06|372.126|372.44|
+|kron17|2.91467e+06|1532.25|1533.1|
+|kron18|303291|58916.7|59369.1|
+
+### Terrace
+
+|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
+|-|-|-|-|
+|kron13|141012|155.748|155.807|
+|kron15|135892|2176.73|2177.15|
+|kron16|128040|8691.9|8693.32|
+|kron17|61905.5|72142.4|72232|
+
+Note: Terrace crashed on kron18 around the 16 hour mark
 
 ***
 ### Our System
@@ -73,7 +91,39 @@ We did 50 checks over the course of the kron17 stream, and did not get any discr
 
 ## 5. System memory size test
 
-### Aspen & Terrace
+### Aspen
+
+#### Using `top` logging
+
+|Input Stream|RES (GiB)|SWAP (GiB)|
+|-|-|-|
+|kron13|2.4|0|
+|kron15|2.8|0|
+|kron16|4.1|0|
+|kron17|7.3|0|
+|kron18|15.7|12.6|
+
+#### Using Aspen's own memory footprint tool:
+
+|Input Graph|Without C-Trees (GiB)|Without Difference Encoding (GiB)|Fully Compressed with Difference Encoding (GiB)|
+|-|-|-|-|
+|kron13|1.104|0.2053|0.05725|
+|kron15|15.18|2.802|0.7875|
+|kron16|57.26|10.58|2.991|
+
+TODO: Convert kron17 and kron18 to adj format and run Aspen's memory footprint tool on these as well.
+
+### Terrace
+
+|Input Stream|RES (GiB)|SWAP (GiB)|
+|-|-|-|
+|kron13|0.577|0|
+|kron15|6.0|0|
+|kron16|15.9|7.8|
+|kron17|15.9|33.3|
+|kron18*|15.6|50.1|
+
+*Last numbers reported by `top` before Terrace crashed around the 16 hour mark.
 
 ***
 ### Our system
