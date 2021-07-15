@@ -1,9 +1,10 @@
 # Current Deadlines
 
-## Monday 07/12/21
-* Abi: Look at Tyler's existing code and try Open MPI for making our system distributed.
-* Tyler: Switch to AWS lambda
-* David: Try to use NSF funding for AWS credits
+## Thursday: 07/15/21
+* Abi: Rework OpenMPI setup to have workers request work from master node; investigate potential compiler issues
+* Ahmed: Draft email to aspen authors, convert kron17 and kron18 for memory footprint tool
+* Ahmed, Evan, Tyler, David: Take a closer look at data set generation.
+
 
 
 # Past Deadlines
@@ -11,6 +12,11 @@
 <summary>
 Click to reveal
 </summary>
+
+## Monday 07/12/21
+* Abi: Look at Tyler's existing code and try Open MPI for making our system distributed.
+* Tyler: Switch to AWS lambda
+* David: Try to use NSF funding for AWS credits
 
 ## Thursday 07/08/21
 * Evan & David: Meet with Michael to discuss Gutter Tree performance
