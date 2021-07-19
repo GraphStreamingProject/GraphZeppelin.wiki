@@ -110,7 +110,7 @@ Note: Terrace crashed on kron18 around the 16 hour mark
 |kron13|1.104|0.2053|0.05725|
 |kron15|15.18|2.802|0.7875|
 |kron16|57.26|10.58|2.991|
-|kron17|78.77|14.61|4.139|
+|kron17|128|23.72|6.711|
 
 TODO: Convert kron17 and kron18 to adj format and run Aspen's memory footprint tool on these as well.
 
