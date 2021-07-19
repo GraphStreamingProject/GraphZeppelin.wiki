@@ -1,17 +1,24 @@
 # Current Deadlines
 
-## Thursday: 07/15/21
-* Abi: Rework OpenMPI setup to have workers request work from master node; investigate potential compiler issues
-* Ahmed: Draft email to aspen authors, convert kron17 and kron18 for memory footprint tool
-* Ahmed, Evan, Tyler, David: Take a closer look at data set generation.
-
-
+## Thursday 7/22/21
+* Abi: OpenMPI implementation with machine queue
+* Ahmed: Run Aspen on larger graphs to see how Aspen deals with large data.
+* Ahmed: Generate Erdos-Renyi graphs with ~300k nodes
+* Kenny: Keep investigating repetitions
+* Evan: Look at shuffling graph streams more
+* Victor: Test and tune parallel post-processing
+* Victor: Anonymized repo with run instructions for kron13
 
 # Past Deadlines
 <details>
 <summary>
 Click to reveal
 </summary>
+
+## Thursday: 07/15/21
+* Abi: Rework OpenMPI setup to have workers request work from master node; investigate potential compiler issues
+* Ahmed: Draft email to aspen authors, convert kron17 and kron18 for memory footprint tool
+* Ahmed, Evan, Tyler, David: Take a closer look at data set generation.
 
 ## Monday 07/12/21
 * Abi: Look at Tyler's existing code and try Open MPI for making our system distributed.
@@ -235,6 +242,16 @@ Click to reveal
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
 |  Abi | x Evan | Victor | Ahmed | Kenny |
+
+## Monday 7/19/21
+* Abi: There's some issues with locking on the worker nodes
+* Evan: Which we may be able to fix by having all the work be sequential on each worker node. We can try to have a "machine queue" that keeps the status of the machines.
+* Abi: But we can maybe cut some corners by having one thread send and receive messages from the workers.
+* Ahmed: There are some explanations for why Aspen is being weird. Either Aspen's just really good at compression, we're not measuring things correctly, or we don't understand our own datasets. The ultimate blocker is not the third one, since we've run graphs from the Aspen paper with the same results as well.
+* Kenny: (wrt sketches) Ran third/quarter repetitions on larger graphs. Third repetitions failed appreciably when we ran ~10k nodes multiple times.
+* Evan: Trying to shuffle the graph stream more.
+* Ahmed: Why not just maintain a gigantic bitvector of edges?
+* Victor: Parallel post-processing. Will need to test/tune it.
 
 ## Thursday 7/1/21
 * Evan/Ahmed: Aspen's memory numbers were different as reported by our tools and their tools and we're unsure why. It seems like even on kron 18 we don't beat Aspen in memory usage. With Terrace we have no issues, they're easy to beat.
