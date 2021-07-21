@@ -147,7 +147,7 @@ TODO: Convert kron17 and kron18 to adj format and run Aspen's memory footprint t
 | kron_18 | 15.6 GB    | 25.7 GB      | 41.3 GB      |
 
 ## 6. Parallel test
-Run upon big boi and a truncated version of kron_17 found at `/mnt/ssd2/kron_17_stream_trunc.txt`.  
+Run upon big boi and a truncated version of kron_17 found at `/home/evan/trunc_streams/kron_17_stream_trunc.txt`.  
 There were two experiments that we ran. In the first, we varied the total number of threads available for stream ingestion from 1 to 46 while keeping a constant group_size of two. In the second, we kept a constant 40 threads but varied the group_size to see the affect on performance. In both of these experiments the full 64 GB of memory was available and we used the in-RAM buffering system.
 
 We record the average and median insertion rate because there is a fair amount of single threaded overhead at the beginning of the stream (filling up the buffers the first time, allocating memory, creating sketches, etc.) the median should therefore provide a better indication of performance over the full kron_17 stream.
