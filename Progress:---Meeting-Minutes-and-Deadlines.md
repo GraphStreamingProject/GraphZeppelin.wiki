@@ -1,5 +1,19 @@
 # Current Deadlines
 
+## Monday 7/26/21
+* Everyone: writing!
+* Abi: merge Victor's PR and run on cluster
+* Abi: Work with Tyler on GraphX
+* Kenny: Push bucket repetitions to ~.4 and rerun
+* Ahmed: Verify aspen memory usage with paper
+* Find stuff to delete on bigboy so Ahmed can work on large graphs
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Thursday 7/22/21
 * Abi: OpenMPI implementation with machine queue
 * Ahmed: Run Aspen on larger graphs to see how Aspen deals with large data.
@@ -8,12 +22,6 @@
 * Evan: Look at shuffling graph streams more
 * Victor: Test and tune parallel post-processing
 * Victor: Anonymized repo with run instructions for kron13
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Thursday: 07/15/21
 * Abi: Rework OpenMPI setup to have workers request work from master node; investigate potential compiler issues
@@ -242,6 +250,36 @@ Click to reveal
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
 |  Abi | x Evan | Victor | Ahmed | Kenny |
+
+## Thusday 7/22/21
+* Distributed implementation
+  * Workers collecting work is done
+  * Victor's PR:
+    * Workers can apply deltas without access to graph data structure
+    * Master can apply deltas to canonical sketch
+  * Need to merge code, run on cluster, and see what happens
+* GraphX
+  * Tyler might be able to get prototype working
+* Repetitions
+  * 1/3 repetitions, 10k nodes, 49/1000 failures
+  * 1/3 repetitions, 50k nodes, 3/400 failures
+  * Good news: Increasing nodes decreases failure probability
+  * Bad news, still bad failure probability
+  * Try pushing to ~.4
+* Aspen
+  * Goal: we know we're asymptotically better, and if we can find a practical example where we use less memory we're happy
+  * Original numbers for kron 17 were bad
+  * 7.3GB -> 6.711 GB
+  * Dataset: twitter graph should be a workable size
+    * Aspen paper number of edges is off from our dataset
+  * Maybe slight version differences?
+  * Memory footprint tool is being difficult, ditch it
+  * Compare to numbers in Aspen paper
+* Multithreading buffer tree
+  * Questionable performance impacts, not sure if its helping
+* In memory buffers
+  * 1/4 size in memory buffer is same performance as full
+  * Not huge gap between RAM buffers and buffer tree
 
 ## Monday 7/19/21
 * Abi: There's some issues with locking on the worker nodes
