@@ -204,15 +204,19 @@ We run upon a truncated version of kron_18 with only 2 billion insertions. The m
 | 1/25        | 699               | 0.55   |
 
 ### Buffer Size for Enabling Parallelism
-The purpose of this test is to establish that buffering is necessary for parallelism to have a benefit.
-We ran these tests upon the full version of kron_15 with a variety of buffer sizes
+The purpose of this test is to establish that buffering is necessary for parallelism to have a benefit.  
+We ran these tests upon the full version of kron_15 with a variety of buffer sizes.  
+These tests were run without a memory limitation.  
+TODO: Would it be better to run one of the larger graphs with a memory limitation so that we see the IO performance? Or is this just an entirely in memory concern?
 | Number of Updates | Insertions/sec (millions) | 
 |--------|--------|
-| 1      |        |
-| 4      |        |
-| 16     |        |
-| 64     |        |
-| 256    |        |
+| 1      | 0.15   |
+| 4      | 0.61   |
+| 16     | 1.87   |
+| 64     | 2.45   |
+| 256    | 2.70   |
+| 1024   | 2.66   |
+| 4096   | 2.41   |
 
 ### Large Amounts of Memory Restriction In-RAM vs Gutter Tree
 For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions. All of these experiments were run with 44 Graph_Workers each of size 1.
