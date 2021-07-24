@@ -199,6 +199,8 @@ We run upon a truncated version of kron_18 with only 2 billion insertions. The m
 | Fifth       | 1.04                      |
 | Sixth       | 1.00                      |
 | Tenth       | 0.84                      |
+| 1/15        | 0.69 (nice)               |
+| 1/20        | 0.62                      |
 
 ### Large Amounts of Memory Restriction In-RAM vs Gutter Tree
 For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions. All of these experiments were run with 44 Graph_Workers each of size 1.
