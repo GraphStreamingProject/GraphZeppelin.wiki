@@ -208,7 +208,7 @@ The purpose of this test is to establish that buffering is necessary for paralle
 We ran these tests upon the full version of kron_15 with a variety of buffer sizes.  
 These tests were run without a memory limitation.  
 TODO: Would it be better to run one of the larger graphs with a memory limitation so that we see the IO performance? Or is this just an entirely in memory concern?
-| Number of Updates | Insertions/sec (millions) | 
+| Number of Updates per Buffer| Insertions/sec (millions) | 
 |--------|--------|
 | 1      | 0.15   |
 | 4      | 0.61   |
