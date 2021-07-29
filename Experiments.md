@@ -1,7 +1,257 @@
 ## Datasets
 
+## 1. Sketch speed experiment
+
+This is a comparison between our initial powermod l0 sampling implementation and our current implementation.
+These are vector sketches, not node sketches.
+
+|Vector size | 128 bit buckets      | 64 bit buckets       | xor hashing .5 bucket factor
+|------------|----------------------|----------------------|-----------------------------
+|       10^3 | 101840.357 updates/s | 174429.354 updates/s | 7156454.406 updates/s
+|       10^4 |  55797.655 updates/s |  96216.757 updates/s | 6588353.109 updates/s
+|       10^5 |  25971.327 updates/s |  45342.837 updates/s | 6015725.105 updates/s
+|       10^6 |  17071.867 updates/s |  25876.702 updates/s | 5036844.517 updates/s
+|       10^7 |  12132.933 updates/s |  18442.902 updates/s | 4407694.070 updates/s
+|       10^8 |   9490.997 updates/s |  14383.936 updates/s | 4096379.619 updates/s
+|       10^9 |   7652.748 updates/s |  11602.058 updates/s | 3673283.474 updates/s
+|      10^10 |   1269.098 updates/s |                  N/A | 3296869.951 updates/s
+|      10^11 |    912.666 updates/s |                  N/A | 3146148.013 updates/s
+|      10^12 |    805.574 updates/s |                  N/A | 2888870.913 updates/s
+
+## 2. Sketch size experiment
+
+This is a comparison between our initial powermod l0 sampling implementation and our current implementation.
+These are vector sketches, not node sketches.
+
+|Vector size | 128 bit buckets | 64 bit buckets | xor hashing .5 bucket factor
+|------------|-----------------|----------------|-----------------------------
+|       10^3 |            5KiB |           3KiB |                        770B
+|       10^4 |           10KiB |           5KiB |                       1363B
+|       10^5 |           14KiB |           7KiB |                       1843B
+|       10^6 |           20KiB |          10KiB |                       2627B
+|       10^7 |           28KiB |          14KiB |                       3715B
+|       10^8 |           36KiB |          18KiB |                       4483B
+|       10^9 |           44KiB |          22KiB |                       5682B
+|      10^10 |           56KiB |            N/A |                       7151B
+|      10^11 |           66KiB |            N/A |                       7487B
+|      10^12 |           76KiB |            N/A |                       9955B
+
+## 3. Continuous correctness test
+
+We update an adjacency matrix while giving updates to our data structure, and after a bunch of updates we pause and compare the connected components given from the adjacency matrix and from our algorithm.
+We need to redo these.
+
+## 4. system speed test
+
+### Aspen
+
+|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
+|-|-|-|-|
+|kron13|-|-|-|
+|kron15|-|-|-|
+|kron16|-|-|-|
+|kron17|-|-|-|
+|kron18|-|-|-|
+
+### Terrace
+
+|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
+|-|-|-|-|
+|kron13|-|-|-|
+|kron15|-|-|-|
+|kron16|-|-|-|
+|kron17|-|-|-|
+
+Note: Terrace crashed on kron18 around the 16 hour mark
+
+***
+### Our System
+#### In-RAM Buffering
+| Dataset | Insertions/sec (millions)  | Insertion Time | Connected Components Time |
+|---------|----------------------------|----------------|---------------------------|
+| kron_13 | -|-|-|
+| kron_15 | -|-|-|
+| kron_16 | -|-|-|
+| kron_17 | -|-|-|
+| kron_18 | -|-|-|
+
+#### Gutter Tree Buffering
+| Dataset | Insertions/sec (millions)  | Insertion Time | Connected Components Time |
+|---------|----------------------------|----------------|---------------------------|
+| kron_13 | -|-|-|
+| kron_15 | -|-|-|
+| kron_16 | -|-|-|
+| kron_17 | -|-|-|
+| kron_18 | -|-|-|
+
+### TODO
+ - See if Gutter Tree performance can be improved (is sharing the same disk as the swap causing the problem?, would it be helpful to have multiple threads inserting to the tree?).
+
+## 5. System memory size test
+
+### Aspen
+
+#### Using `top` logging
+
+|Input Stream|RES (GiB)|SWAP (GiB)|
+|-|-|-|
+|kron13|-|-|
+|kron15|-|-|
+|kron16|-|-|
+|kron17|-|-|
+|kron18|-|-|
+
+#### Using Aspen's own memory footprint tool:
+
+|Input Graph|Without C-Trees (GiB)|Without Difference Encoding (GiB)|Fully Compressed with Difference Encoding (GiB)|
+|-|-|-|-|
+|kron13|-|-|-|
+|kron15|-|-|-|
+|kron16|-|-|-|
+|kron17|-|-|-|
+
+TODO: Convert kron17 and kron18 to adj format and run Aspen's memory footprint tool on these as well.
+
+### Terrace
+
+|Input Stream|RES (GiB)|SWAP (GiB)|
+|-|-|-|
+|kron13|-|-|
+|kron15|-|-|
+|kron16|-|-|
+|kron17|-|-|
+|kron18*|-|-|
+
+*Last numbers reported by `top` before Terrace crashed around the 16 hour mark.
+
+***
+### Our system
+#### In-RAM Buffering
+| Dataset | RAM usage  | Swap Usage   |    Total     |
+|---------|------------|--------------|--------------|
+| kron_13 | -|-|-|
+| kron_15 | -|-|-|
+| kron_16 | -|-|-|
+| kron_17 |-|-|-|
+| kron_18 |-|-|-|
+
+#### Gutter Tree Buffering
+| Dataset | RAM usage  | Swap Usage   |    Total     |
+|---------|------------|--------------|--------------|
+| kron_13 | -|-|-|
+| kron_15 | -|-|-|
+| kron_16 | -|-|-|
+| kron_17 | -|-|-|
+| kron_18 | -|-|-|
+
+## 6. Parallel test
+Run upon big boi and a truncated version of kron_17 found at `/home/evan/trunc_streams/kron_17_stream_trunc.txt`.  
+There were two experiments that we ran. In the first, we varied the total number of threads available for stream ingestion from 1 to 46 while keeping a constant group_size of two. In the second, we kept a constant 40 threads but varied the group_size to see the affect on performance. In both of these experiments the full 64 GB of memory was available and we used the in-RAM buffering system.
+
+We record the average and median insertion rate because there is a fair amount of single threaded overhead at the beginning of the stream (filling up the buffers the first time, allocating memory, creating sketches, etc.) the median should therefore provide a better indication of performance over the full kron_17 stream.
+
+### Varying Group Size
+| Group_size  | Num_groups  | Insertions/sec (millions) |
+|-------------|-------------|---------------------------|
+| 1           | 40          | 1.42                      |
+| 2           | 20          | 1.35                      |
+| 4           | 10          | 1.32                      |
+| 10          | 4           | 1.22                      |
+| 20          | 2           | 1.20                      |
+| 40          | 1           | 0.85                      |
+
+### Varying Number of Threads
+|Total Threads| Group_size  | Num_groups  | Insertions/sec (millions) | Median Rate (millions) |
+|-------------|-------------|-------------|---------------------------|------------------------|
+| 1           | 1           | 1           | 0.10                      | 0.10                   |
+| 4           | 2           | 2           | 0.34                      | 0.36                   |
+| 8           | 4           | 2           | 0.64                      | 0.71                   |
+| 12          | 6           | 2           | 0.83                      | 0.99                   |
+| 16          | 8           | 2           | 0.97                      | 1.22                   |
+| 20          | 10          | 2           | 1.09                      | 1.43                   |
+| 24          | 12          | 2           | 1.20                      | 1.69                   |
+| 28          | 14          | 2           | 1.23                      | 1.75                   |
+| 32          | 16          | 2           | 1.28                      | 1.90                   |
+| 36          | 18          | 2           | 1.32                      | 1.98                   |
+| 40          | 20          | 2           | 1.36                      | 2.09                   |
+| 44          | 22          | 2           | 1.41                      | 2.23                   |
+| 46          | 23          | 2           | 1.42                      | 2.27                   |
+
+### TODO
+ - Rerun the varying group size experiment with a constant amount of work queue. Perhaps a reduced work queue is part of why group_size=1 was always faster. Also be sure to get the median insertion rate this time.
+ - If the optimal group size is not 2 then re-run the vary number of threads experiment with the optimal group_size.
+
+## 7. Distributed test
 
 
+## 8. Other Small Experiments
+### Buffer size reduction for in-RAM tests
+How far can we reduce the size of the in-RAM buffers while maintaining comparable performance.  
+We run upon a truncated version of kron_18 with only 2 billion insertions. The memory was limited to 16GB and we ran with 44 graph workers each of size 1.
+| Buffer Size | Number of Updates | Insertions/sec (millions) | 
+|-------------|-------------------|--------|
+| Full        | 17496             | 1.09   |
+| Half        | 8748              | 1.14   |
+| Third       | 5832              | 1.10   |
+| Quarter     | 4374              | 1.09   |
+| Fifth       | 3499              | 1.04   |
+| Sixth       | 2916              | 1.00   |
+| Tenth       | 1749              | 0.84   |
+| 1/15        | 1166              | 0.69 (nice)|
+| 1/20        | 874               | 0.62   |
+| 1/25        | 699               | 0.55   |
+
+### Buffer Size for Enabling Parallelism
+The purpose of this test is to establish that buffering is necessary for parallelism to have a benefit.  
+We ran these tests upon the full version of kron_15 with a variety of buffer sizes.  
+These tests were run without a memory limitation.  
+TODO: Would it be better to run one of the larger graphs with a memory limitation so that we see the IO performance? Or is this just an entirely in memory concern?
+| Number of Updates per Buffer| Insertions/sec (millions) | 
+|--------|--------|
+| 1      | 0.15   |
+| 4      | 0.61   |
+| 16     | 1.87   |
+| 64     | 2.45   |
+| 256    | 2.70   |
+| 1024   | 2.66   |
+| 4096   | 2.41   |
+
+### Large Amounts of Memory Restriction In-RAM vs Gutter Tree
+For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions. All of these experiments were run with 44 Graph_Workers each of size 1.
+
+| System      | Memory Restriction |Total Runtime of Insertions | Insertions/sec |
+|-------------|--------------------|----------------------------|----------------|
+| In-RAM      | Limit to 16GB      | 30.4 minutes               | 1,098,110      |
+| Gutter Tree | Limit to 16GB      | 36.1 minutes               | 922,627        |
+| In-RAM      | Limit to 3GB       | 38.6 minutes               | 863,377        |
+| Gutter Tree | Limit to 3GB       | 42.2 minutes               | 690,923        |
+| In-RAM      | Limit to 1GB       | DNF after 9 hours          | At most 62     |
+| Gutter Tree | Limit to 1GB       | 1 hour 6.5 minutes         | 516,737        |
+
+### Gutter Tree Leaf Size
+In this experiment we seek to establish how big the leaves of the buffer tree need to be in order to have good performance. Larger buffer tree leaves means that the buffer tree can keep working even when the work queue is full but also we'd like these leaves to be as small as possible.  
+We ran this experiment upon the truncated version of kron_18, 46 Graph Workers of size 1, and with a memory restriction of 16GB.
+
+| Leaf Size    | Sketches per leaf |Insertions/sec |
+|--------------|-------------------|---------------|
+| 1 MB         |  7.5              | 1.09 million  |
+| 512 KB       |  3.75             | 1.10 million  |
+| 256 KB       |  1.87             | 1.09 million  |
+| 161 KB       |  1*               | 1.10 million  |
+
+*the size of a sketch is actually about 137KB but we pad the size of a leaf by the size of the blocks we write to the children (24KB). The size at which we remove from the tree is 137KB still though. 137KB is how we calculated the other sketch per leaf values.
+
+### TODO
+ - Buffer size experiment to show that a large-ish buffer is necessary for parallelism.
+ - Faster queries via multi-threading?
+
+
+
+## Old experiment results
+<details>
+<summary>
+Click to reveal
+</summary>
 ## 1. Sketch speed experiment
 
 This is a comparison between our initial powermod l0 sampling implementation and our current implementation.
@@ -248,6 +498,7 @@ We ran this experiment upon the truncated version of kron_18, 46 Graph Workers o
  - Faster queries via multi-threading?
 
 
+</details>
 
 ## Old experiment notes
 <details>
@@ -328,3 +579,4 @@ Datasets: probably we can just do that for 1 or 2 graphs at around 100K nodes.  
 ## 5. Distributed Version
 We need to finish the implementation (Tyler) and get the cluster set up on as many nodes as Mike Fergman will give us (Abi).  Tyler will run pilot experiments and we'll figure out what to do based on their results.
 </details>
+
