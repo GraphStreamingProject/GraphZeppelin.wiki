@@ -57,12 +57,12 @@ We need to redo these.
 
 |Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
 |-|-|-|-|
-|kron13|-|-|-|
-|kron15|-|-|-|
-|kron16|-|-|-|
-|kron17|-|-|-|
+|kron13|137596|127.5|127.6|
+|kron15|130826|2140|2141|
+|kron16|137200|8159|8160|
+|kron17|33,300*|DNF after 24 hours|DNF after 24 hours|
 
-Note: Terrace crashed on kron18 around the 16 hour mark
+*Insertions per second is an estimate because we killed at the 74% complete mark.
 
 ***
 ### Our System
@@ -83,9 +83,6 @@ Note: Terrace crashed on kron18 around the 16 hour mark
 | kron_16 | -|-|-|
 | kron_17 | -|-|-|
 | kron_18 | -|-|-|
-
-### TODO
- - See if Gutter Tree performance can be improved (is sharing the same disk as the swap causing the problem?, would it be helpful to have multiple threads inserting to the tree?).
 
 ## 5. System memory size test
 
@@ -120,20 +117,18 @@ TODO: Convert kron17 and kron18 to adj format and run Aspen's memory footprint t
 |kron15|-|-|
 |kron16|-|-|
 |kron17|-|-|
-|kron18*|-|-|
-
-*Last numbers reported by `top` before Terrace crashed around the 16 hour mark.
 
 ***
 ### Our system
 #### In-RAM Buffering
 | Dataset | RAM usage  | Swap Usage   |    Total     |
 |---------|------------|--------------|--------------|
-| kron_13 | -|-|-|
-| kron_15 | -|-|-|
-| kron_16 | -|-|-|
+| kron_13 | 0.52|-|0.52|
+| kron_15 | 5.90|-|5.90|
+| kron_16 | 15.90|7.70|23.60|
 | kron_17 |-|-|-|
-| kron_18 |-|-|-|
+
+kron_17 numbers are only 74% through the stream
 
 #### Gutter Tree Buffering
 | Dataset | RAM usage  | Swap Usage   |    Total     |
