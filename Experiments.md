@@ -113,22 +113,23 @@ TODO: Convert kron17 and kron18 to adj format and run Aspen's memory footprint t
 
 |Input Stream|RES (GiB)|SWAP (GiB)|
 |-|-|-|
-|kron13|-|-|
-|kron15|-|-|
-|kron16|-|-|
-|kron17|-|-|
+| kron_13 | 0.52|0|
+| kron_15 | 5.90|0|
+| kron_16 | 15.90|7.70|
+| kron_17 | 15.90|31.8|
+
+kron_17 numbers are only 74% through the stream
 
 ***
 ### Our system
 #### In-RAM Buffering
 | Dataset | RAM usage  | Swap Usage   |    Total     |
 |---------|------------|--------------|--------------|
-| kron_13 | 0.52|-|0.52|
-| kron_15 | 5.90|-|5.90|
-| kron_16 | 15.90|7.70|23.60|
-| kron_17 |-|-|-|
-
-kron_17 numbers are only 74% through the stream
+| kron_13 | -|-|-|
+| kron_15 | -|-|-|
+| kron_16 | -|-|-|
+| kron_17 | -|-|-|
+| kron_18 | -|-|-|
 
 #### Gutter Tree Buffering
 | Dataset | RAM usage  | Swap Usage   |    Total     |
