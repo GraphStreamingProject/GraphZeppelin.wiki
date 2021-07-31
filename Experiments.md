@@ -149,29 +149,29 @@ We record the average and median insertion rate because there is a fair amount o
 ### Varying Group Size
 | Group_size  | Num_groups  | Insertions/sec (millions) | Median Rate (millions) |
 |-------------|-------------|---------------------------|------------------------|
-| 1           | 40          | 1.41                      | 2.21
-| 2           | 20          | 1.18                      | 2.08
-| 4           | 10          | 1.29                      | 1.95
-| 10          | 4           | 1.20                      | 1.724
-| 20          | 2           | 1.18                      | 1.722
-| 40          | 1           | 0.84                      | 1.05
+| 1           | 40          | 1.41                      | 2.21  |
+| 2           | 20          | 1.18                      | 2.08  |
+| 4           | 10          | 1.29                      | 1.95  |
+| 10          | 4           | 1.20                      | 1.724 |
+| 20          | 2           | 1.18                      | 1.722 |
+| 40          | 1           | 0.84                      | 1.05  |
 
 ### Varying Number of Threads
-|Total Threads| Num_groups  | Group_size  | Insertions/sec (millions) | Median Rate (millions) |
-|-------------|-------------|-------------|---------------------------|------------------------|
-| 1           | 1           | 1           | 0.10                      | 0.10                   |
-| 4           | 4           | 1           | 0.36                      | 0.38                   |
-| 8           | 8           | 1           | 0.67                      | 0.76                   |
-| 12          | 12          | 1           | 0.87                      | 1.06                   |
-| 16          | 16          | 1           | 1.01                      | 1.29                   |
-| 20          | 20          | 1           | 1.11                      | 1.51                   |
-| 24          | 24          | 1           | 1.23                      | 1.78                   |
-| 28          | 28          | 1           | 1.29                      | 1.88                   |
-| 32          | 32          | 1           | 1.32                      | 1.99                   |
-| 36          | 36          | 1           | 1.36                      | 1.98                   |
-| 40          | 40          | 1           | 1.39                      | 2.20                   |
-| 44          | 44          | 1           | 1.43                      | 2.16                   |
-| 46          | 46          | 1           | 1.44                      | 2.17                   |
+|Total Threads| Num_groups  | Group_size  | Insertions/sec (millions) |70th Percentile Rate (millions) |
+|-------------|-------------|-------------|---------------------------|--------------------------------|
+| 1           | 1           | 1           | 0.10                      | 0.10  |
+| 4           | 4           | 1           | 0.36                      | 0.38  |
+| 8           | 8           | 1           | 0.67                      | 0.76  |
+| 12          | 12          | 1           | 0.87                      | 1.06  |
+| 16          | 16          | 1           | 1.01                      | 1.29  |
+| 20          | 20          | 1           | 1.11                      | 1.51  |
+| 24          | 24          | 1           | 1.23                      | 1.79  |
+| 28          | 28          | 1           | 1.29                      | 1.89  |
+| 32          | 32          | 1           | 1.32                      | 2.00  |
+| 36          | 36          | 1           | 1.36                      | 2.11  |
+| 40          | 40          | 1           | 1.39                      | 2.22  |
+| 44          | 44          | 1           | 1.43                      | 2.33  |
+| 46          | 46          | 1           | 1.44                      | 2.38  |
 
 ### TODO
  - Rerun the varying group size experiment with a constant amount of work queue. Perhaps a reduced work queue is part of why group_size=1 was always faster. Also be sure to get the median insertion rate this time.
