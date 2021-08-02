@@ -47,11 +47,11 @@ We need to redo these.
 
 |Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
 |-|-|-|-|
-|kron13|-|-|-|
-|kron15|-|-|-|
-|kron16|-|-|-|
-|kron17|-|-|-|
-|kron18|-|-|-|
+|kron13|4691080|3.7|3.8|
+|kron15|3512890|80|80|
+|kron16|2461450|454|455|
+|kron17|1843460|2427|2430|
+|kron18|71600|DNF after 24hr|DNF after 24hr|
 
 ### Terrace
 
@@ -92,22 +92,23 @@ We need to redo these.
 
 |Input Stream|RES (GiB)|SWAP (GiB)|
 |-|-|-|
-|kron13|-|-|
-|kron15|-|-|
-|kron16|-|-|
-|kron17|-|-|
-|kron18|-|-|
+|kron13|1.9 GB|0|
+|kron15|3.4 GB|0|
+|kron16|6.4 GB|0|
+|kron17|15.9 GB|1 GB|
+|kron18|15.9 GB|6.3 GB|
 
 #### Using Aspen's own memory footprint tool:
 
 |Input Graph|Without C-Trees (GiB)|Without Difference Encoding (GiB)|Fully Compressed with Difference Encoding (GiB)|
 |-|-|-|-|
-|kron13|-|-|-|
-|kron15|-|-|-|
-|kron16|-|-|-|
-|kron17|-|-|-|
+|kron13|0.05 GB|0.18 GB|0.98 GB|
+|kron15|0.83 GB|2.94 GB|15.90 GB|
+|kron16|3.34 GB|11.79 GB|63.74 GB|
+|kron17|13.38 GB|47.25 GB|255.5 GB|
+|kron18*|18.49 GB|64.92 GB|349.7 GB|
 
-TODO: Convert kron17 and kron18 to adj format and run Aspen's memory footprint tool on these as well.
+*kron18 stopped 34% through the stream.
 
 ### Terrace
 
