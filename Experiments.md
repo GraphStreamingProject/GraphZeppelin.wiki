@@ -102,7 +102,7 @@ We need to redo these.
 
 #### Using Aspen's own memory footprint tool:
 
-|Input Graph|Without C-Trees (GiB)|Without Difference Encoding (GiB)|Fully Compressed with Difference Encoding (GiB)|
+|Input Graph|Fully Compressed with Difference Encoding (GiB)|Without Difference Encoding (GiB)|Without C-Trees (GiB)|
 |-|-|-|-|
 |kron13|0.05 GB|0.18 GB|0.98 GB|
 |kron15|0.83 GB|2.94 GB|15.90 GB|
