@@ -62,7 +62,7 @@ We need to redo these.
 |kron16|137200|8159|8160|
 |kron17|33,300*|DNF after 24 hours|DNF after 24 hours|
 
-*Insertions per second is an estimate because we killed at the 74% complete mark.
+*Insertions per second is an estimate because we killed at the 34% complete mark.
 
 ***
 ### Our System
