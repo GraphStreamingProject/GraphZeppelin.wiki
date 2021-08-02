@@ -51,7 +51,9 @@ We need to redo these.
 |kron15|3512890|80|80|
 |kron16|2461450|454|455|
 |kron17|1843460|2427|2430|
-|kron18|71600|DNF after 24hr|DNF after 24hr|
+|kron18|71600*|DNF after 24hr|DNF after 24hr|
+
+*Insertions per second is an estimate because we killed it at the 34% complete mark.
 
 ### Terrace
 
@@ -62,7 +64,7 @@ We need to redo these.
 |kron16|137200|8159|8160|
 |kron17|33,300*|DNF after 24 hours|DNF after 24 hours|
 
-*Insertions per second is an estimate because we killed at the 34% complete mark.
+*Insertions per second is an estimate because we killed at the 74% complete mark.
 
 ***
 ### Our System
