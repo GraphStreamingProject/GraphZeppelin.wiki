@@ -437,16 +437,13 @@ How far can we reduce the size of the in-RAM buffers while maintaining comparabl
 We run upon a truncated version of kron_18 with only 2 billion insertions. The memory was limited to 16GB and we ran with 44 graph workers each of size 1.
 | Buffer Size | Number of Updates | Insertions/sec (millions) | 
 |-------------|-------------------|--------|
-| Full        | 17496             | 1.09   |
-| Half        | 8748              | 1.14   |
-| Third       | 5832              | 1.10   |
-| Quarter     | 4374              | 1.09   |
-| Fifth       | 3499              | 1.04   |
-| Sixth       | 2916              | 1.00   |
-| Tenth       | 1749              | 0.84   |
-| 1/15        | 1166              | 0.69 (nice)|
-| 1/20        | 874               | 0.62   |
-| 1/25        | 699               | 0.55   |
+| Full        | 34992             | 1.28   |
+| Half        | 17494             | 1.44   |
+| Third       | 11664             | 1.43   |
+| Quarter     | 8748              | 1.40   |
+| Sixth       | 5832              | 1.27   |
+| Eighth      | 4372              | 1.17   |
+| Tenth       | 3498              | 1.08   |
 
 ### Buffer Size for Enabling Parallelism
 The purpose of this test is to establish that buffering is necessary for parallelism to have a benefit.  
