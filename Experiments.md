@@ -240,11 +240,6 @@ We ran this experiment upon the truncated version of kron_18, 46 Graph Workers o
 
 *the size of a sketch is actually about 137KB but we pad the size of a leaf by the size of the blocks we write to the children (24KB). The size at which we remove from the tree is 137KB still though. 137KB is how we calculated the other sketch per leaf values.
 
-### TODO
- - Buffer size experiment to show that a large-ish buffer is necessary for parallelism.
- - Faster queries via multi-threading?
-
-
 
 ## Old experiment results
 <details>
