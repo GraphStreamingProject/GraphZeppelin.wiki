@@ -207,13 +207,14 @@ These tests were run without a memory limitation.
 TODO: Would it be better to run one of the larger graphs with a memory limitation so that we see the IO performance? Or is this just an entirely in memory concern?
 | Number of Updates per Buffer| Insertions/sec (millions) | 
 |--------|--------|
-| 1      | 0.15   |
-| 4      | 0.61   |
-| 16     | 1.87   |
+| 1      | 0.16   |
+| 4      | 0.68   |
+| 16     | 2.02   |
 | 64     | 2.45   |
-| 256    | 2.70   |
-| 1024   | 2.66   |
-| 4096   | 2.41   |
+| 256    | 2.65   |
+| 1024   | 2.73   |
+| 4096   | 2.64   |
+| 20248  | 2.15   |
 
 ### Large Amounts of Memory Restriction In-RAM vs Gutter Tree
 For kron_18 we expect the in-RAM version of our algorithm to require at least 2GB to perform well. In this experiment we will try limiting the memory to only 1GB at comparing the performance of the in-RAM buffering and Gutter Tree. We run upon a truncated version of kron_18 with only 2 billion insertions. All of these experiments were run with 44 Graph_Workers each of size 1.
