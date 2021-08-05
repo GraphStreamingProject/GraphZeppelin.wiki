@@ -43,7 +43,7 @@ We need to redo these.
 
 ## 4. system speed test
 
-![](https://www.davidtench.com/deeplinks/speed.pdf)
+![speed](https://www.davidtench.com/deeplinks/speed.pdf)
 
 ### Aspen
 
@@ -89,6 +89,8 @@ We need to redo these.
 | kron_18 | 1.52 | 3hr 16 minutes| 10.9 minutes |
 
 ## 5. System memory size test
+
+![size](https://www.davidtench.com/deeplinks/size.pdf)
 
 ### Aspen
 
