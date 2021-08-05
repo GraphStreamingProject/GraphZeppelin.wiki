@@ -71,10 +71,10 @@ We need to redo these.
 #### In-RAM Buffering
 | Dataset | Insertions/sec (millions)  | Insertion Time | Connected Components Time |
 |---------|----------------------------|----------------|---------------------------|
-| kron_13 | -|-|-|
-| kron_15 | -|-|-|
-| kron_16 | -|-|-|
-| kron_17 | -|-|-|
+| kron_13 | 3.16 | 5.6 seconds   | 0.1 seconds  |
+| kron_15 | 2.75 | 102 seconds   | 0.6 seconds  |
+| kron_16 | 2.47 | 7.55 minutes  | 1.27 seconds |
+| kron_17 | 2.08 | 35.9 minutes  | 59.5 seconds |
 | kron_18 | -|-|-|
 
 #### Gutter Tree Buffering
