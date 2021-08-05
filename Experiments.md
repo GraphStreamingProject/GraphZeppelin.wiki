@@ -43,6 +43,8 @@ We need to redo these.
 
 ## 4. system speed test
 
+![](https://www.davidtench.com/deeplinks/speed.pdf)
+
 ### Aspen
 
 |Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
