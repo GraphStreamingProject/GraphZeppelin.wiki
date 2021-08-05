@@ -523,3 +523,179 @@ Specifically the commands I used to monitor the cpu activity on the system were:
 This records activity across the entire system while the command is running. Therefore we can record for a time window. Ie 60 seconds using sleep.
 
 
+# Multithreading
+
+## Super-node level Parallelism
+
+## Description
+Jobs are placed into a queue by TokuDB and taken out of the queue by GraphWorkers. These workers query Toku for the associated graph updates and then they call batch_update with these updates as input. The only locking is around the queue. We attempt to assert that a node is never within the queue more than once (This may not be successful, still investigating. There are discrepancies between the update counts).
+
+## Experimental Results
+
+## Data Size vs Threads
+Following the 0.95, 0.5 scheme. Runtime given is seconds (s) or minutes (m). Number within brackets is average updates per second (k is thousand).  
+|Nodes               | 1000       | 5000        | 10000       | 15000       |
+|--------------------|------------|-------------|-------------|-------------|
+|**Edge Updates**    | 10^6       | ~2.4 x 10^7 | ~9.5 x 10^7 | ~2.1 x 10^8 |
+|**Datastruct Size** | 63MB       | 590MB       | 1.5GB       | 2.5 GB      |
+| Runtime Standard   |14.2s [67k] | 11.7m [33k] | 57.7m [27k] | 139m [25k]  |
+| Runtime TokuDB     |18.2s [52k] |             |             | 128m [27k]  |
+| Runtime 1 thread   |18.9s [50k] | 8.6m [46k]  | 74.2m [21k] | 167m [21k]  |
+| Runtime 2 threads  |26.6s [30k] | 6.6m [60k]  | 48.0m [33k] | 117m [30k]  |
+| Runtime 4 threads  |114s [8k]   | 7.3m [54k]  | 21.3m [74k] | 89.0m [39k] |
+| Runtime 8 threads  |134s [7k]   |             | 21.3m [74k] | 72.5m [48k] |
+| Runtime 16 threads |154s [6k]   |             |             | 85.7m [41k] |
+
+## Threshold Size vs Threads
+15000 nodes, 2.1x10^8 edge updates, with data structure size of 2.5GB
+| Threads  | tau=5000  | tau=10000 | tau=20000 |
+|----------|-----------|-----------|-----------|
+| 1        |160m [22k] |168m [21k] | 183m [19k]|
+| 2        |91m [38k]  |114m [31k] | 137m [25k]|
+| 4        |45m [78k]  |77m  [45k] | 123m [28k]|
+| 8        |45m [78k]  |71m  [49k] | 141m [25k]|
+| 16       |49m [71k]  |83m  [42k] | 113m [31k]|
+
+This is interesting. I expected it to perform better with a larger threshold not a smaller one. My reasoning was that a larger threshold meant each thread could spend longer working on batch_update and relatively less on querying from toku. However, perhaps this makes sense as a more aggressive threshold means that the tree is generally smaller and therefore we will suffer less from the deletes/queries and their locking issues. This is because each of these operations will have a lower amortized cost with a smaller tree size.
+
+## Issues
+- When inserting with multiple threads occasionally some updates are processed twice. Not yet sure if this is a toku issue or a GraphWorker issue.
+- In the last half or quarter of the process the insertion threads are very stagnant (less than 50% initialization) this gets worse as the number of threads increase. This shouldn't be happening unless my code is very wrong or there is something weird happening with Toku. Not sure yet.
+- This workload is **bad for TokuDB** because we are querying for everything in the tree by the time the process ends. This is not what toku is optimized for. Though this is a problem even without multithreading, but perhaps multi-thread exacerbates this.
+
+### Investigation Via Flamegraphs
+FlameGraphs generated running upon 5000 nodes with 8 threads to determine what was going on with the performance.
+#### Without Multithreading
+![](https://github.com/Abi1024/StreamingGraphAlgo/blob/master/flamegraphs/nothread.png?raw=true)
+#### Full Runtime Analysis for Multithreaded Setup
+![](https://github.com/Abi1024/StreamingGraphAlgo/blob/master/flamegraphs/multi-full.png?raw=true)
+#### 60 Seconds: GraphWorkers First Start Working
+![](https://github.com/Abi1024/StreamingGraphAlgo/blob/master/flamegraphs/multi-beg.png?raw=true)
+#### 60 Seconds: Near the End, GraphWorkers Only 50% CPU Utilization
+![](https://github.com/Abi1024/StreamingGraphAlgo/blob/master/flamegraphs/multi-end.png?raw=true)
+
+#### What this Tells Us
+We can see that the issue with performance, especially with a large number of threads, is that there is a lot of waiting for locks or other events. This is represented by the `swapper` task in linux and is visible as an increasing portion of the runtime in the above flame-graphs.
+
+### Other Ideas
+- Mutexes vs spinlocks vs condition variables. Some online resources say mutex will handle high contention better and will be more performant even on small critical regions.
+- Two threads for insertion so we can move results of queries to a buffer (insertion to sketch is long part) (nah)
+- Sketch level parallelism
+
+# Sketch-level parallelism
+## OpenMP results
+Data presented as openMP/single-threaded time used percentage. Tested on the lab machine with 20 available cores.
+|logn|10e3|10e4|10e5|10e6|10e7|
+|----|----|----|----|----|----|
+|2   |2828|48.4|49.5|71.6|69.9|
+|4   |29.1|28.6|61.5|41.3|44.0|
+|6   |21.0|17.1|48.1|26.7|26.1|
+|8   |43.1|22.6|38.7|26.8|22.0|
+|10  |18.5|68.7|30.3|22.5|19.4|
+|12  |8.9 |26.6|30.2|21.8|21.2|
+|14  |36.0|29.7|25.6|20.4|18.7|
+|16  |25.3|19.8|25.7|18.8|17.2|
+|18  |21.5|19.1|23.3|16.6|15.9|
+|20  |33.6|29.4|20.4|15.2|14.6|
+|22  |17.2|32.7|24.2|22.8|22.5|
+|24  |8.9 |34.1|25.6|22.4|21.5|
+|26  |17.2|38.7|24.4|21.1|20.1|
+|28  |45.2|38.4|24.8|19.4|18.9|
+|30  |43.2|40.5|22.6|18.1|17.8|
+
+![OpenMP experiment](https://i.imgur.com/txRwF2s.png)
+
+|logn|10e3|10e4|10e5|10e6|10e7|
+|----|----|----|----|----|----|
+|2   |5065|48.9|60.3|75.3|56.6|
+|4   |138.|19.2|61.9|38.2|29.1|
+|6   |35.8|22.0|39.1|25.8|20.9|
+|8   |18.1|20.4|31.8|20.2|17.5|
+|10  |29.7|29.8|24.8|15.9|14.6|
+|12  |28.0|28.9|23.6|15.1|14.4|
+|14  |19.7|32.6|16.4|13.5|12.5|
+|16  |7.2 |32.3|14.8|11.8|11.4|
+|18  |7.7 |27.0|12.7|10.6|10.2|
+|20  |7.8 |23.1|11.5|9.4 |9.2 |
+|22  |20.2|33.5|16.8|15.0|15.1|
+|24  |13.3|27.8|15.3|14.1|14.1|
+|26  |25.7|25.0|14.1|13.0|12.8|
+|28  |17.9|23.3|13.3|12.3|11.9|
+|30  |18.0|20.7|13.6|11.5|11.2|
+
+![64-bit openMP experiment](https://i.imgur.com/cRbALmK.png)
+
+
+# spooky k skeletons and haunted spanning forests
+
+Experimental conditions are same as for the bipartiteness profiling, with the exception that in memory profiling we only have a single trial for each algorithm for each number of vertices instead of 10. Additionally, we only profile total memory consumption and omit requested memory data.
+
+## Time Profiling
+
+![time graph](https://i.imgur.com/ceMMWit.png)
+
+|# vertices|connected components|spanning forest|2-skeleton|4-skeleton|8-skeleton|
+|-|-|-|-|-|-|
+|1000|1170|1168|2604.3|5606.9|12006.2|
+|2000|3331.3|3331.3|7048.6|14737.6|31157.1|
+|3000|6490.4|6488.1|13463.5|27876.3|58593|
+|4000|8767.3|8773.9|18092.3|37301.8|78294.4|
+|5000|12849.2|12862.6|26330.7|54198.7|113219|
+|6000|16350.1|16354.1|33432.3|68659.8|143259|
+|7000|19130.7|19138.7|39047.7|80098.2|166926|
+|8000|21890.7|21908.1|44619.9|91580.7|190750|
+|9000|28106.6|28108.1|57135.5|117060|244311|
+|10000|31273|31301|63558.1|130038|271351|
+|11000|34421.5|34437.1|69893.5|142946|298450|
+|12000|39307.8|39332.4|79787.1|163276|340598|
+|13000|42623.2|42627.8|86525.5|176931|369849|
+|14000|45922.5|45943.9|93248.5|190565|398690|
+|15000|49227.8|49237.4|99827.5|204221|427022|
+
+
+
+## Memory Profiling
+
+![memory graph](https://i.imgur.com/yGImjtE.png)
+
+|# vertices|connected components|spanning forest|2-skeleton|4-skeleton|8-skeleton|
+|-|-|-|-|-|-|
+|1000.0|61481536.0|61505568.0|122929768.0|245729992.0|491330472.0|
+|2000.0|164001536.0|164049568.0|328017768.0|655858040.0|1311538664.0|
+|3000.0|320170000.0|320242032.0|640402632.0|1280579640.0|2560933784.0|
+|4000.0|426866064.0|426962096.0|853842904.0|1707412360.0|3414550952.0|
+|5000.0|629961616.0|630081648.0|1260081880.0|2519842296.0|5039363032.0|
+|6000.0|815842656.0|815986688.0|1631892040.0|3263414600.0|6526459640.0|
+|7000.0|951802896.0|951970928.0|1903860360.0|3807303288.0|7614189448.0|
+|8000.0|1087763104.0|1087955136.0|2175828776.0|4351192152.0|8701918712.0|
+|9000.0|1426762592.0|1426978624.0|2853875800.0|5707237304.0|11413961160.0|
+|10000.0|1585282592.0|1585522624.0|3170964024.0|6341364152.0|12682171496.0|
+|11000.0|1743801920.0|1744065952.0|3488052248.0|6975494328.0|13950380520.0|
+|12000.0|2042098976.0|2042387008.0|4084693480.0|8168728600.0|16336800392.0|
+|13000.0|2212267120.0|2212579152.0|4425077448.0|8849448792.0|17698192376.0|
+|14000.0|2382435360.0|2382771392.0|4765461784.0|9530169816.0|19059585848.0|
+|15000.0|2552604048.0|2552964080.0|5105845800.0|10210890888.0|20420981064.0|
+
+
+# Unified Host and Network Dataset findings
+
+So far I've looked at a sample of the whole dataset. The whole dataset is very big, I'm not sure exactly how big but seems like it could be on the order of terabytes.  https://datasets.trovares.com/cyber/LANL/index.html
+
+The sample I've looked at is about 10GB.<br/>
+This is what I've gathered from this sample:<br/>
+There are 115949436 total edges.<br/>
+Found 115600796 duplicate edges.<br/>
+Found 348640 unique edges.<br/>
+There are 20027 nodes.<br/>
+
+Results for the whole dataset: <br/>
+There are 17882795024 total edges. <br/>
+Found 17880111216 duplicate edges. <br/>
+Found 2683808 unique edges. <br/>
+There are 41584 nodes. <br/>
+
+
+The original dataset is given as a directed graph where (u,v) means u sends some packets to v, but we can discard the direction of each edge to get a undirected graph where (u,v) means u/v send packets to each other.
+
+Duplicate edge is an edge between (u,v) such that there is another edge that is also between (u,v).
+Unique edge is an edge that is not a duplicate edge.
