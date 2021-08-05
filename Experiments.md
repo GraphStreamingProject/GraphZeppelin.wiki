@@ -43,7 +43,7 @@ We need to redo these.
 
 ## 4. system speed test
 
-![speed](https://www.davidtench.com/deeplinks/speed.pdf)
+![speed](https://i.imgur.com/1BWAxkz.png)
 
 ### Aspen
 
