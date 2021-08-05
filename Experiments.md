@@ -124,10 +124,16 @@ We need to redo these.
 kron_17 numbers are only 74% through the stream
 
 ### Aspen & Terrace without Memory Restrictions
+Using `top` logging
 | system | input | RES (GiB) | SWAP (GiB | Total (GiB) |
 |--------|-------|-----------|-----------|-------------|
 | Aspen  | kron18| 57.7      | 0         | 57.7        |
 | Terrace| kron17|-|-|-|
+
+Using aspens memory footprint tool
+|Input Graph|Fully Compressed with Difference Encoding (GiB)|Without Difference Encoding (GiB)|Without C-Trees (GiB)|
+|-|-|-|-|
+|kron18|53.97 GB|189.6 GB|1022 GB|
 
 ***
 ### Our system
