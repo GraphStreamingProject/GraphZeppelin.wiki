@@ -28,3 +28,4 @@ we're going to have per-person, relatively short deadlines for iterating on writ
 # Extras
 * cleaning up codebase/ preparing for reproducibility
 * identifying future implementation/theory projects
+* migrating to rust?
