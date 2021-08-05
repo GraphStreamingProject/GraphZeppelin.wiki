@@ -1,3 +1,18 @@
+Investigating the potential gains of migrating our codebase to Rust at some point.  
+Benefits:
+* Rust is the future.
+* It's easier and more straightforward to write optimized code.
+* Many conveniences of modern languages which C++ lacks.
+
+Downsides:
+* We have to migrate from C++ (maybe not so terrible since our codebase isn't huge)
+* May or may not be good distributed frameworks for Rust yet.
+* Many contributors are more used to C++.
+
+
+As an informal experiment, I implemented the xor hashing data structure in Rust in an afternoon and optimized it slightly with a friend who's familiar with Rust.  On my desktop, it's within a factor 3 of the ingestion speeds of our code on bigboy.  I imagine that if we optimized it some more it'd be comparable.
+
+
 |Vector size | 128 bit buckets      | 64 bit buckets       | xor hashing .5 bucket factor| Rust xor hashing .5 reps (david's desktop)
 |------------|----------------------|----------------------|-----------------------------|-------------------------
 |       10^3 | 101840.357 updates/s | 174429.354 updates/s | 7156454.406 updates/s       | 3989872.490 updates/s
