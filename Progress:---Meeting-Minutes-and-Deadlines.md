@@ -1,5 +1,22 @@
 # Current Deadlines
 
+## Monday 08/08/21
+
+* Kenny: Continue correctness experiments on kron data.
+* Kenny/Ahmed: Find standard (feasible) real world graphs to run correctness tests on.
+* Ahmed/Evan: Rerun swapping experiments on NVMe.
+* Abi: Ensure graphx swaps to disk when it runs out of memory instead of crashing.
+* Abi: Finish pre and postprocessing for novel distributed model.
+* Tyler: Continue low-level C++ optimizations for buffers.
+* Victor/Evan: Verify that multi-threading post-processing is being used correctly. 
+* Everyone: Schedule writing meeting with David. Harass him relentlessly and without mercy.
+
+# Past Deadlines
+<details>
+<summary>
+Click to reveal
+</summary>
+
 ## Monday 7/26/21
 * Everyone: writing!
 * Abi: merge Victor's PR and run on cluster
@@ -7,12 +24,6 @@
 * Kenny: Push bucket repetitions to ~.4 and rerun
 * Ahmed: Verify aspen memory usage with paper
 * Find stuff to delete on bigboy so Ahmed can work on large graphs
-
-# Past Deadlines
-<details>
-<summary>
-Click to reveal
-</summary>
 
 ## Thursday 7/22/21
 * Abi: OpenMPI implementation with machine queue
