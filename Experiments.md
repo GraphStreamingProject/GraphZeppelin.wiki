@@ -75,16 +75,16 @@ We need to redo these.
 | kron_15 | 2.75 | 102 seconds   | 0.6 seconds  |
 | kron_16 | 2.47 | 7.55 minutes  | 1.27 seconds |
 | kron_17 | 2.08 | 35.9 minutes  | 59.5 seconds |
-| kron_18 | -|-|-|
+| kron_18 | 1.30 | 3hr 49 minutes| 10.1 minutes |
 
 #### Gutter Tree Buffering
 | Dataset | Insertions/sec (millions)  | Insertion Time | Connected Components Time |
 |---------|----------------------------|----------------|---------------------------|
-| kron_13 | -|-|-|
-| kron_15 | -|-|-|
-| kron_16 | -|-|-|
-| kron_17 | -|-|-|
-| kron_18 | -|-|-|
+| kron_13 | 2.20 | 7.98 seconds  | 0.10 seconds |
+| kron_15 | 1.93 | 145.2 seconds | 0.56 seconds |
+| kron_16 | 1.84 | 10.2 minutes  | 1.29 seconds |
+| kron_17 | 1.71 | 43.6 minutes  | 55.6 seconds |
+| kron_18 | 1.52 | 3hr 16 minutes| 10.9 minutes |
 
 ## 5. System memory size test
 
