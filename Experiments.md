@@ -90,7 +90,7 @@ We need to redo these.
 
 ## 5. System memory size test
 
-![size](https://www.davidtench.com/deeplinks/size.pdf)
+![size](https://imgur.com/a/Y9Ce7s6)
 
 ### Aspen
 
