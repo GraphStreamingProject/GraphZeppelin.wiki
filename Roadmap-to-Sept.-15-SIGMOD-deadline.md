@@ -1,14 +1,14 @@
 # Finishing/ polishing experiments
 ## Finishing current experiments
-* correctness experiments
-* testing the illegal version - speed, size, correctness
-* redoing parallel experiments
+* correctness experiments - what's the status?
 * finding terrace kron17 full size
 * redo our speed experiments if we didn't do multithreaded postprocessing properly
         
-## Polishing/Improving experiments
+## Polishing/Improving/Extra experiments
 * rerun all swapping speed experiments using NVMe
+* redoing parallel experiments to measure time more accurately
 * compare us vs. aspen on kron18 with no memory limitation - are we faster? yes, probably
+* testing the illegal version - speed, size, correctness
 
 # Writing
 we're going to have per-person, relatively short deadlines for iterating on writing.  When each deadline comes we'll assess the current writing, set goals for the next draft, and set a new deadline.
