@@ -24,3 +24,7 @@ we're going to have per-person, relatively short deadlines for iterating on writ
 * making post-processing code more parallel.  union find data structure?
 * revisiting our sketch update code with power tools and seeing if there's any improvements
 * optimizing our standalone buffers for faster ingestion (necessary for distributed)
+
+# Extras
+* cleaning up codebase/ preparing for reproducibility
+* identifying future implementation/theory projects
