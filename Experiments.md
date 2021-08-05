@@ -123,25 +123,32 @@ We need to redo these.
 
 kron_17 numbers are only 74% through the stream
 
+### Aspen & Terrace without Memory Restrictions
+| system | input | RES (GiB) | SWAP (GiB | Total (GiB) |
+|--------|-------|-----------|-----------|-------------|
+| Aspen  | kron18| 57.7      | 0         | 57.7        |
+| Terrace| kron17|-|-|-|
+
 ***
 ### Our system
 #### In-RAM Buffering
+All numbers in GiB
 | Dataset | RAM usage  | Swap Usage   |    Total     |
 |---------|------------|--------------|--------------|
-| kron_13 | -|-|-|
-| kron_15 | -|-|-|
-| kron_16 | -|-|-|
-| kron_17 | -|-|-|
-| kron_18 | -|-|-|
+| kron_13 | 0.55 | 0 | 0.55 |
+| kron_15 | 3.30 | 0 | 3.30 |
+| kron_16 | 8.00 | 0 | 8.00 |
+| kron_17 | 15.9 | 3.30 | 19.2 |
+| kron_18 | 15.9 | 29.7 | 45.6 |
 
 #### Gutter Tree Buffering
 | Dataset | RAM usage  | Swap Usage   |    Total     |
 |---------|------------|--------------|--------------|
-| kron_13 | -|-|-|
-| kron_15 | -|-|-|
-| kron_16 | -|-|-|
-| kron_17 | -|-|-|
-| kron_18 | -|-|-|
+| kron_13 | 0.78 | 0 | 0.78 |
+| kron_15 | 6.80 | 0 | 6.80 |
+| kron_16 | 10.6 | 0 | 10.6 |
+| kron_17 | 15.7 | 4.60 | 20.3 |
+| kron_18 | 15.7 | 25.8 | 41.5 |
 
 ## 6. Parallel test
 Run upon big boi and a truncated version of kron_17 found at `/home/evan/trunc_streams/kron_17_stream_trunc.txt`.  
