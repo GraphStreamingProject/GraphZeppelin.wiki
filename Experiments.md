@@ -133,6 +133,7 @@ Using `top` logging
 |--------|-------|-----------|-----------|-------------|
 | Aspen  | kron18| 57.7      | 0         | 57.7        |
 | Terrace| kron17| 60.3      | 35.7      | 96.0        |
+
 *Terrace only got 88% through the stream
 
 Using aspens memory footprint tool
