@@ -132,7 +132,8 @@ Using `top` logging
 | system | input | RES (GiB) | SWAP (GiB | Total (GiB) |
 |--------|-------|-----------|-----------|-------------|
 | Aspen  | kron18| 57.7      | 0         | 57.7        |
-| Terrace| kron17|-|-|-|
+| Terrace| kron17| 60.3      | 35.7      | 96.0        |
+*Terrace only got 88% through the stream
 
 Using aspens memory footprint tool
 |Input Graph|Fully Compressed with Difference Encoding (GiB)|Without Difference Encoding (GiB)|Without C-Trees (GiB)|
