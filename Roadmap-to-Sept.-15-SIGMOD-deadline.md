@@ -7,7 +7,7 @@
 ## Polishing/Improving/Extra experiments
 * rerun all swapping speed experiments using NVMe (aspen/terrace done, ours TODO)
 * redoing parallel experiments to measure time more accurately
-* compare us vs. aspen on kron18 with no memory limitation - are we faster? yes, probably
+* compare us vs. aspen on kron18 with no memory limitation (aspen kron18 DONE, others TODO)
 * testing the illegal version - speed, size, correctness
 ** we need an explanation for why this seems to be doing ok.  note that it _can't_ always work due to the lower bound.  maybe different graphs will break it?
 
