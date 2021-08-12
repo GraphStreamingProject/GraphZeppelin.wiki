@@ -1,5 +1,14 @@
 # Current Deadlines
 
+## Thursday 08/12/21
+* Victor: troubleshoot continuous correctness tests.
+* Ahmed/Evan: continue followup experiments (nvme, no mem limit, parallel)
+* Abi: Ensure graphx swaps to disk when it runs out of memory instead of crashing.
+* Abi: Finish pre and postprocessing for novel distributed model.
+* Tyler: Continue low-level C++ optimizations for buffers.
+* Everyone: Schedule writing meeting with David. Harass him relentlessly and without mercy.
+
+
 ## Monday 08/08/21
 
 * Kenny: Continue correctness experiments on kron data.
