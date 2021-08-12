@@ -5,7 +5,7 @@
 * ~redo our speed experiments if we didn't do multithreaded postprocessing properly~
         
 ## Polishing/Improving/Extra experiments
-* rerun all swapping speed experiments using NVMe (aspen/terrace done, ours TODO)
+* rerun all swapping speed experiments using NVMe (aspen done, ours/terrace TODO)
 * redoing parallel experiments to measure time more accurately
 * compare us vs. aspen on kron18 with no memory limitation (aspen kron18 DONE, others TODO)
 * testing the illegal version - speed, size, correctness
