@@ -169,6 +169,7 @@ There were two experiments that we ran. In the first, we varied the total number
 We record the average and median insertion rate because there is a fair amount of single threaded overhead at the beginning of the stream (filling up the buffers the first time, allocating memory, creating sketches, etc.) the median should therefore provide a better indication of performance over the full kron_17 stream.
 
 ### Varying Group Size
+![groups](https://i.imgur.com/hYPJWjf.png)
 | Group_size  | Num_groups  | Insertions/sec (millions) | Median Rate (millions) |
 |-------------|-------------|---------------------------|------------------------|
 | 1           | 40          | 1.41                      | 2.21  |
@@ -179,6 +180,7 @@ We record the average and median insertion rate because there is a fair amount o
 | 40          | 1           | 0.84                      | 1.05  |
 
 ### Varying Number of Threads
+![threads](https://i.imgur.com/jWZETx3.png)
 |Total Threads| Num_groups  | Group_size  | Insertions/sec (millions) |70th Percentile Rate (millions) |
 |-------------|-------------|-------------|---------------------------|--------------------------------|
 | 1           | 1           | 1           | 0.10                      | 0.10  |
