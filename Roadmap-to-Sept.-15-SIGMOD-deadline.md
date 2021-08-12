@@ -2,7 +2,7 @@
 ## Finishing current experiments
 * correctness experiments - run many times on kron graph, others that were selected.
 * ~finding terrace kron17 full size~
-* redo our speed experiments if we didn't do multithreaded postprocessing properly
+* ~redo our speed experiments if we didn't do multithreaded postprocessing properly~
         
 ## Polishing/Improving/Extra experiments
 * rerun all swapping speed experiments using NVMe
