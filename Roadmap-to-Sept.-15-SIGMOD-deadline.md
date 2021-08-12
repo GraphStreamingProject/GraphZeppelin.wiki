@@ -9,6 +9,8 @@
 * redoing parallel experiments to measure time more accurately
 * compare us vs. aspen on kron18 with no memory limitation - are we faster? yes, probably
 * testing the illegal version - speed, size, correctness
+** we need an explanation for why this seems to be doing ok.  note that it _can't_ always work due to the lower bound.  maybe different graphs will break it?
+
 
 # Writing
 we're going to have per-person, relatively short deadlines for iterating on writing.  When each deadline comes we'll assess the current writing, set goals for the next draft, and set a new deadline.
