@@ -1,5 +1,10 @@
 # Current Deadlines
 
+## Thursday 08/19/21
+* Victor: Continue running experiments.
+* Ahmed/Evan: Continue running NVMe experiments.
+* Abi: Continue prodding at GraphX on the school cluster.
+
 ## Thursday 08/12/21
 * Victor: troubleshoot continuous correctness tests.
 * Ahmed/Evan: continue followup experiments (nvme, no mem limit, parallel)
