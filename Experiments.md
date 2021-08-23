@@ -43,7 +43,7 @@ We need to redo these.
 
 ## 4. system speed test
 
-### SSD
+### SSD swapping
 
 ![speed](https://i.imgur.com/1BWAxkz.png)
 
@@ -69,7 +69,7 @@ We need to redo these.
 |kron17|33,300*|DNF after 24 hours|DNF after 24 hours|
 |kron18|---|---|---|
 
-### NVMe
+### NVMe swapping
 
 #### Aspen
 
