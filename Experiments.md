@@ -43,9 +43,11 @@ We need to redo these.
 
 ## 4. system speed test
 
+### SSD
+
 ![speed](https://i.imgur.com/1BWAxkz.png)
 
-### Aspen
+#### Aspen
 
 |Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
 |-|-|-|-|
@@ -57,7 +59,7 @@ We need to redo these.
 
 *Insertions per second is an estimate because we killed it at the 34% complete mark.
 
-### Terrace
+#### Terrace
 
 |Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
 |-|-|-|-|
@@ -67,7 +69,26 @@ We need to redo these.
 |kron17|33,300*|DNF after 24 hours|DNF after 24 hours|
 |kron18|---|---|---|
 
-*Insertions per second is an estimate because we killed at the 74% complete mark.
+### NVMe
+
+#### Aspen
+
+|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
+|-|-|-|-|
+|kron17|1.8333 x 10^6|2441|2443|
+|kron18*|N/A|DNF after 24hr|DNF after 24hr|
+
+* Made it 34% through the stream
+
+#### Terrace
+
+|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
+|-|-|-|-|
+
+|kron16|138148|8103|8104|
+|kron17*|N/A|DNF after 24 hours|DNF after 24 hours|
+
+* Made it 71% through the stream
 
 ***
 ### Our System
