@@ -84,7 +84,6 @@ We need to redo these.
 
 |Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
 |-|-|-|-|
-
 |kron16|138148|8103|8104|
 |kron17*|N/A|DNF after 24 hours|DNF after 24 hours|
 
