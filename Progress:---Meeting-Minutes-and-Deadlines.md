@@ -1,5 +1,12 @@
 # Current Deadlines
 
+## Monday 08/30/21
+* Kenny (& Ahmed): Streamify a graph with ~100k nodes and run continuous correctness tests on them.
+* Victor: Keep working on post-processing investigation. Be on call for Java questions from Abi.
+* Abi: Schedule meeting with David, Tyler to talk about running on the AWS cluster.
+* Evan: Run gutter tree experiments with new granularity for NVME.
+* All: writing!
+
 ## Thursday 08/19/21
 * Victor: Continue running experiments.
 * Ahmed/Evan: Continue running NVMe experiments.
@@ -274,7 +281,16 @@ Click to reveal
 # Minutes
 Each main meeting, one student will note down the key points from each meeting: a brief summary of each person's progress, keywords or short sentences for topics discussed, etc.  The minute-taker will rotate weekly.
 Rotation (x indicates next minute-taker):
-|  Abi | x Evan | Victor | Ahmed | Kenny |
+|  Abi | Evan | Victor | * Ahmed | Kenny |
+
+## Thursday 8/26/21
+* Kenny: Continuous testing looks good on random graphs; kron graphs. We should start running this with other graph types.
+* Victor: No updates on post-processing itself. Working on the machinery to compare apples to apples wrt post-processing.
+* Ahmed: Experiments are done (aspen w/o memory restriction, aspen on nvme, terrace on nvme). These experiments look very good for us. Aspen is slower than us even without memory restriction, and performance isn't too much better on NVME.
+* Abi: The swapping problem is still happening outside of spark. If a test RDD is small enough to fit in RAM, it's fine. But larger doesn't swap to disk.
+* Abi: It seems that RDDs can't be larger than the size of collective memory, otherwise Spark complains. In particular, Spark `shuffle` is failing.
+* Evan: It seems that block size is a leading cause of slowdown on NVME. But things still look pretty slow with larger block sizes.
+* David: It's odd that swapping on NVME is not very good, since standard page sizes are smaller than the optimal page sizes of newer drives. This may be a cool research problem for the future.
 
 ## Thusday 7/22/21
 * Distributed implementation
