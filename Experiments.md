@@ -39,7 +39,14 @@ These are vector sketches, not node sketches.
 ## 3. Continuous correctness test
 
 We update an adjacency matrix while giving updates to our data structure, and after a bunch of updates we pause and compare the connected components given from the adjacency matrix and from our algorithm.
-We need to redo these.
+
+In each individual run of the correctness test, we ran 100 checks over the course of the input stream.
+
+For kron17, we repeated these runs 5 times, resulting in a total of 500 checks.
+We saw no failures.
+
+For p2p-Gnutella31, we repeated these runs 5 times, resulting in a total of 500 checks.
+We saw no failures.
 
 ## 4. system speed test
 
