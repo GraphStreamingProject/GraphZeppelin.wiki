@@ -190,6 +190,8 @@ All numbers in GiB
 | kron_17 | 15.7 | 4.60 | 20.3 |
 | kron_18 | 15.7 | 25.8 | 41.5 |
 
+*These numbers don't include the size of the GutterTree file. How should we report the size of this GutterTree file?
+
 ## 6. Parallel test
 Run upon big boi and a truncated version of kron_17 found at `/home/evan/trunc_streams/kron_17_stream_trunc.txt`.  
 There were two experiments that we ran. In the first, we varied the total number of threads available for stream ingestion from 1 to 46 while keeping a constant group_size of two. In the second, we kept a constant 40 threads but varied the group_size to see the affect on performance. In both of these experiments the full 64 GB of memory was available and we used the in-RAM buffering system.
