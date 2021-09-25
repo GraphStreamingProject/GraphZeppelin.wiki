@@ -5,6 +5,7 @@
 Click to reveal
 </summary>
 
+
 Just look at the paper, man.
 
 </details>
