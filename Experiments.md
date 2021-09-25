@@ -1,4 +1,4 @@
-## Published Experimental Results
+## Experimental Results (SIGMOD submission)
 
 <details>
 <summary>
