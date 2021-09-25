@@ -1,4 +1,13 @@
-## Datasets
+## Published Experimental Results
+
+Just look at the paper, man.
+
+## Old experiment results (version 2)
+<details>
+<summary>
+Click to reveal
+</summary>
+
 
 ## 1. Sketch speed experiment
 
@@ -48,149 +57,7 @@ We saw no failures.
 For p2p-Gnutella31, we repeated these runs 5 times, resulting in a total of 500 checks.
 We saw no failures.
 
-## 4. system speed test
 
-### SSD swapping
-
-![speed](https://i.imgur.com/1BWAxkz.png)
-
-#### Aspen
-
-|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
-|-|-|-|-|
-|kron13|4691080|3.7|3.8|
-|kron15|3512890|80|80|
-|kron16|2461450|454|455|
-|kron17|1843460|2427|2430|
-|kron18|71600*|DNF after 24hr|DNF after 24hr|
-
-*Insertions per second is an estimate because we killed it at the 34% complete mark.
-
-#### Terrace
-
-|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
-|-|-|-|-|
-|kron13|137596|127.5|127.6|
-|kron15|130826|2140|2141|
-|kron16|137200|8159|8160|
-|kron17|33,300*|DNF after 24 hours|DNF after 24 hours|
-|kron18|---|---|---|
-
-### NVMe swapping
-
-#### Aspen
-
-|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
-|-|-|-|-|
-|kron17|1.8333 x 10^6|2441|2443|
-|kron18*|N/A|DNF after 24hr|DNF after 24hr|
-
-* Made it 34% through the stream
-
-#### Terrace
-
-|Input Stream|Overall Throughput (updates / second)|Total Ingestion Time (seconds)|Total Runtime (seconds)|
-|-|-|-|-|
-|kron16|138148|8103|8104|
-|kron17*|N/A|DNF after 24 hours|DNF after 24 hours|
-
-* Made it 71% through the stream
-
-***
-### Our System
-#### In-RAM Buffering
-| Dataset | Insertions/sec (millions)  | Insertion Time | Connected Components Time |
-|---------|----------------------------|----------------|---------------------------|
-| kron_13 | 3.16 | 5.6 seconds   | 0.1 seconds  |
-| kron_15 | 2.75 | 102 seconds   | 0.6 seconds  |
-| kron_16 | 2.47 | 7.55 minutes  | 1.27 seconds |
-| kron_17 | 2.08 | 35.9 minutes  | 59.5 seconds |
-| kron_18 | 1.30 | 3hr 49 minutes| 10.1 minutes |
-
-#### Gutter Tree Buffering
-| Dataset | Insertions/sec (millions)  | Insertion Time | Connected Components Time |
-|---------|----------------------------|----------------|---------------------------|
-| kron_13 | 2.20 | 7.98 seconds  | 0.10 seconds |
-| kron_15 | 1.93 | 145.2 seconds | 0.56 seconds |
-| kron_16 | 1.84 | 10.2 minutes  | 1.29 seconds |
-| kron_17 | 1.71 | 43.6 minutes  | 55.6 seconds |
-| kron_18 | 1.52 | 3hr 16 minutes| 10.9 minutes |
-
-## 5. System memory size test
-
-![size](https://i.imgur.com/xBkmWNZ.png)
-
-### Aspen
-
-#### Using `top` logging
-
-|Input Stream|RES (GiB)|SWAP (GiB)|
-|-|-|-|
-|kron13|1.9 GB|0|
-|kron15|3.4 GB|0|
-|kron16|6.4 GB|0|
-|kron17|15.9 GB|1 GB|
-|kron18|15.9 GB|6.3 GB|
-
-#### Using Aspen's own memory footprint tool:
-
-|Input Graph|Fully Compressed with Difference Encoding (GiB)|Without Difference Encoding (GiB)|Without C-Trees (GiB)|
-|-|-|-|-|
-|kron13|0.05 GB|0.18 GB|0.98 GB|
-|kron15|0.83 GB|2.94 GB|15.90 GB|
-|kron16|3.34 GB|11.79 GB|63.74 GB|
-|kron17|13.38 GB|47.25 GB|255.5 GB|
-|kron18*|18.49 GB|64.92 GB|349.7 GB|
-
-*kron18 stopped 34% through the stream.
-
-### Terrace
-
-|Input Stream|RES (GiB)|SWAP (GiB)|
-|-|-|-|
-| kron_13 | 0.52|0|
-| kron_15 | 5.90|0|
-| kron_16 | 15.90|7.70|
-| kron_17 | 15.90|31.8|
-
-kron_17 numbers are only 74% through the stream
-
-### Aspen & Terrace without Memory Restrictions
-Using `top` logging
-| system | input | RES (GiB) | SWAP (GiB | Total (GiB) |
-|--------|-------|-----------|-----------|-------------|
-| Aspen  | kron18| 57.7      | 0         | 57.7        |
-| Terrace| kron17| 60.3      | 35.7      | 96.0        |
-
-*Terrace only got 88% through the stream
-
-Using aspens memory footprint tool
-|Input Graph|Fully Compressed with Difference Encoding (GiB)|Without Difference Encoding (GiB)|Without C-Trees (GiB)|
-|-|-|-|-|
-|kron18|53.97 GB|189.6 GB|1022 GB|
-
-***
-### Our system
-#### In-RAM Buffering
-All numbers in GiB
-| Dataset | RAM usage  | Swap Usage   |    Total     |
-|---------|------------|--------------|--------------|
-| kron_13 | 0.55 | 0 | 0.55 |
-| kron_15 | 3.30 | 0 | 3.30 |
-| kron_16 | 8.00 | 0 | 8.00 |
-| kron_17 | 15.9 | 3.30 | 19.2 |
-| kron_18 | 15.9 | 29.7 | 45.6 |
-
-#### Gutter Tree Buffering
-| Dataset | RAM usage  | Swap Usage   |    Total     |
-|---------|------------|--------------|--------------|
-| kron_13 | 0.78 | 0 | 0.78 |
-| kron_15 | 6.80 | 0 | 6.80 |
-| kron_16 | 10.6 | 0 | 10.6 |
-| kron_17 | 15.7 | 4.60 | 20.3 |
-| kron_18 | 15.7 | 25.8 | 41.5 |
-
-*These numbers don't include the size of the GutterTree file. How should we report the size of this GutterTree file?
 
 ## 6. Parallel test
 Run upon big boi and a truncated version of kron_17 found at `/home/evan/trunc_streams/kron_17_stream_trunc.txt`.  
@@ -292,8 +159,9 @@ We ran this experiment upon the truncated version of kron_18, 46 Graph Workers o
 
 *the size of a sketch is actually about 137KB but we pad the size of a leaf by the size of the blocks we write to the children (24KB). The size at which we remove from the tree is 137KB still though. 137KB is how we calculated the other sketch per leaf values.
 
+</details>
 
-## Old experiment results
+## Old experiment results (version 1)
 <details>
 <summary>
 Click to reveal
