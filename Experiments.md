@@ -1,6 +1,13 @@
 ## Published Experimental Results
 
+<details>
+<summary>
+Click to reveal
+</summary>
+
 Just look at the paper, man.
+
+</details>
 
 ## Old experiment results (version 2)
 <details>
