@@ -5,8 +5,92 @@
 Click to reveal
 </summary>
 
+### Memory
 
-Just look at the paper, man.
+#### GraphZeppelin (Gutter tree with 16 GB restriction)
+
+|Dataset	|RES (GiB)	|SWAP (GiB)	|DISK (GiB)	|TOTAL	|TOTAL w/out DISK
+|-|-|-|-|-|-|
+|Kron13	|0.78	|0	|0.56	|1.34	|0.78
+|Kron15	|6.7	|0	|3.1	|9.8	|6.7
+|Kron16	|10.4	|0	|7.25	|17.65	|10.4
+|Kron17	|15.6	|3.5	|16.89	|35.99	|19.1
+|Kron18	|15.5	|24.3	|39.17	|78.97	|39.8
+
+#### GraphZeppelin (Leaf Only; unrestricted)
+
+|Dataset	|RES (GiB)	|SWAP (GiB)|	TOTAL
+|-|-|-|-|
+|Kron13	|0.52	|0	|0.52
+|Kron15	|3.2	|0	|3.2
+|Kron16	|7.7	|0	|7.7
+|Kron17	|18.6	|0	|18.6
+|Kron18	|44.1	|0	|44.1
+
+#### Aspen
+
+#### Terrace
+
+
+
+### Speed
+
+#### Restricted
+
+##### GraphZeppelin (Gutter Tree)
+
+|Dataset	|Insertions/sec (millions)	|CC_time (seconds)
+|-|-|-|
+|Kron13	|3.29	|0.11
+|Kron15	|2.76	|0.53
+|Kron16	|2.55	|1.22
+|Kron17	|2.09	|31.7
+|Kron18	|1.63	|537
+
+
+##### GraphZeppelin (Leaf Only)
+
+|Dataset	| Insertions/sec (millions) |	CC_time (seconds)
+|-|-|-|
+|Kron13	| 4.51	|0.1
+|Kron15	|3.51	|0.52
+|Kron16	|3.03	|1.21
+|Kron17	|2.67	|48.79
+|Kron18	|1.88	|553
+
+
+##### Aspen
+
+| nodes | ingestion_rate	| cc_time |
+|-|-|-|
+|8192 | 4982400 | 0.04095
+|32768 |	3540570 |	0.2022
+|65536 | 2543120	| 0.746
+|131072 |	1899720 |	3.11
+|262144 | 11337.5 | 0
+
+##### Terrace
+
+| nodes | ingestion_rate	| cc_time |
+|-|-|-|
+|8192	 | 137929 |	0.126
+|32768 | 	132723 |	0.8
+|65536	| 143286 |	1.26
+|131072	| 25538.6	| 0
+
+#### Unrestricted
+
+##### GraphZeppelin (Leaf Only)
+
+|Dataset	|Insertions/sec (millions)|	CC_time (seconds)
+|-|-|-|
+|Kron13	|4.51	|0.1
+|Kron15	|3.5	|0.55
+|Kron16	|3.04	|1.21
+|Kron17	|2.72	|2.77
+|Kron18	|2.43	|6.46
+
+Aspen has 1.6019 million update per second ingestion rate on kron18 unrestricted
 
 </details>
 
