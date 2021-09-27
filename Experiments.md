@@ -105,6 +105,54 @@ Click to reveal
 
 Aspen has 1.6019 million update per second ingestion rate on kron18 unrestricted
 
+### Parallel Experiment
+|Total Threads| Num_groups  | Group_size  | Insertions/sec (millions) 
+|-------------|-------------|-------------|---------------------------
+| 1           | 1           | 1           | 0.11                      |
+| 4           | 4           | 1           | 0.43                      |
+| 8           | 8           | 1           | 0.85                      |
+| 12          | 12          | 1           | 1.17                      |
+| 16          | 16          | 1           | 1.44                      |
+| 20          | 20          | 1           | 1.69                      |
+| 24          | 24          | 1           | 1.99                      |
+| 28          | 28          | 1           | 2.13                      |
+| 32          | 32          | 1           | 2.27                      |
+| 36          | 36          | 1           | 2.40                      |
+| 40          | 40          | 1           | 2.53                      |
+| 44          | 44          | 1           | 2.67                      |
+| 46          | 46          | 1           | 2.74                      |
+
+### Buffering Experiment
+#### Memory Limited to 8 GB
+Number of Updates per Buffer | Proportion of a Sketch (%) | Insertions/sec (millions)
+|-|-|-|
+1   | 0.0034   | 0.002
+250 | 0.8475   | 0.19
+500 | 1.6949   | 0.39
+1000 | 3.3898  | 0.80
+1750 | 5.9322  | 1.19
+3000 | 10.1695 | 1.64
+5000 | 16.9492 | 2.12
+7500 | 25.4237 | 2.31
+10000 |33.8983 | 2.39
+14750 | 50     | 2.43
+29500 | 100    | 2.41
+
+#### Memory 'Unlimited' (64 GB)
+Number of Updates per Buffer | Proportion of a Sketch (%) | Insertions/sec (millions)
+|-|-|-|
+1   | 0.0034   | 0.14
+250 | 0.8475   | 2.52
+500 | 1.6949   | 2.55
+1000 | 3.3898  | 2.56
+1750 | 5.9322  | 2.57
+3000 | 10.1695 | 2.57
+5000 | 16.9492 |2.63 
+7500 | 25.4237 |2.62 
+10000 |33.8983 | 2.61
+14750 | 50     | 2.58
+29500 | 100    | 2.53
+
 </details>
 
 ## Old experiment results (version 2)
