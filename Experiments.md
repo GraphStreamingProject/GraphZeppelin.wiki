@@ -1,3 +1,161 @@
+## Experimental Results (Final Draft)
+### Memory
+
+#### GraphZeppelin (Gutter tree with 16 GB restriction)
+
+|Dataset	|RES (GiB)	|SWAP (GiB)	|DISK (GiB)	|TOTAL	|TOTAL w/out DISK
+|-|-|-|-|-|-|
+|Kron13	|0.78	|0	|0.56	|1.34	|0.78
+|Kron15	|6.7	|0	|3.1	|9.8	|6.7
+|Kron16	|10.4	|0	|7.25	|17.65	|10.4
+|Kron17	|15.6	|3.5	|16.89	|35.99	|19.1
+|Kron18	|15.5	|24.3	|39.17	|78.97	|39.8
+
+#### GraphZeppelin (Leaf Only; unrestricted)
+
+|Dataset	|RES (GiB)	|SWAP (GiB)|	TOTAL
+|-|-|-|-|
+|Kron13	|0.52	|0	|0.52
+|Kron15	|3.2	|0	|3.2
+|Kron16	|7.7	|0	|7.7
+|Kron17	|18.6	|0	|18.6
+|Kron18	|44.1	|0	|44.1
+
+#### Aspen
+
+|nodes|RES|SWAP|
+|-|-|-|
+|8192|352684|0|
+|32768|3650722201|0
+|65536|6871947673|0
+|131072|16965120819|1073741824
+|262144|16965120819|7516192768
+
+#### Terrace
+
+|nodes|RES|SWAP|
+|-|-|-|
+|8192|557788|0
+|32768|6764573491|0
+|65536|17072495001|8375186227|
+|131072|16320875724|86758339379|
+
+### Speed
+
+#### Restricted
+
+##### GraphZeppelin (Gutter Tree)
+
+|Dataset	|Insertions/sec (millions)	|CC_time (seconds)
+|-|-|-|
+|Kron13	|3.29	|0.11
+|Kron15	|2.76	|0.53
+|Kron16	|2.55	|1.22
+|Kron17	|2.09	|31.7
+|Kron18	|1.63	|537
+
+
+##### GraphZeppelin (Leaf Only)
+
+|Dataset	| Insertions/sec (millions) |	CC_time (seconds)
+|-|-|-|
+|Kron13	| 4.51	|0.1
+|Kron15	|3.51	|0.52
+|Kron16	|3.03	|1.21
+|Kron17	|2.67	|48.79
+|Kron18	|1.88	|553
+
+
+##### Aspen
+
+| nodes | ingestion_rate	| cc_time |
+|-|-|-|
+|8192 | 4982400 | 0.04095
+|32768 |	3540570 |	0.2022
+|65536 | 2543120	| 0.746
+|131072 |	1899720 |	3.11
+|262144 | 11337.5 | 0
+
+##### Terrace
+
+| nodes | ingestion_rate	| cc_time |
+|-|-|-|
+|8192	 | 137929 |	0.126
+|32768 | 	132723 |	0.8
+|65536	| 143286 |	1.26
+|131072	| 25538.6	| 0
+
+#### Unrestricted
+
+##### GraphZeppelin (Leaf Only)
+
+|Dataset	|Insertions/sec (millions)|	CC_time (seconds)
+|-|-|-|
+|Kron13	|4.51	|0.1
+|Kron15	|3.5	|0.55
+|Kron16	|3.04	|1.21
+|Kron17	|2.72	|2.77
+|Kron18	|2.43	|6.46
+
+Aspen has 1.6019 million update per second ingestion rate on kron18 unrestricted
+
+### Parallel Experiment
+|Total Threads| Num_groups  | Group_size  | Insertions/sec (millions) 
+|-------------|-------------|-------------|---------------------------
+| 1           | 1           | 1           | 0.11                      |
+| 4           | 4           | 1           | 0.43                      |
+| 8           | 8           | 1           | 0.85                      |
+| 12          | 12          | 1           | 1.17                      |
+| 16          | 16          | 1           | 1.44                      |
+| 20          | 20          | 1           | 1.69                      |
+| 24          | 24          | 1           | 1.99                      |
+| 28          | 28          | 1           | 2.13                      |
+| 32          | 32          | 1           | 2.27                      |
+| 36          | 36          | 1           | 2.40                      |
+| 40          | 40          | 1           | 2.53                      |
+| 44          | 44          | 1           | 2.67                      |
+| 46          | 46          | 1           | 2.74                      |
+
+| Num Groups | Group_Size | Insertions/sec (millions) |
+|------------|------------|---------------------------|
+| 40         |   1        | 3.31 |
+| 40         |   1        | 3.31 |
+| 40         |   1        | 3.31 |
+| 20	2	3.21
+| 10	4	3.08
+| 4	10	2.99
+| 2	20	2.29
+### Buffering Experiment
+#### Memory Limited to 8 GB
+Number of Updates per Buffer | Proportion of a Sketch (%) | Insertions/sec (millions)
+|-|-|-|
+1	|0.0048	|0.004
+250	|1.2048	|0.43
+500	|2.4096	|0.89
+1037	|4.9976	|1.59
+2075	|10	|2.10
+3458	|16.6651	|2.52
+5187	|24.9976	|2.77
+6916	|33.3301	|2.80
+10375	|50	|2.95
+20750	|100	|2.59
+41500	|200	|2.66
+
+#### Memory 'Unlimited' (64 GB)
+Number of Updates per Buffer | Proportion of a Sketch (%) | Insertions/sec (millions)
+|-|-|-|
+1	|0.00481927710843373	|0.13
+250	|1.20481927710843	|3.51
+500	|2.40963855421687	|3.57
+1037	|4.99759036144578	|3.59
+2075	|10	|3.59
+3458	|16.6650602409639	|3.60
+5187	|24.9975903614458	|3.58
+6916	|33.3301204819277	|3.57
+10375	|50	|3.55
+20750	|100	|3.46
+41500	|200	|3.31
+
 ## Experimental Results (SIGMOD submission)
 
 <details>
