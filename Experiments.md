@@ -5,21 +5,21 @@
 
 |Dataset	|RES (GiB)	|SWAP (GiB)	|DISK (GiB)	|TOTAL	|TOTAL w/out DISK
 |-|-|-|-|-|-|
-|Kron13	|0.78	|0	|0.56	|1.34	|0.78
-|Kron15	|6.7	|0	|3.1	|9.8	|6.7
-|Kron16	|10.4	|0	|7.25	|17.65	|10.4
-|Kron17	|15.6	|3.5	|16.89	|35.99	|19.1
-|Kron18	|15.5	|24.3	|39.17	|78.97	|39.8
+|Kron13	|0.74	|0	|0.90	|1.64	|0.74
+|Kron15	|6.20	|0	|4.57	|10.77	|6.2
+|Kron16	|8.90	|0	|10.23	|19.13	|8.9
+|Kron17	|14.8	|0.01	|22.76	|37.57	|14.81
+|Kron18	|15.5	|12.5	|50.44	|78.44	|28
 
 #### GraphZeppelin (Leaf Only; unrestricted)
 
 |Dataset	|RES (GiB)	|SWAP (GiB)|	TOTAL
 |-|-|-|-|
-|Kron13	|0.52	|0	|0.52
+|Kron13	|0.57	|0	|0.57
 |Kron15	|3.2	|0	|3.2
-|Kron16	|7.7	|0	|7.7
-|Kron17	|18.6	|0	|18.6
-|Kron18	|44.1	|0	|44.1
+|Kron16	|7.4	|0	|7.4
+|Kron17	|16.6	|0	|16.6
+|Kron18	|37.1	|0	|37.1
 
 #### Aspen
 
@@ -42,28 +42,28 @@
 
 ### Speed
 
-#### Restricted
+#### Restricted (16 GiB)
 
 ##### GraphZeppelin (Gutter Tree)
 
 |Dataset	|Insertions/sec (millions)	|CC_time (seconds)
 |-|-|-|
-|Kron13	|3.29	|0.11
-|Kron15	|2.76	|0.53
-|Kron16	|2.55	|1.22
-|Kron17	|2.09	|31.7
-|Kron18	|1.63	|537
+|Kron13	|3.51	|0.11
+|Kron15	|3.31	|0.53
+|Kron16	|3.19	|1.24
+|Kron17	|2.85	|2.78
+|Kron18	|1.98	|344.5
 
 
 ##### GraphZeppelin (Leaf Only)
 
 |Dataset	| Insertions/sec (millions) |	CC_time (seconds)
 |-|-|-|
-|Kron13	| 4.51	|0.1
-|Kron15	|3.51	|0.52
-|Kron16	|3.03	|1.21
-|Kron17	|2.67	|48.79
-|Kron18	|1.88	|553
+|Kron13	| 4.40	|0.11
+|Kron15	|4.11	|0.54
+|Kron16	|3.77	|1.21
+|Kron17	|3.49	|15.0
+|Kron18	|2.50	|316.5
 
 
 ##### Aspen
@@ -91,40 +91,40 @@
 
 |Dataset	|Insertions/sec (millions)|	CC_time (seconds)
 |-|-|-|
-|Kron13	|4.51	|0.1
-|Kron15	|3.5	|0.55
-|Kron16	|3.04	|1.21
-|Kron17	|2.72	|2.77
-|Kron18	|2.43	|6.46
+|Kron13	|4.44	|0.11
+|Kron15	|4.11	|0.53
+|Kron16	|3.77	|1.22
+|Kron17	|3.53	|2.74
+|Kron18	|3.41	|6.08
 
 Aspen has 1.6019 million update per second ingestion rate on kron18 unrestricted
 
 ### Parallel Experiment
 |Total Threads| Num_groups  | Group_size  | Insertions/sec (millions) 
 |-------------|-------------|-------------|---------------------------
-| 1           | 1           | 1           | 0.11                      |
-| 4           | 4           | 1           | 0.43                      |
-| 8           | 8           | 1           | 0.85                      |
-| 12          | 12          | 1           | 1.17                      |
-| 16          | 16          | 1           | 1.44                      |
-| 20          | 20          | 1           | 1.69                      |
-| 24          | 24          | 1           | 1.99                      |
-| 28          | 28          | 1           | 2.13                      |
-| 32          | 32          | 1           | 2.27                      |
-| 36          | 36          | 1           | 2.40                      |
-| 40          | 40          | 1           | 2.53                      |
-| 44          | 44          | 1           | 2.67                      |
-| 46          | 46          | 1           | 2.74                      |
+| 1           | 1           | 1           | 0.15                      |
+| 4           | 4           | 1           | 0.58                      |
+| 8           | 8           | 1           | 1.14                      |
+| 12          | 12          | 1           | 1.56                      |
+| 16          | 16          | 1           | 1.92                      |
+| 20          | 20          | 1           | 2.23                      |
+| 24          | 24          | 1           | 2.65                      |
+| 28          | 28          | 1           | 2.81                      |
+| 32          | 32          | 1           | 2.98                      |
+| 36          | 36          | 1           | 3.15                      |
+| 40          | 40          | 1           | 3.31                      |
+| 44          | 44          | 1           | 3.48                      |
+| 46          | 46          | 1           | 3.55                      |
 
 | Num Groups | Group_Size | Insertions/sec (millions) |
 |------------|------------|---------------------------|
-| 40         |   1        | 3.31 |
-| 40         |   1        | 3.31 |
-| 40         |   1        | 3.31 |
-| 20	2	3.21
-| 10	4	3.08
-| 4	10	2.99
-| 2	20	2.29
+| 40         | 1          | 3.31 |
+| 20         | 2          | 3.21 |
+| 10         | 4          | 3.08 |
+| 4          | 10         | 2.99 |
+| 2          | 20         | 2.29 |
+
+
 ### Buffering Experiment
 #### Memory Limited to 8 GB
 Number of Updates per Buffer | Proportion of a Sketch (%) | Insertions/sec (millions)
