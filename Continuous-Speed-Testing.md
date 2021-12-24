@@ -16,16 +16,16 @@ Avg: 29.9221 secs
 ```
 ```
 8GB limit
-Averaging over 14 trials
-0: 33.3745 secs
-1: 33.3157 secs
-2: 33.8597 secs
-3: 33.5706 secs
-4: 33.7663 secs
-5: 33.6837 secs
-6: 33.8741 secs
-7: 33.7215 secs
-8: 33.8506 secs
-9: 33.7133 secs
-Avg: 33.673 secs
+Averaging over 46 trials
+0: 33.3662 secs
+1: 33.3869 secs
+2: 33.8504 secs
+3: 33.5932 secs
+4: 33.7272 secs
+5: 33.7083 secs
+6: 33.7973 secs
+7: 33.6474 secs
+8: 33.789 secs
+9: 33.648 secs
+Avg: 33.6514 secs
 ```
