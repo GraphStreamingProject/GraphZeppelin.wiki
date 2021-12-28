@@ -15,6 +15,20 @@ Averaging over 70 trials
 Avg: 29.9221 secs
 ```
 ```
+Averaging over 100 trials
+0: 33.0179 secs
+1: 31.6275 secs
+2: 32.6898 secs
+3: 31.8545 secs
+4: 32.0076 secs
+5: 31.6019 secs
+6: 31.7544 secs
+7: 31.4171 secs
+8: 32.1686 secs
+9: 31.5286 secs
+Avg: 31.9668 secs
+```
+```
 8GB limit
 Averaging over 46 trials
 0: 33.3662 secs
