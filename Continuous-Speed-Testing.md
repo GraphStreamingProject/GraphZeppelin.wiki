@@ -1,5 +1,24 @@
 Ran on kron17 (nonbinary) stream with 46 groups, group size 1, default standalone buffers behavior.
 ```
+No limit
+Averaging over 40 trials
+0: 0.0403195 secs
+1: 0.0373552 secs
+2: 0.0379587 secs
+3: 0.0376446 secs
+4: 0.0377972 secs
+5: 0.037786 secs
+6: 0.0380764 secs
+7: 0.0383319 secs
+8: 0.0373426 secs
+9: 0.0376959 secs
+Avg: 0.0380308 secs
+
+```
+
+***
+
+```
 No limit:
 Averaging over 70 trials
 0: 29.9408 secs
