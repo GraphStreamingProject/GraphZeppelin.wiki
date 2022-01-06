@@ -2,6 +2,63 @@ Ran on kron17 (nonbinary) stream with 46 groups, group size 1, default standalon
 ```
 No limit
 Averaging over 40 trials
+
+Flush timings
+0: 0.000241344 secs
+1: 0.000241857 secs
+2: 0.000245165 secs
+3: 0.000243858 secs
+4: 0.000243115 secs
+5: 0.000244303 secs
+6: 0.000248313 secs
+7: 0.000245039 secs
+8: 0.000247241 secs
+9: 0.000243707 secs
+Avg: 0.000244394 secs
+
+CC timings
+0: 2.71845 secs
+1: 2.7285 secs
+2: 2.72145 secs
+3: 2.73247 secs
+4: 2.71319 secs
+5: 2.72761 secs
+6: 2.72094 secs
+7: 2.73147 secs
+8: 2.72713 secs
+9: 2.72556 secs
+Avg: 2.72468 secs
+
+CC timings with return
+0: 2.7536 secs
+1: 2.77573 secs
+2: 2.76467 secs
+3: 2.77965 secs
+4: 2.7585 secs
+5: 2.77477 secs
+6: 2.76941 secs
+7: 2.77872 secs
+8: 2.7785 secs
+9: 2.77278 secs
+Avg: 2.77063 secs
+
+Total timings
+0: 126.626 secs
+1: 126.523 secs
+2: 126.679 secs
+3: 126.512 secs
+4: 126.644 secs
+5: 126.538 secs
+6: 126.702 secs
+7: 126.505 secs
+8: 126.669 secs
+9: 126.49 secs
+Avg: 126.589 secs
+```
+***
+```
+No limit
+Averaging over 40 trials
 0: 0.0403195 secs
 1: 0.0373552 secs
 2: 0.0379587 secs
