@@ -3,7 +3,7 @@ Ran on kron17 (nonbinary) stream with 46 groups, group size 1, default standalon
 No limit
 Averaging over 40 trials
 
-Flush timings
+Flush timings [THIS IS WRONG]
 0: 0.000241344 secs
 1: 0.000241857 secs
 2: 0.000245165 secs
