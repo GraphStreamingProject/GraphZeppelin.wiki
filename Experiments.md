@@ -1,5 +1,5 @@
 ## Experimental Results (Final Draft)
-### Sketch speed + size
+## Sketch speed + size
 
 #### Sketch Speed
 This is a comparison between our initial powermod l0 sampling implementation and our current implementation. Both versions of sketching only calculate the checksum value once per column.
@@ -36,6 +36,7 @@ These are vector sketches, not node sketches.
 |      10^11 |           66KiB |            N/A |             16KiB
 |      10^12 |           77KiB |            N/A |             19KiB
 
+## Memory + Speed Experiments
 ### Memory
 
 #### GraphZeppelin (Gutter tree with 16 GB restriction)
@@ -136,7 +137,7 @@ These are vector sketches, not node sketches.
 
 Aspen has 1.6019 million update per second ingestion rate on kron18 unrestricted
 
-### Parallel Experiment
+## Parallel Experiment
 |Total Threads| Num_groups  | Group_size  | Insertions/sec (millions) 
 |-------------|-------------|-------------|---------------------------
 | 1           | 1           | 1           | 0.15                      |
@@ -162,8 +163,8 @@ Aspen has 1.6019 million update per second ingestion rate on kron18 unrestricted
 | 2          | 20         | 2.29 |
 
 
-### Buffering Experiment
-#### Memory Limited to 8 GB
+## Buffering Experiment
+### Memory Limited to 8 GB
 Number of Updates per Buffer | Proportion of a Sketch (%) | Insertions/sec (millions)
 |-|-|-|
 1	|0.0048	|0.004
@@ -178,7 +179,7 @@ Number of Updates per Buffer | Proportion of a Sketch (%) | Insertions/sec (mill
 20750	|100	|2.59
 41500	|200	|2.66
 
-#### Memory 'Unlimited' (64 GB)
+### Memory 'Unlimited' (64 GB)
 Number of Updates per Buffer | Proportion of a Sketch (%) | Insertions/sec (millions)
 |-|-|-|
 1	|0.00481927710843373	|0.13
