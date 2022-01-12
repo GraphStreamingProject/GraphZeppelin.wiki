@@ -1,4 +1,41 @@
 ## Experimental Results (Final Draft)
+### Sketch speed + size
+
+#### Sketch Speed
+This is a comparison between our initial powermod l0 sampling implementation and our current implementation. Both versions of sketching only calculate the checksum value once per column.
+These are vector sketches, not node sketches. (thus lgn x lgn)
+
+|Vector size | AGM 128 bit buckets  | AGM 64 bit buckets   | CubeSketch
+|------------|----------------------|----------------------|-----------------------------
+|       10^3 |   122954 updates/s   |   222380 updates/s   | 3,376,880 updates/s
+|       10^4 |    68181 updates/s   |   123660 updates/s   | 2,956,780 updates/s
+|       10^5 |    31935 updates/s   |    52291 updates/s   | 2,569,240 updates/s
+|       10^6 |    19817 updates/s   |    29202 updates/s   | 2,242,690 updates/s
+|       10^7 |    14198 updates/s   |    20860 updates/s   | 1,936,200 updates/s
+|       10^8 |    11047 updates/s   |    16308 updates/s   | 1,777,670 updates/s
+|       10^9 |     8892 updates/s   |    12988 updates/s   | 1,633,600 updates/s
+|      10^10 |     1346 updates/s   |                N/A   | 1,479,920 updates/s
+|      10^11 |      907 updates/s   |                N/A   | 1,431,060 updates/s
+|      10^12 |      825 updates/s   |                N/A   | 1,354,070 updates/s
+
+#### Sketch Size
+
+This is a comparison between our initial powermod l0 sampling implementation and our current implementation.
+These are vector sketches, not node sketches.
+
+|Vector size | AGM 128 bit     | AGM 64 bit     | CubeSketch
+|------------|-----------------|----------------|------------------
+|       10^3 |            5KiB |           3KiB |              1KiB
+|       10^4 |           10KiB |           5KiB |              2KiB
+|       10^5 |           14KiB |           7KiB |              3KiB
+|       10^6 |           20KiB |          10KiB |              5KiB
+|       10^7 |           28KiB |          14KiB |              7KiB
+|       10^8 |           36KiB |          18KiB |              9KiB
+|       10^9 |           44KiB |          22KiB |             11KiB
+|      10^10 |           56KiB |            N/A |             14KiB
+|      10^11 |           66KiB |            N/A |             16KiB
+|      10^12 |           77KiB |            N/A |             19KiB
+
 ### Memory
 
 #### GraphZeppelin (Gutter tree with 16 GB restriction)
