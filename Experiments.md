@@ -7,16 +7,16 @@ These are vector sketches, not node sketches. (thus lgn x lgn)
 
 |Vector size | AGM 128 bit buckets  | AGM 64 bit buckets   | CubeSketch
 |------------|----------------------|----------------------|-----------------------------
-|       10^3 |  122,954 updates/s   |  222,380 updates/s   | 3,376,880 updates/s
-|       10^4 |   68,181 updates/s   |  123,660 updates/s   | 2,956,780 updates/s
-|       10^5 |   31,935 updates/s   |   52,291 updates/s   | 2,569,240 updates/s
-|       10^6 |   19,817 updates/s   |   29,202 updates/s   | 2,242,690 updates/s
-|       10^7 |   14,198 updates/s   |   20,860 updates/s   | 1,936,200 updates/s
-|       10^8 |   11,047 updates/s   |   16,308 updates/s   | 1,777,670 updates/s
-|       10^9 |    8,892 updates/s   |   12,988 updates/s   | 1,633,600 updates/s
-|      10^10 |    1,346 updates/s   |                N/A   | 1,479,920 updates/s
-|      10^11 |      907 updates/s   |                N/A   | 1,431,060 updates/s
-|      10^12 |      825 updates/s   |                N/A   | 1,354,070 updates/s
+|       10^3 |  119,892 updates/s   |  222,555 updates/s   | 5,765,390 updates/s
+|       10^4 |   66,286 updates/s   |  124,119 updates/s   | 4,148,600 updates/s
+|       10^5 |   31,407 updates/s   |   54,750 updates/s   | 3,449,500 updates/s
+|       10^6 |   18,907 updates/s   |   29,288 updates/s   | 2,979,970 updates/s
+|       10^7 |   13,463 updates/s   |   20,898 updates/s   | 2,522,620 updates/s
+|       10^8 |   10,517 updates/s   |   16,345 updates/s   | 2,246,770 updates/s
+|       10^9 |    8,475 updates/s   |   13,142 updates/s   | 2,043,280 updates/s
+|      10^10 |    1,352 updates/s   |                N/A   | 1,814,760 updates/s
+|      10^11 |      918 updates/s   |                N/A   | 1,681,200 updates/s
+|      10^12 |      833 updates/s   |                N/A   | 1,547,520 updates/s
 
 #### Sketch Size
 
