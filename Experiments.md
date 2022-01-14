@@ -25,16 +25,16 @@ These are vector sketches, not node sketches.
 
 |Vector size | AGM 128 bit     | AGM 64 bit     | CubeSketch
 |------------|-----------------|----------------|------------------
-|       10^3 |            5KiB |           3KiB |              1KiB
-|       10^4 |           10KiB |           5KiB |              2KiB
-|       10^5 |           14KiB |           7KiB |              3KiB
-|       10^6 |           20KiB |          10KiB |              5KiB
-|       10^7 |           28KiB |          14KiB |              7KiB
-|       10^8 |           36KiB |          18KiB |              9KiB
-|       10^9 |           44KiB |          22KiB |             11KiB
-|      10^10 |           56KiB |            N/A |             14KiB
-|      10^11 |           66KiB |            N/A |             16KiB
-|      10^12 |           77KiB |            N/A |             19KiB
+|       10^3 |          5,360B |         2,696B |            1,243B
+|       10^4 |         10,160B |         5,096B |            2,395B
+|       10^5 |         14,768B |         7,400B |            3,511B
+|       10^6 |         20,240B |        10,136B |            4,843B
+|       10^7 |         28,880B |        14,456B |            6,955B
+|       10^8 |         36,368B |        18,200B |            8,791B
+|       10^9 |         44,720B |        22,376B |           10,843B
+|      10^10 |         57,200B |            N/A |           13,915B
+|      10^11 |         67,568B |            N/A |           16,471B
+|      10^12 |         78,800B |            N/A |           19,243B
 
 ## Memory + Speed Experiments
 ### Memory
