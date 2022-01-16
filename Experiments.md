@@ -1,4 +1,33 @@
 ## Experimental Results (Final Draft)
+
+## Continuous Query Timing
+
+| Stream ingestion  | Terrace (sec) | Aspen (sec) |
+|-|-|-|
+| 10%  | 0.723748 | 0.294496 |
+| 20%  | 1.32206  | 0.518603 |
+| 30%  | 2.00126  | 0.735033 |
+| 40%  | 2.54583  | 0.929199 |
+| 50%  | 3.0512   | 1.13409  |
+| 60%  | 2.59427  | 1.35275  |
+| 70%  | 2.985    | 1.53211  |
+| 80%  | 3.34039  | 1.79285  |
+| 90%  | N/A      | 1.94658  |
+| 100% | N/A      | 2.12543  |
+
+Note: Terrace crashes 83% of the way through the kron17 stream.
+
+
+
+
+
+
+
+
+
+
+
+
 ## Sketch speed + size
 
 #### Sketch Speed
