@@ -1,5 +1,6 @@
 Ran on kron17 (nonbinary) stream with 46 groups, group size 1, default standalone buffers behavior.
-### Results for small portions of Kron17. Ran on 1-10/20000 of the stream. All CC attempts take between 7 and 8 rounds.
+### Results for small portions of Kron17
+Ran on 1-10/20000 of the stream. All CC attempts take between 7 and 8 rounds.
 ```
 Flush timings
 0: 0.51805 secs
