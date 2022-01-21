@@ -1,4 +1,66 @@
 Ran on kron17 (nonbinary) stream with 46 groups, group size 1, default standalone buffers behavior.
+### Timings for Kron17
+#### No limit, standalone buffers
+```
+Averaging over 10 trials
+Flush timings
+0: 122.017 secs
+1: 122.211 secs
+2: 122.254 secs
+3: 122.303 secs
+4: 122.309 secs
+5: 122.252 secs
+6: 122.278 secs
+7: 122.313 secs
+8: 122.263 secs
+9: 122.266 secs
+Avg: 122.247 secs
+CC timings
+0: 2.72022 secs
+1: 2.73383 secs
+2: 2.74119 secs
+3: 2.73515 secs
+4: 2.73871 secs
+5: 2.72108 secs
+6: 2.72492 secs
+7: 2.73394 secs
+8: 2.7315 secs
+9: 2.72432 secs
+Avg: 2.73049 secs
+CC timings with return
+0: 2.76417 secs
+1: 2.77416 secs
+2: 2.78541 secs
+3: 2.77807 secs
+4: 2.78299 secs
+5: 2.76643 secs
+6: 2.76921 secs
+7: 2.78191 secs
+8: 2.7756 secs
+9: 2.77283 secs
+Avg: 2.77508 secs
+Total timings
+0: 126.431 secs
+1: 126.735 secs
+2: 126.706 secs
+3: 126.831 secs
+4: 126.76 secs
+5: 126.761 secs
+6: 126.701 secs
+7: 126.847 secs
+8: 126.7 secs
+9: 126.784 secs
+Avg: 126.726 secs
+```
+#### No limit, gutter tree
+Coming Soon
+
+#### 16GB limit, standalone buffers
+Coming Soon
+
+#### 16GB limit, gutter tree
+Coming Soon
+
 ### Results for small portions of Kron17
 Ran on 1-10/20000 of the stream. All CC attempts take between 7 and 8 rounds.
 ```
