@@ -53,7 +53,57 @@ Total timings
 Avg: 126.726 secs
 ```
 #### No limit, gutter tree
-Coming Soon
+```
+Averaging over 10 trials
+Flush timings
+0: 48.0838 secs
+1: 48.0353 secs
+2: 48.1113 secs
+3: 48.1384 secs
+4: 48.0964 secs
+5: 47.98 secs
+6: 48.0489 secs
+7: 47.9988 secs
+8: 48.0078 secs
+9: 47.9512 secs
+Avg: 48.0452 secs
+CC timings
+0: 2.75119 secs
+1: 2.74627 secs
+2: 2.7294 secs
+3: 2.74212 secs
+4: 2.7498 secs
+5: 2.73276 secs
+6: 2.74474 secs
+7: 2.7414 secs
+8: 2.75547 secs
+9: 2.7351 secs
+Avg: 2.74282 secs
+CC timings with return
+0: 2.79428 secs
+1: 2.79493 secs
+2: 2.77242 secs
+3: 2.78866 secs
+4: 2.79301 secs
+5: 2.78093 secs
+6: 2.78812 secs
+7: 2.78192 secs
+8: 2.79887 secs
+9: 2.78328 secs
+Avg: 2.78764 secs
+Total timings
+0: 52.6179 secs
+1: 52.5023 secs
+2: 52.657 secs
+3: 52.5901 secs
+4: 52.6237 secs
+5: 52.4212 secs
+6: 52.5721 secs
+7: 52.4346 secs
+8: 52.5479 secs
+9: 52.3977 secs
+Avg: 52.5365 secs
+```
 
 #### 16GB limit, standalone buffers
 Coming Soon
