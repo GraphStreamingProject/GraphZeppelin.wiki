@@ -109,7 +109,57 @@ Avg: 52.5365 secs
 Coming Soon
 
 #### 16GB limit, gutter tree
-Coming Soon
+```
+Averaging over 10 trials
+Flush timings
+0: 441.439 secs
+1: 412.718 secs
+2: 416.977 secs
+3: 443.594 secs
+4: 411.939 secs
+5: 418.677 secs
+6: 436.772 secs
+7: 465.221 secs
+8: 438.438 secs
+9: 444.795 secs
+Avg: 433.057 secs
+CC timings
+0: 95.2318 secs
+1: 106.544 secs
+2: 100.55 secs
+3: 106.729 secs
+4: 102.042 secs
+5: 108.541 secs
+6: 104.476 secs
+7: 106.659 secs
+8: 101.616 secs
+9: 106.782 secs
+Avg: 103.917 secs
+CC timings with return
+0: 102.472 secs
+1: 108.119 secs
+2: 110.1 secs
+3: 108.599 secs
+4: 111.705 secs
+5: 110.57 secs
+6: 114.222 secs
+7: 108.518 secs
+8: 110.99 secs
+9: 108.866 secs
+Avg: 109.416 secs
+Total timings
+0: 703.21 secs
+1: 659.727 secs
+2: 678.468 secs
+3: 695.037 secs
+4: 674.59 secs
+5: 672.854 secs
+6: 699.09 secs
+7: 715.749 secs
+8: 697.315 secs
+9: 695.592 secs
+Avg: 689.163 secs
+```
 
 ### Results for small portions of Kron17
 Ran on 1-10/20000 of the stream. All CC attempts take between 7 and 8 rounds.
