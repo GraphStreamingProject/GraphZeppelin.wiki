@@ -1,6 +1,8 @@
 ## Experimental Results (Final Draft)
 
-## Continuous Query Timing (No Memory Limit)
+## Continuous Query Timing
+stream used: kron17
+### No Memory Limit
 
 | Stream ingestion  | Terrace (sec) | Aspen (sec) | GZ, buffer=100 (flush, cc = total) |
 |-|-|-|-|
@@ -17,16 +19,19 @@
 
 Note: Terrace crashes 83% of the way through the kron17 stream.
 
-
-
-
-
-
-
-
-
-
-
+### 8GB Limit
+| Stream ingestion  | Terrace (sec) | Aspen (sec) | GZ, buffer=standard (flush, cc = total) |
+|-|-|-|-|
+| 10%  | - | - |  |
+| 20%  | - | - |  |
+| 30%  | - | - |  |
+| 40%  | - | - |  |
+| 50%  | - | - |  |
+| 60%  | - | - |  |
+| 70%  | - | - |  |
+| 80%  | - | - |  |
+| 90%  | - | - |  |
+| 100% | - | - |  |
 
 ## Sketch speed + size
 
