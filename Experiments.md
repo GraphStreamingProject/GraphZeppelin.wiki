@@ -35,7 +35,7 @@ Note: Terrace crashes 83% of the way through the kron17 stream.
 | 90%  | - | 94.62 | 15.675, 43.013, 2.723 = 61.41 |
 | 100% | - | 142.3 | 15.674, 42.867, 2.751 = 61.29 |
 
-Aspen had an insertion rate of 91,670 per second
+Aspen had an insertion rate of 91,670 per second  
 GraphZeppelin had an insertion rate of 4,220,960 per second
 
 ## Sketch speed + size
