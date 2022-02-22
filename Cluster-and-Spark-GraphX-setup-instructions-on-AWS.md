@@ -20,3 +20,14 @@ see https://www.oreilly.com/content/how-do-i-connect-to-my-amazon-elastic-mapred
   * Edit inbound rules
   * Add rules -> SSH -> My Ip -> Save
 
+
+* Similarly, the Core nodes should allow SSH from the master's security group. This is also set, but similar instructions apply.
+
+* scp the .pem key file into the master node
+
+* ensure the ssh agent is running. `eval ssh-agent`
+
+* chmod 400 'key file name'
+
+* ssh-add 'key file name'
+
