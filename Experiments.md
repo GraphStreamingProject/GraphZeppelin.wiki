@@ -176,11 +176,13 @@ These are vector sketches, not node sketches.
 ##### GraphZeppelin (Leaf Only)
 |Dataset|Insertions/sec (millions)|CC_time (seconds)
 |-|-|-|
-|Kron13	|5.85	|0.02
-|Kron15	|5.21	|0.07
-|Kron16	|4.81	|0.19
-|Kron17	|	|
-|Kron18	|	|
+|Kron13	|5.36	|0.02
+|Kron15	|4.98	|0.07
+|Kron16	|4.70	|0.19
+|Kron17	|4.41	|0.29
+|Kron18	|4.27	|0.59
+NOTE: This table of results is from after the submission and includes some optimizations that are not included with the other results. They indicate the performance of the main branch of the GraphStreamingCC system as of 02/28/2022 using a `queue_factor` of -2.
+
 
 Aspen has 1.6019 million update per second ingestion rate on kron18 unrestricted
 
