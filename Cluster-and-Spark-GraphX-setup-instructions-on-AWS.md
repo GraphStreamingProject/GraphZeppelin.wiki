@@ -28,7 +28,7 @@ see https://www.oreilly.com/content/how-do-i-connect-to-my-amazon-elastic-mapred
 
 * scp the .pem key file into the master node. You'll need to use the .ppk file as when sshing in.
 
-* ensure the ssh agent is running. `eval ssh-agent`
+* ensure the ssh agent is running. ``eval `ssh-agent` ``
 
 * `chmod 400 'key file name'`
 
