@@ -52,38 +52,38 @@ see https://www.oreilly.com/content/how-do-i-connect-to-my-amazon-elastic-mapred
 
 ## Installing Spark and GraphX on the cluster
 
-graphx instructions:
+graphx instructions:  
 
-Make sure the master node has the key pair that enables it to connect to all of the workers:
-scp -i EMR.pem EMR.pem hadoop@{remote_hostname}:/home/hadoop/EMR.pem
+Make sure the master node has the key pair that enables it to connect to all of the workers:  
+scp -i EMR.pem EMR.pem hadoop@{remote_hostname}:/home/hadoop/EMR.pem  
 
-Within the master node:
-eval 'ssh-agent'
-ssh-add ~/EMR.pem
+Within the master node:  
+eval 'ssh-agent'  
+ssh-add ~/EMR.pem  
 
-Install ansible:
-sudo amazon-linux-extras install ansible2
-sudo yum install ansible
+Install ansible:  
+sudo amazon-linux-extras install ansible2  
+sudo yum install ansible  
 
-Download Spark on master node:
-wget https://dlcdn.apache.org/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz
+Download Spark on master node:  
+wget https://dlcdn.apache.org/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz  
 
-Unzip on master:
-tar -xvzf spark-3.2.1-bin-hadoop3.2.tgz
+Unzip on master:  
+tar -xvzf spark-3.2.1-bin-hadoop3.2.tgz  
+ 
+Run Spark daemon on master:  
+./spark-3.2.1-bin-hadoop3.2/sbin/start-master.sh  
 
-Run Spark daemon on master:
-./spark-3.2.1-bin-hadoop3.2/sbin/start-master.sh
+Run the following command to get the master daemon's info (what you want looks like this: spark//ip-172-31-94-126.ec2.internal:7077):  
+cat ./spark-3.2.1-bin-hadoop3.2/logs/*.out  
 
-Run the following command to get the master daemon's info (what you want looks like this: spark//ip-172-31-94-126.ec2.internal:7077):
-cat ./spark-3.2.1-bin-hadoop3.2/logs/*.out
+Install git on master if it isn't already installed:  
+sudo yum install git  
 
-Install git on master if it isn't already installed:
-sudo yum install git
-
-Clone the repo that has the required ansible/Spark scripts:
-git clone git@github.com:GraphStreamingProject/DistributedStreamingCC.git
-cd DistributedStreamingCC
-git checkout ansible_stuff
+Clone the repo that has the required ansible/Spark scripts:  
+git clone git@github.com:GraphStreamingProject/DistributedStreamingCC.git  
+cd DistributedStreamingCC  
+git checkout ansible_stuff  
 
 Create an inventory.ini file to be used by ansible. The AWS cluster settings should be used to determine the private IP of the workers.
 
