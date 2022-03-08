@@ -66,7 +66,7 @@ sudo amazon-linux-extras install ansible2
 sudo yum install ansible  
 
 Download Spark on master node:  
-wget https://dlcdn.apache.org/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz -O ~  
+wget https://dlcdn.apache.org/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz -P ~  
 
 Unzip on master:  
 tar -xvzf spark-3.2.1-bin-hadoop3.2.tgz  
@@ -117,14 +117,14 @@ Run the following on the master:
 Debian:
 scalaVer="2.12.8"  
 sudo yum remove scala-library scala  
-wget www.scala-lang.org/files/archive/scala-"$scalaVer".deb -O ~  
+wget www.scala-lang.org/files/archive/scala-"$scalaVer".deb -P ~  
 dpkg -i scala-"$scalaVer".deb    
 apt-get update    
 apt-get install scala    
 
 RedHat:
 scalaVer="2.12.8"  
-wget https://downloads.lightbend.com/scala/2.12.8/scala-"$scalaVer".rpm -O ~    
+wget https://downloads.lightbend.com/scala/2.12.8/scala-"$scalaVer".rpm -P ~    
 sudo rpm -i scala-"$scalaVer".rpm    
 
 After doing the above, verify that the correct Scala version has been installed with:  
@@ -139,8 +139,8 @@ Now to install GraphFrames. Go to this site
 (https://spark-packages.org/package/graphframes/graphframes) and download the correct zip and jar based on your Spark/Scala versions.
 
 For Spark 3.2 and Scala 2.12:  
-wget https://github.com/graphframes/graphframes/archive/1cd7abb0f424fd76d76ea07438e6486f44fbb440.zip  
-wget https://repos.spark-packages.org/graphframes/graphframes/0.8.2-spark3.2-s_2.12/graphframes-0.8.2-spark3.2-s_2.12.jar  
+wget https://github.com/graphframes/graphframes/archive/1cd7abb0f424fd76d76ea07438e6486f44fbb440.zip -P ~
+wget https://repos.spark-packages.org/graphframes/graphframes/0.8.2-spark3.2-s_2.12/graphframes-0.8.2-spark3.2-s_2.12.jar -P ~
 
 Move the jar to the Spark jars directory:  
 cp graphframes-0.8.2-spark3.2-s_2.12.jar ~/spark-3.2.1-bin-hadoop3.2/jars/  
