@@ -66,7 +66,7 @@ sudo amazon-linux-extras install ansible2
 sudo yum install ansible  
 
 Download Spark on master node:  
-wget https://dlcdn.apache.org/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz  
+wget https://dlcdn.apache.org/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz -O ~  
 
 Unzip on master:  
 tar -xvzf spark-3.2.1-bin-hadoop3.2.tgz  
@@ -115,17 +115,17 @@ The next step is to install the correct scala version of the master. The version
 Run the following on the master:  
 
 Debian:
-scalaVer="2.12.8"
+scalaVer="2.12.8"  
 sudo yum remove scala-library scala  
-wget www.scala-lang.org/files/archive/scala-"$scalaVer".deb  
-dpkg -i scala-"$scalaVer".deb  
-apt-get update  
-apt-get install scala  
+wget www.scala-lang.org/files/archive/scala-"$scalaVer".deb -O ~  
+dpkg -i scala-"$scalaVer".deb    
+apt-get update    
+apt-get install scala    
 
 RedHat:
-scalaVer="2.12.8"
-wget https://downloads.lightbend.com/scala/2.12.8/scala-"$scalaVer".rpm  
-sudo rpm -i scala-"$scalaVer".rpm  
+scalaVer="2.12.8"  
+wget https://downloads.lightbend.com/scala/2.12.8/scala-"$scalaVer".rpm -O ~    
+sudo rpm -i scala-"$scalaVer".rpm    
 
 After doing the above, verify that the correct Scala version has been installed with:  
 scala -version  
