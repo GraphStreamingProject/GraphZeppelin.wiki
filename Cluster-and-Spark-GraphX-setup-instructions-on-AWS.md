@@ -87,6 +87,8 @@ git checkout ansible_stuff
 
 Create an inventory.ini file to be used by ansible. The AWS cluster settings should be used to determine the private IP of the workers.
 
+Modify spark.yaml so it contains the correct addresses for the Spark daemon.
+
 Run spark.yaml on the master:   
 ansible-playbook -i inventory.ini spark.yaml  
 
