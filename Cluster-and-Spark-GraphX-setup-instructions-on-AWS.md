@@ -58,7 +58,7 @@ Make sure the master node has the key pair that enables it to connect to all of 
 scp -i EMR.pem EMR.pem hadoop@{remote_hostname}:/home/hadoop/EMR.pem  
 
 Within the master node:  
-eval 'ssh-agent'  
+eval $(ssh-agent)
 ssh-add ~/EMR.pem  
 
 Install ansible:  
