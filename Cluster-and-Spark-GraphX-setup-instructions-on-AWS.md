@@ -72,10 +72,10 @@ Unzip on master:
 tar -xvzf spark-3.2.1-bin-hadoop3.2.tgz  
  
 Run Spark daemon on master:  
-./spark-3.2.1-bin-hadoop3.2/sbin/start-master.sh  
+~/spark-3.2.1-bin-hadoop3.2/sbin/start-master.sh  
 
 Run the following command to get the master daemon's info (what you want looks like this: spark//ip-172-31-94-126.ec2.internal:7077):  
-cat ./spark-3.2.1-bin-hadoop3.2/logs/*.out  
+cat ~/spark-3.2.1-bin-hadoop3.2/logs/*.out  
 
 Install git on master if it isn't already installed:  
 sudo yum install git  
