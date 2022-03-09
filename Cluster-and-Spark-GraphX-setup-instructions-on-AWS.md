@@ -62,7 +62,7 @@ eval $(ssh-agent)
 ssh-add ~/EMR.pem  
 
 Install ansible:  
-sudo amazon-linux-extras install ansible2  
+sudo amazon-linux-extras -y install ansible2  
 sudo yum -y install  ansible  
 
 Download Spark on master node:  
@@ -119,18 +119,18 @@ The next step is to install the correct scala version of the master. The version
 
 Run the following on the master:  
 
-Debian:
-scalaVer="2.12.8"  
+Debian:  
+scalaVer="2.12.8"    
 sudo yum remove scala-library scala  
 wget www.scala-lang.org/files/archive/scala-"$scalaVer".deb -P ~    
 dpkg -i scala-"$scalaVer".deb    
 apt-get update    
 apt-get install scala    
 
-RedHat:
+RedHat:  
 scalaVer="2.12.8"  
 wget https://downloads.lightbend.com/scala/2.12.8/scala-"$scalaVer".rpm -P ~      
-sudo rpm -i scala-"$scalaVer".rpm    
+sudo rpm -i ~/scala-"$scalaVer".rpm    
 
 After doing the above, verify that the correct Scala version has been installed with:  
 scala -version  
