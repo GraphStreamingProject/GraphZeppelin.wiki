@@ -174,4 +174,23 @@ This program will run GraphFrames BFS using the entire cluster. You will need to
 If necessary, you may need to downgrade the Java version on all nodes from 11 to 8. Skip this step, but if things don't work, then come back to it:
 java.yaml does this.
 =========================
+Setting up NFS on master:
+
+Install NFS:  
+sudo yum -y install nfs-utils  
+
+Create NFS root:  
+sudo mkdir /mnt/cloud  
+
+Give permissions:  
+sudo chown hadoop:hadoop /mnt/cloud  
+sudo chmod 777 /mnt/cloud  
+
+Add this line to /etc/exports:  
+/mnt/cloud *(rw,sync,no_root_squash,no_subtree_check)  
+
+Then run these two commands:  
+sudo exportfs -a #making the file share available  
+sudo systemctl restart nfs-kernel-server #restarting the NFS kernel  
+
 
