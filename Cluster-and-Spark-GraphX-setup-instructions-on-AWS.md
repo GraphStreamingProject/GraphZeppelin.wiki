@@ -63,7 +63,7 @@ ssh-add ~/EMR.pem
 
 Install ansible:  
 sudo amazon-linux-extras install ansible2  
-sudo yum install ansible  
+sudo yum -y install  ansible  
 
 Download Spark on master node:  
 wget https://dlcdn.apache.org/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz -P ~    
@@ -78,7 +78,7 @@ Run the following command to get the master daemon's info (what you want looks l
 cat ~/spark-3.2.1-bin-hadoop3.2/logs/*.out  
 
 Install git on master if it isn't already installed:  
-sudo yum install git  
+sudo yum install -y git  
 
 Clone the repo that has the required ansible/Spark scripts:    
 git clone git@github.com:GraphStreamingProject/DistributedStreamingCC.git    
