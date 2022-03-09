@@ -89,6 +89,9 @@ Create an inventory.ini file to be used by ansible. The AWS cluster settings sho
 
 Modify spark.yaml so it contains the correct addresses for the Spark daemon.
 
+Disable host key checking:  
+export ANSIBLE_HOST_KEY_CHECKING=False
+
 Run spark.yaml on the master:   
 ansible-playbook -i inventory.ini spark.yaml  
 
