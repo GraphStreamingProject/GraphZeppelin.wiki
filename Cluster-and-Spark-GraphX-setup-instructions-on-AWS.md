@@ -148,7 +148,7 @@ wget https://github.com/graphframes/graphframes/archive/1cd7abb0f424fd76d76ea074
 wget https://repos.spark-packages.org/graphframes/graphframes/0.8.2-spark3.2-s_2.12/graphframes-0.8.2-spark3.2-s_2.12.jar -P ~  
 
 Move the jar to the Spark jars directory:  
-cp graphframes-0.8.2-spark3.2-s_2.12.jar ~/spark-3.2.1-bin-hadoop3.2/jars/  
+cp ~/graphframes-0.8.2-spark3.2-s_2.12.jar ~/spark-3.2.1-bin-hadoop3.2/jars/  
 
 Run graphx.yaml:  
 ansible-playbook -i inventory.ini graphx.yaml  
