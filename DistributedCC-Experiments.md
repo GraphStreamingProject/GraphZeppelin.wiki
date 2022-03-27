@@ -22,7 +22,7 @@ sudo amazon-linux-extras install -y epel
 sudo yum install -y iperf
 ```
 #### Results
-`iperf -s` on worker nodes. Then `iperf -c <worker_addr>` on the main node.
+`iperf -s` on worker nodes. Then `iperf -c <worker_addr>` on the main node.  
 Using default iperf tcp options, network bandwidth of 9.03-9.09 Gibabits/s from main to worker.
 
 ### DistributedStreamingCC: Kron16, cold file cache, WorkerCluster::num_batches=512
