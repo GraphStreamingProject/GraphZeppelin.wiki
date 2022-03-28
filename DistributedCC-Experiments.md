@@ -69,7 +69,7 @@ Ran ICMP ping request to each worker to measure RTT. Sent 5 packets to each work
 ### Throughput
 Using default tcp options
 
-| Workload       | EC2 Throughput (Gbits/sec)   | EC2 Throughput (Gbits/sec)   |
+| Workload       | EC2 Throughput (Gbits/sec)   | EMR Throughput (Gbits/sec)   |
 |----------------|------------------------------|------------------------------|
 | Point to Point | 9.03-9.09                    | 4.97                         |
 | One to Many(3) | 12.39 (4.03, 4.23, 4.13)     | 11.94 (4.00, 3.99, 3.95)     |
