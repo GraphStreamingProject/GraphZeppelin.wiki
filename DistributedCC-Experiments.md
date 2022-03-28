@@ -1,8 +1,8 @@
 # DistributedStreamingCC Results : March 26th
 
 ## Cluster Stats:
-4 c6i.4xlarge EC2 instances all in the same cluster placement group. Each instance has:
-* 16 Xeon Platinum CPUs
+* 4 c6i.4xlarge EC2 instances all in the same cluster placement group
+* 16 Xeon Platinum
 * 32 GiB of RAM
 
 ## EBS (Disk) Stats:
@@ -42,7 +42,7 @@ pre-populating has less affect than it might have otherwise because we can't fit
 # Networking Performance
 
 ## Tools Used
-* ping to measure round trip latency
+* ping to measure round trip time (RTT)
 * iperf to measure network throughput  
 To install iperf:
 ```
@@ -50,17 +50,46 @@ sudo amazon-linux-extras install -y epel
 sudo yum install -y iperf
 ```
 
-## EC2 c6i.4xlarge
-All instances within a cluster placement group 
+## Cluster Setups Compared
 
-#### Latency
-Round trip latency measured between 0.096 ms and 0.157 ms
+#### 1. EC2 c6i.4xlarge  
+All instances within a cluster placement group.  
+These instances have 16 cores, 32 GiB of RAM, and network bandwith of 12.5 Gbits/s
 
-#### Throughput
+#### 2. EMR c6g.8xlarge
+These instances have 32 cores, 64 GiB of RAM, and network bandwidth of 12 Gbits/s
+
+### Latency
+Ran ICMP ping request to each worker to measure RTT. Sent 5 packets to each worker and report minimum and maximum latency here.
+
+| EC2 RTT      | EMR RTT      |
+|--------------|--------------|
+| .096-.157 ms | .129-.158 ms |
+
+### Throughput
 Using default tcp options
 
-| Workload       | Throughput (Gbits/sec)   |
-|----------------|--------------------------|
-| Point to Point | 9.03-9.09                |
-| One to Many(3) | 12.39 (4.03, 4.23, 4.13) |
-| Many(3) to One | 12.38 (3.03, 6.36, 2.99) |
+| Workload       | EC2 Throughput (Gbits/sec)   | EC2 Throughput (Gbits/sec)   |
+|----------------|------------------------------|------------------------------|
+| Point to Point | 9.03-9.09                    | 4.97                         |
+| One to Many(3) | 12.39 (4.03, 4.23, 4.13)     | 11.94 (4.00, 3.99, 3.95)     |
+| Many(3) to One | 12.38 (3.03, 6.36, 2.99)     | 11.94 (4.04, 3.98, 3.92)     |
+
+#### Some differences in iperf output
+On EC2 the tcp window is 128 KB whereas on EMR it varies between 426 KB when a server and 1.43-1.87 MB. This could be a consequence of some of the distributed computing optimizations applied to EMR.
+
+Maximum achievable bandwidth = TCP window size / latency in seconds = Throughput in bits/s  
+128 KB / 0.00013 = 7.88 Gbits/sec
+
+# More about EMR Performance
+
+With this cluster of 4 c6g.8xlarge instances. Each instance having 32 cores and 64 GiB of RAM.
+
+Kron16 performance with 48 workers
+
+| Kron16 dataset        | cold cache | pre-pop  |
+|-----------------------|------------|----------|
+| ingestion (million/s) | 3.672      | 3.566    |
+| CC algorithm time (s) | 0.098      | 0.098    |
+
+Performance seems to be bottlenecking on the main node at least for pre-pop. Lots of workers waiting on work queue. This makes sense as our benchmarks indicate that these instance types don't push data through the StandAloneGutters very fast.
