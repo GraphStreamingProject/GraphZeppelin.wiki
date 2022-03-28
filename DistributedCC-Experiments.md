@@ -81,6 +81,29 @@ On EC2 the tcp window is 128 KB whereas on EMR it varies between 426 KB when a s
 Maximum achievable bandwidth = TCP window size / latency in seconds = Throughput in bits/s  
 128 KB / 0.00013 = 7.88 Gbits/sec
 
+## Octopus Setup
+
+### Cluster
+Octopus main: c6i.12xlarge, 48 Xeon Platinum, 96 GiB of RAM, 18.75 Gbits/s  
+Octopus Workers: c5a.4xlarge, 16 CPUs, 32 GiB of RAM, up to 10 Gbits/s
+
+### Latency
+Ran ICMP ping request to each worker to measure RTT. Sent 5 packets to each worker and report minimum and maximum latency here.
+
+Min = 0.115, 0.103, 0.124, 0.094, 0.196, 0.117  
+Max = 0.194, 0.199, 0.246, 0.249, 0.133, 0.228
+
+Overall: 0.094 - 0.249 ms
+
+### Throughput
+Using default tcp options
+
+| Workload       | EC2 Throughput (Gbits/sec)   |
+|----------------|------------------------------|
+| Point to Point | 9.37-9.38                    |
+| One to Many(6) | 18.6 (2.37, 2.38, 2.35, 4.67, 2.09, 4.74) |
+| Many(6) to One | 18.6 (1.23, 3.77, 3.78, 3.49, 3.85, 2.48) |
+
 # More about EMR Performance
 
 With this cluster of 4 c6g.8xlarge instances. Each instance having 32 cores and 64 GiB of RAM.
