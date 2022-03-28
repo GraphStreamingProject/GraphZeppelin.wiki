@@ -85,7 +85,9 @@ Maximum achievable bandwidth = TCP window size / latency in seconds = Throughput
 
 ### Cluster
 Octopus main: c6i.12xlarge, 48 Xeon Platinum, 96 GiB of RAM, 18.75 Gbits/s  
-Octopus Workers: c5a.4xlarge, 16 CPUs, 32 GiB of RAM, up to 10 Gbits/s
+Octopus Workers: c5a.4xlarge, 16 AMD EPYC 7R32, 32 GiB of RAM, up to 10 Gbits/s
+
+NOTE: These workers are probably still too beefy. We should also try lower-end cpus.
 
 ### Latency
 Ran ICMP ping request to each worker to measure RTT. Sent 5 packets to each worker and report minimum and maximum latency here.
