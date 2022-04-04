@@ -1,3 +1,47 @@
+# DistributedStreamingCC Results : April 4th
+
+## Cluster Stats:
+* Octopus Main: 1 c5n.9xlarge
+  * 36 Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz
+  * 92 GiB of RAM
+  * Network Bandwidth: 50 Gbits/s
+* Octopus Workers: 22 c5.4xlarge
+  * 16 Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz
+  * 32 GiB of RAM
+  * Network Bandwidth: up to 10 Gbits/s
+
+## EBS (Disk) Stats:
+* 80 GiB general purpose2 SSD rated at 240 IOPS
+* Reads about 15 million graph updates/s from binary graph streams
+
+## Kron17 results
+20 inserter threads, preloading the file
+| Worker Processes | Worker Machines | Ins/sec (millions) |  Marginal Rate Increase |
+|-|-|-|-|
+| 16   | 1   |  1.7323  | N/A    |
+| 32   | 2   |  3.5519  | 1.8196 |
+| 48   | 3   |  5.3600  | 1.8081 |
+| 64   | 4   |  7.1553  | 1.7953 |
+| 80   | 5   |  8.9378  | 1.7825 |
+| 96   | 6   |  10.675  | 1.7372 |
+| 112  | 7   |  12.586  | 1.911  |
+| 128  | 8   |  14.193  | 1.607  |
+| 144  | 9   |  15.926  | 1.733  |
+| 160  | 10  |  17.642  | 1.716  |
+| 176  | 11  |  19.347  | 1.705  |
+| 192  | 12  |  21.133  | 1.786  |
+| 208  | 13  |  22.810  | 1.677  |
+| 224  | 14  |  24.462  | 1.652  |
+| 240  | 15  |  26.093  | 1.631  |
+| 256  | 16  |  27.728  | 1.635  |
+| 272  | 17  |  29.351  | 1.623  |
+| 288  | 18  |  30.964  | 1.613  |
+| 304  | 19  |  32.543  | 1.579  |
+| 320  | 20  |  34.148  | 1.605  |
+| 336  | 21  |  35.573  | 1.425  |
+| 352  | 22  |  37.071  | 1.498  |
+
+
 # DistributedStreamingCC Results : March 26th
 
 ## Cluster Stats:
