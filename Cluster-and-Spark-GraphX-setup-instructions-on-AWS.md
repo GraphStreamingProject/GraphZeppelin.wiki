@@ -156,7 +156,8 @@ ansible-playbook -i inventory.ini graphx.yaml
 Decompile the jar:  
 jar xf ~/graphframes-0.8.2-spark3.2-s_2.12.jar  
 sudo cp -r ~/graphframes /usr/lib/python3.7/site-packages/  
-pip install numpy  
+pip install numpy
+pip3 install numpy
 
 ================================
 Running the first toy program:  
