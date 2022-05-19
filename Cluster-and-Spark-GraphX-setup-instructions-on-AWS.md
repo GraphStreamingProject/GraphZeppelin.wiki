@@ -10,6 +10,8 @@ Navigate to EMR
 
 * Select instance types. For now, m5.xlarge.
 
+* EDIT: Under Hardware configuration, deselect "auto-termination"
+
 * Choose EC2 key pair EMR (real)
 
 * Launch the cluster
@@ -28,7 +30,7 @@ see https://www.oreilly.com/content/how-do-i-connect-to-my-amazon-elastic-mapred
 
 * scp the .pem key file into the master node. You'll need to use the .ppk file as when sshing in.
 
-* ensure the ssh agent is running. ``eval `ssh-agent` ``
+* ensure the ssh agent is running. ``eval `ssh-agent` `` EDIT: this is wrong if we want it to work in the background. we should be using `eval "$(ssh-agent -s)"`
 
 * `chmod 400 'key file name'`
 
@@ -36,13 +38,13 @@ see https://www.oreilly.com/content/how-do-i-connect-to-my-amazon-elastic-mapred
 
 * Install ansible. `sudo amazon-linux-extras install ansible2`
 
-* Generate a hosts file for ansible. automation pending.
+* Generate a hosts file for ansible. automation pending. EDIT: pls provide a skeleton example for this
 
 * cd /usr/lib/spark/sbin
 
 * sudo ./start-master.sh
 
-* get the connection string for spark from /var/log/spark/ `spark://'connection string'`
+* get the connection string for spark from /var/log/spark/spark-root-org.apache.spark.[other stuff].out `spark://'connection string'`
 
 * Install spark (with ansible) from https://www.apache.org/dyn/closer.lua/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz
 
@@ -92,7 +94,7 @@ Modify spark.yaml so it contains the correct addresses for the Spark daemon.
 Disable host key checking:  
 export ANSIBLE_HOST_KEY_CHECKING=False
 
-Run spark.yaml on the master:   
+Run spark.yaml on the master:   EDIT: hadoop user usage in yaml files should be changed to ec2-user or genericized (see Evan's changes on main)
 ansible-playbook -i inventory.ini spark.yaml  
 
 The above script will:  
