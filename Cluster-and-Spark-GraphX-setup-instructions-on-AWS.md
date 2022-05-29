@@ -73,7 +73,7 @@ wget https://dlcdn.apache.org/spark/spark-3.2.1/spark-3.2.1-bin-hadoop3.2.tgz -P
 Unzip on master:  
 tar -xvzf spark-3.2.1-bin-hadoop3.2.tgz  
  
-Run Spark daemon on master:  
+Run Spark daemon on master:  (may need to re-run after restart)
 ~/spark-3.2.1-bin-hadoop3.2/sbin/start-master.sh  
 
 Run the following command to get the master daemon's info (what you want looks like this: spark//ip-172-31-94-126.ec2.internal:7077):  
@@ -94,7 +94,8 @@ Modify spark.yaml so it contains the correct addresses for the Spark daemon.
 Disable host key checking:  
 export ANSIBLE_HOST_KEY_CHECKING=False
 
-Run spark.yaml on the master:   EDIT: hadoop user usage in yaml files should be changed to ec2-user or genericized (see Evan's changes on main)
+Install java and spark on the workers:   EDIT: hadoop user usage in yaml files should be changed to ec2-user or genericized (see Evan's changes on main)
+ansible-playbook -i inventory.ini java.yaml
 ansible-playbook -i inventory.ini spark.yaml  
 
 The above script will:  
@@ -162,8 +163,14 @@ pip install numpy
 pip3 install numpy
 
 ================================
+Accessing the Spark WebUI:
+ssh -i EMR.pem -D 12346 ec2-user@[master node public IP]
+Find the webUI address in spark logs (will be something like http://ip-172-31-9-24.ec2.internal:4040)
+Modify browser settings to allow proxy from port 12346 (on Firefox it's under settings > network settings > manual proxy configuration > SOCKS host)
+Connect to WebUI address while a Spark program is running
+
 Running the first toy program:  
-mkdir ~/checkpoints    
+mkdir ~/checkpoints    NOTE: checkpoints may need to be made on a shared fs instead of just on master (???)
 /home/hadoop/spark-3.2.1-bin-hadoop3.2/bin/spark-submit --master spark//ip-172-31-94-126.ec2.internal:7077 /home/hadoop/DistributedStreamingCC/graphxtest1.py
 
 The above toy program will run GraphFrames connected components on one of their sample datasets, but it will run it locally (i.e. only on the master node). If the program runs fine, it means GraphFrames successfully installed on the master node. The next step is getting GraphFrames to work on the entire cluster.
