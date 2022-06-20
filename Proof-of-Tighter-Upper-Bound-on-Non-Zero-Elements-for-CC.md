@@ -46,4 +46,5 @@ d_a(a(n+1) - 2a^2) = n+1 - 4a
 a = (n + 1) / 4
 Therefore, max = (n^2 + n) / 4 - (1/2)(n+1)((n + 1) / 4 - 1) < n^2 / 4
 ```
-This sentence uses `$` delimiters to show math inline:  $\sqrt{3x-1}+(1+x)^2$
+
+Done 😄 
