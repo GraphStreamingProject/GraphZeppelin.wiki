@@ -10,11 +10,13 @@ DSU invalid | 34524860 | 68441880 | 102363200 | 134256400 | 166639800 | 19561380
 
 # Full cluster experiment:
 
-Used 20 inserter threads.
+Used 20 inserter threads with 80 distributed workers (c5.4xlarge) for a total of 1280 distributed threads threads. 
 
 Insert only stream: bottlenecked on main node, 47.4521 million updates per second.
 
 Full kron17 stream: bottlenecked on workers, 133.788 million updates per second.
+
+With no dsu we got 148.13 million updates per second with 80 distributed workers.
 
 # Previous single threaded experiment data:
 
