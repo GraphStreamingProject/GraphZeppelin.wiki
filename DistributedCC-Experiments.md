@@ -10,7 +10,7 @@
   * Network Bandwidth: up to 10 Gbits/s
 
 ## Queries In Stream Experiment
-
+Used 80 Octopus Workers for a total of 1280 worker threads
 
 x/20 Proportion of Stream  | Kron17 - Zero Queries During Stream | Kron17 - Two Queries | Kron17 - Ten Queries | Kron17 - Twenty Queries
 -- | -- | -- | -- | --
