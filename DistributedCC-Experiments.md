@@ -1,3 +1,71 @@
+# DistributedStreamingCC Results : July 11th
+## Cluster Stats:
+* Octopus Main: 1 c5n.18xlarge
+  * 72 Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz
+  * 192 GiB of RAM
+  * Network Bandwidth: 100 Gbits/s
+* Octopus Workers: 22 c5.4xlarge
+  * 16 Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz
+  * 32 GiB of RAM
+  * Network Bandwidth: up to 10 Gbits/s
+
+## Queries In Stream Experiment
+
+
+x/20 Proportion of Stream  | Kron17 - Zero Queries During Stream | Kron17 - Two Queries | Kron17 - Ten Queries | Kron17 - Twenty Queries
+-- | -- | -- | -- | --
+2 |   |   |   |  
+Query Latency | N/A | N/A | 6.441 | 6.104
+Flush Latency | N/A | N/A | 5.956 | 5.466
+CC Alg Latency | N/A | N/A | 0.484 | 0.637
+4 |   |   |   |  
+Query Latency | N/A | N/A | 6.230 | 5.593
+Flush Latency | N/A | N/A | 5.517 | 5.035
+CC Alg Latency | N/A | N/A | 0.712 | 0.557
+6 |   |   |   |  
+Query Latency | N/A | N/A | 5.860 | 5.3222
+Flush Latency | N/A | N/A | 5.536 | 4.98861
+CC Alg Latency | N/A | N/A | 0.324 | 0.333403
+8 |   |   |   |  
+Query Latency | N/A | N/A | 5.846 | 5.37989
+Flush Latency | N/A | N/A | 5.552 | 5.06548
+CC Alg Latency | N/A | N/A | 0.293 | 0.314094
+10 |   |   |   |  
+Query Latency | N/A | 8.858 | 5.813 | 5.41574
+Flush Latency | N/A | 8.145 | 5.532 | 5.09462
+CC Alg Latency | N/A | 0.707 | 0.280 | 0.320883
+12 |   |   |   |  
+Query Latency | N/A | N/A | 5.772 | 5.42054
+Flush Latency | N/A | N/A | 5.494 | 5.09636
+CC Alg Latency | N/A | N/A | 0.277 | 0.32406
+14 |   |   |   |  
+Query Latency | N/A | N/A | 5.755 | 5.26304
+Flush Latency | N/A | N/A | 5.472 | 4.97346
+CC Alg Latency | N/A | N/A | 0.282 | 0.289557
+16 |   |   |   |  
+Query Latency | N/A | N/A | 5.828 | 5.33229
+Flush Latency | N/A | N/A | 5.549 | 4.99865
+CC Alg Latency | N/A | N/A | 0.279 | 0.333362
+18 |   |   |   |  
+Query Latency | N/A | N/A | 5.725 | 5.31135
+Flush Latency | N/A | N/A | 5.450 | 4.96498
+CC Alg Latency | N/A | N/A | 0.275 | 0.346306
+20 |   |   |   |  
+Query Latency | N/A | 8.949 | 5.693 | 5.36582
+Flush Latency | N/A | 8.185 | 5.417 | 5.03582
+CC Alg Latency | N/A | 0.759 | 0.276 | 0.329855
+| | | |
+Overall Ingestion Rate | 133.07 | 111.73 | 63.10 | 37.387
+Ingestion Time | 33.6 | 40.5 | 70.9 | 119.6
+| | | |
+Final Query |   |   |   |  
+Query Latency | N/A | 0.378 | 0.386 | 0.354649
+Flush Latency | N/A | 0.006 | 0.006 | 0.00660373
+CC Alg Latency | 0.2436 | 0.372 | 0.380 | 0.348037
+
+
+
+
 # DistributedStreamingCC Results : April 4th
 
 ## Cluster Stats:
