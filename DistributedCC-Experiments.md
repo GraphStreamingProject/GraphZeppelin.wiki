@@ -14,11 +14,10 @@ Used 80 Octopus Workers for a total of 1280 worker threads
 
 ### Results as of now are not so good. Other things to try
 - Repeating the stream multiple times so there are not so few updates between queries
-- Making gutters smaller to reduce number of updates to be flushed? -- If bottlenecked on CacheTree could help.
-- Somehow measure in more detail where time is being spent. Are we bottlenecked on CacheTree, (De)Serialization, WorkQueue, applying sketch deltas, context switching, or network latency?
-  - Another idea would be to run a test where we insert one update for each node in the graph and measure how long that takes to flush. If the flush latency is high it likely rules out the CacheTree as the bottleneck.
-  - Run same test using the single machine version of the code with the same gutter size to compare? -- Rules out everything but network latency
-  - One thing to note: With 1000 queries we are only doing 1 million upds/s which is worse than single machine performance (suggests bottleneck is serialization or network) (do a single machine experiment to confirm this)
+- Ran single machine experiment with full size gutters and 1000 queries, got good results 3.2 million upds/s and query latency ~1 sec. This suggests that the 3 possibilities for bad performance are: (de)serialization, context switching, and network latency. Solutions:
+  - Implement one WorkDistributor to many DistributedWorkers changes (fixes context switching)
+  - Implement change where updates are performed locally if batches are small (fixes serialization and network latency)
+- But also, make the work queue bigger
 
 ### With DSU
 | | |
