@@ -12,6 +12,16 @@
 ## Queries In Stream Experiment
 Used 80 Octopus Workers for a total of 1280 worker threads
 
+### With DSU
+| | |
+|-|-|
+| Performing 0 queries during stream    | 34.3s, 130 million upds/sec (DSU not used, query latency ~8.6s, Flush ~8.3s) | 
+| Performing 2 queries during stream    | 39.9s, 112 million upds/sec (DSU not used, query latency ~9s, Flush ~8.1s) | 
+| Performing 10 queries during stream   | 71.7s, 62.39 million upds/sec (DSU not used, query latency ~6s, Flush ~5.4s) | 
+| Performing 20 queries during stream   | 120.8s, 37.05 million upds/sec (DSU not used, query latency ~5.5s, Flush ~5s) |
+| Performing 1000 queries during stream | NOT FINISHED, ~1 million upds/sec (DSU not used, query latency ~4.7s, Flush ~4.1s) |
+
+### Without DSU
 x/20 Proportion of Stream  | Kron17 - Zero Queries During Stream | Kron17 - Two Queries | Kron17 - Ten Queries | Kron17 - Twenty Queries
 -- | -- | -- | -- | --
 2 |   |   |   |  
